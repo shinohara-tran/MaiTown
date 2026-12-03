@@ -4,13 +4,13 @@
 
 | # | Nguồn | Trạng thái khảo sát |
 | --- | --- | --- |
-| S1 | Đăng ký doanh nghiệp | Chưa khảo sát |
+| S1 | Đăng ký doanh nghiệp | Giữ cách tra tay (xem mục S1 và S7) |
 | S2 | Tình trạng mã số thuế (danh sách công khai trạng thái 03, 06) | **Đã khảo sát 03/12/2026** |
 | S3 | Danh sách nợ thuế, Thuế TP Hà Nội | **Đã khảo sát 03/12/2026** |
 | S4 | Danh sách chậm đóng BHXH, BHXH TP Hà Nội | **Đã khảo sát 03/12/2026** |
-| S5 | Báo cáo tài chính niêm yết | Chưa khảo sát |
+| S5 | Báo cáo tài chính niêm yết | **Đã khảo sát sơ bộ 03/12/2026** (chưa mở được file PDF nào) |
 | S6 | OpenStreetMap | **Đã khảo sát 03/12/2026** |
-| S7 | Báo chí | Chưa khảo sát |
+| S7 | Báo chí | Nhập tay, không cần khảo sát kỹ thuật |
 
 ---
 
@@ -129,6 +129,34 @@ Truy vấn ngày 03/12/2026 (dữ liệu OSM lúc 10:05 UTC), vùng `ISO3166-2=V
 - Máy chủ chính `overpass-api.de` trả **502 (quá tải)** hai lần liền trong ngày khảo sát, lần thứ ba (sau ~3 phút) mới được. Hai mirror thử (`overpass.kumi.systems`, `overpass.private.coffee`) đều báo lỗi database. Bộ đọc phải **thử lại có giãn cách** và nếu vẫn lỗi thì **giữ dữ liệu lần trước**, không làm hỏng cả lần chạy.
 - Một truy vấn mỗi đêm, kèm User-Agent riêng của dự án, là mức dùng hợp lý theo chính sách sử dụng công bằng của Overpass.
 - Ghi công OSM trên giao diện và trang "Nguồn và phương pháp" (README mục 4.1.5).
+
+---
+
+## S5. Báo cáo tài chính công ty niêm yết
+
+Danh sách công ty: `danh-sach-50-cong-ty.csv` (Hoàng lập). Không có ngân hàng, bảo hiểm, chứng khoán (xem `docs/decisions/08`).
+
+| Nơi | Kết quả |
+| --- | --- |
+| HNX `hnx.vn` | Mỗi bài công bố có file đính kèm PDF **có chữ ký số** (`..._signed.pdf`), bản tiếng Việt và tiếng Anh, tại `https://owa.hnx.vn/ftp///cims/<năm>/<tháng>_W<tuần>/<số>_VI_BaoCaoTaiChinh_....pdf`. Chân trang: "© 2009 Bản quyền thuộc Sở Giao dịch Chứng khoán Hà Nội". Không captcha |
+| HOSE `hsx.vn` | Có mục "Thông tin công bố" (`https://www.hsx.vn/vi/tin-tuc/thong-tin-cong-bo-hose`). HOSE **bán** dịch vụ cung cấp thông tin và data feed, nên không coi dữ liệu trên trang là được tái sử dụng tự do. Trang chủ có mục "Bị cảnh báo liên quan báo cáo tài chính": có thể là một nguồn tín hiệu cho nhà đầy đủ, chưa xem |
+| Trang nhà đầu tư của công ty | FPT có mục "Báo cáo tài chính" và "Công bố thông tin" nhưng công cụ tải trang không đọc được trang con. Vinamilk: lỗi chứng chỉ khi tải tự động. Chưa có link file nào |
+| Thư viện bên thứ ba (vnstock và các API của công ty chứng khoán) | Giấy phép của vnstock chỉ cho dùng phần mềm, **không cấp quyền dùng dữ liệu** của nguồn, và hướng tới cá nhân, phi thương mại. **Không dùng** cho dữ liệu hiển thị trên Phố Mai |
+
+**Chưa kiểm tra được:** file PDF báo cáo có lớp chữ hay là ảnh scan. Mở link PDF của HNX trong trình duyệt thì trình duyệt bật hộp thoại tải file. Tải file cần Hoàng đồng ý, nên chưa tải.
+
+**Đề xuất:**
+
+- Nguồn chính thức cho mỗi con số: file báo cáo do công ty công bố (trên HNX, HOSE hoặc trang nhà đầu tư), ghi link file + **số trang** vào `pipeline/manual/financials.csv`.
+- Nhập tay, kèm kiểm tra tự động `total_assets ≈ total_liabilities + equity` (`GIAI-DOAN-1.md` mục 9.1).
+- **Thu hẹp bản đầu:** chỉ báo cáo **năm 2025 hợp nhất đã kiểm toán**: 11 chỉ tiêu × 50 công ty = 550 con số. Thêm 4 quý gần nhất sau, khi luồng nhập tay đã chạy ổn. **Hoàng đã chốt 03/12/2026** (`docs/decisions/08`, điểm 5).
+
+---
+
+## S1 và S7
+
+- **S1 (đăng ký doanh nghiệp):** chưa khảo sát lại. Giữ cách đã định ở `GIAI-DOAN-1.md` mục 5: tra tay, không cào (cổng có captcha). S2 và S4 cho thêm tên, địa chỉ, mã số thuế của nhiều pháp nhân, nên số pháp nhân cần tra tay sẽ ít hơn dự tính.
+- **S7 (báo chí):** không cần khảo sát kỹ thuật. Quy trình nhập tay vào `pipeline/manual/news.csv` (link, ngày, loại sự kiện, tóm tắt một dòng tự viết) đã định ở mục 5.
 
 ---
 
