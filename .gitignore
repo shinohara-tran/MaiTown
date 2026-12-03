@@ -4,3 +4,5 @@ __pycache__/
 *.egg-info/
 # File gốc tải về: không đưa lên repo công khai, có tên cá nhân chủ hộ kinh doanh (docs/decisions/07)
 data/raw/
+# Dữ liệu xuất: nằm ở nhánh data, không ở main (docs/decisions/03)
+data/published/

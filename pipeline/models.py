@@ -1,0 +1,127 @@
+"""Mô hình dữ liệu xuất cho web (GIAI-DOAN-1.md mục 6).
+
+Mọi giá trị hiển thị đều bọc trong Sourced: không có nguồn và ngày kiểm tra thì không tạo được.
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import date
+from typing import Generic, Literal, TypeVar
+
+from pydantic import BaseModel, ConfigDict, field_validator, model_validator
+
+T = TypeVar("T")
+
+TAX_ID_RE = re.compile(r"^\d{10}(-\d{3})?$")  # 10 số, hoặc 13 số viết dạng 0101234567-001
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class Sourced(Strict, Generic[T]):
+    value: T
+    source_url: str
+    source_name: str
+    published_at: date | None = None
+    checked_at: date
+
+    @field_validator("source_url")
+    @classmethod
+    def _http(cls, v: str) -> str:
+        if not v.startswith(("http://", "https://")):
+            raise ValueError(f"source_url phải là http/https: {v!r}")
+        return v
+
+    @field_validator("source_name")
+    @classmethod
+    def _named(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("thiếu source_name")
+        return v
+
+
+EntityType = Literal["listed_company", "company", "household_business", "unknown"]
+TaxStatus = Literal["active", "suspended", "not_at_address", "closed", "other"]
+Category = Literal["gym", "language_center", "beauty_spa", "other_prepaid"]
+
+FINANCIAL_METRICS = (
+    "total_assets",
+    "total_liabilities",
+    "equity",
+    "revenue",
+    "net_income",
+    "operating_cash_flow",
+    "cash",
+    "current_assets",
+    "current_liabilities",
+    # các tầng trong thân nhà (mục 10.1); "tài sản khác" = tổng trừ các tầng
+    "receivables",
+    "inventories",
+    "fixed_assets",
+)
+
+
+class Financials(Strict):
+    period: str  # "2025", "2026Q3"
+    report_type: Literal["annual_audited", "quarterly", "semiannual_reviewed"]
+    consolidated: bool
+    total_assets: Sourced[int]
+    total_liabilities: Sourced[int]
+    equity: Sourced[int]
+    revenue: Sourced[int]
+    net_income: Sourced[int]
+    operating_cash_flow: Sourced[int]
+    cash: Sourced[int]
+    current_assets: Sourced[int]
+    current_liabilities: Sourced[int]
+    receivables: Sourced[int]
+    inventories: Sourced[int]
+    fixed_assets: Sourced[int]
+
+    @model_validator(mode="after")
+    def _balance(self) -> Financials:
+        # GIAI-DOAN-1.md mục 9.1: tổng tài sản ≈ nợ + vốn, lệch tối đa 0,5%
+        a, l, e = self.total_assets.value, self.total_liabilities.value, self.equity.value
+        if a <= 0 or abs(a - (l + e)) > 0.005 * a:
+            raise ValueError(f"{self.period}: tổng tài sản {a:,} ≠ nợ {l:,} + vốn {e:,}")
+        return self
+
+
+class Entity(Strict):
+    id: str
+    tax_id: str
+    legal_name: Sourced[str]
+    entity_type: EntityType
+    founded_on: Sourced[date] | None = None
+    registered_address: Sourced[str] | None = None
+    tax_status: Sourced[TaxStatus] | None = None
+    stock_ticker: str | None = None
+    financials: list[Financials] = []
+
+    @field_validator("tax_id")
+    @classmethod
+    def _tax_id(cls, v: str) -> str:
+        if not TAX_ID_RE.match(v):
+            raise ValueError(f"mã số thuế sai định dạng: {v!r}")
+        return v
+
+    @model_validator(mode="after")
+    def _id(self) -> Entity:
+        if self.id != f"mst-{self.tax_id}":
+            raise ValueError(f"id phải là mst-<mã số thuế>: {self.id!r}")
+        return self
+
+
+class Place(Strict):
+    id: str  # osm-<loại>-<id> hoặc manual-<số>
+    display_name: str
+    category: Category
+    address: str | None = None
+    ward: str | None = None
+    district: str | None = None
+    lat: float
+    lon: float
+    entity_id: str | None = None
+    osm_attribution: bool = False

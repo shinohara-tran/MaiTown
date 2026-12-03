@@ -122,6 +122,8 @@ Truy vấn ngày 03/12/2026 (dữ liệu OSM lúc 10:05 UTC), vùng `ISO3166-2=V
 2. `shop=beauty` lẫn cả **cửa hàng mỹ phẩm, tiệm nail** (ví dụ "Cửa Hàng Mỹ Phẩm Nail Kitchen"), không phải nơi bán gói trả trước. Cần lọc theo `beauty=*` hoặc lọc tay.
 3. 39 phần tử không có tên: bỏ, vì người dùng không tìm được và không ghép được.
 
+**Đã làm (03/12/2026):** `pipeline/sources/osm.py` lọc theo luật trong `category()` (giữ `shop=beauty` khi thẻ `beauty` có spa / chăm sóc da / thẩm mỹ hoặc tên có "spa", "thẩm mỹ", "clinic", "beauty", "viện"; bỏ tên có "mỹ phẩm", "nail", "pet"). Áp lên dữ liệu khảo sát: **136 cơ sở** (33 gym, 34 ngoại ngữ, 69 làm đẹp). Luật lọc theo tên sẽ còn sót và còn nhầm; xem lại khi gán nhãn 50 cơ sở ở tuần 3.
+
 **Đề xuất:** OSM là **nguồn vị trí nền**, không phải nguồn đủ. Thêm `pipeline/manual/places.csv` (tên biển hiệu, địa chỉ, toạ độ, link nguồn) cho các cơ sở quan trọng mà OSM thiếu: các chuỗi gym có tin đóng cửa năm 2026, và các cơ sở gym / ngoại ngữ / spa vừa tìm thấy trong danh sách BHXH (S4). Nơi nhập tay có `id` dạng `manual-<số>` như `GIAI-DOAN-1.md` mục 6.4 đã định.
 
 **Overpass khi chạy định kỳ:**
@@ -149,7 +151,7 @@ Danh sách công ty: `danh-sach-50-cong-ty.csv` (Hoàng lập). Không có ngân
 
 - Nguồn chính thức cho mỗi con số: file báo cáo do công ty công bố (trên HNX, HOSE hoặc trang nhà đầu tư), ghi link file + **số trang** vào `pipeline/manual/financials.csv`.
 - Nhập tay, kèm kiểm tra tự động `total_assets ≈ total_liabilities + equity` (`GIAI-DOAN-1.md` mục 9.1).
-- **Thu hẹp bản đầu:** chỉ báo cáo **năm 2025 hợp nhất đã kiểm toán**: 11 chỉ tiêu × 50 công ty = 550 con số. Thêm 4 quý gần nhất sau, khi luồng nhập tay đã chạy ổn. **Hoàng đã chốt 03/12/2026** (`docs/decisions/08`, điểm 5).
+- **Thu hẹp bản đầu:** chỉ báo cáo **năm 2025 hợp nhất đã kiểm toán**: 12 chỉ tiêu × 50 công ty = 600 con số. Thêm 4 quý gần nhất sau, khi luồng nhập tay đã chạy ổn. **Hoàng đã chốt 03/12/2026** (`docs/decisions/08`, điểm 5).
 
 ---
 

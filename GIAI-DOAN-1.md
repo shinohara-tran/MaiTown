@@ -118,7 +118,7 @@ Mỗi nguồn được ghi trong `docs/nguon-du-lieu.md` với: URL, dữ liệu
 
 | # | Nguồn | Lấy được gì | Cách lấy trong giai đoạn 1 | Việc cần làm trước |
 | --- | --- | --- | --- | --- |
-| S1 | `dangkykinhdoanh.gov.vn` | Tên pháp nhân, mã số doanh nghiệp, địa chỉ trụ sở, ngành nghề, người đại diện, ngày thành lập | **Tra tay**, nhập vào `pipeline/manual/entities.csv` có cột `source_url`, `checked_at` | Không cào tự động (có captcha). Không lưu tên người đại diện vào dữ liệu xuất (không cần cho sản phẩm, là dữ liệu cá nhân) |
+| S1 | `dangkykinhdoanh.gov.vn` | Tên pháp nhân, mã số doanh nghiệp, địa chỉ trụ sở, ngành nghề, người đại diện, ngày thành lập | **Tra tay**, nhập vào `pipeline/manual/entity_facts.csv`, mỗi dòng một trường kèm nguồn (`docs/decisions/09`) | Không cào tự động (có captcha). Không lưu tên người đại diện vào dữ liệu xuất (không cần cho sản phẩm, là dữ liệu cá nhân) |
 | S2 | `tracuunnt.gdt.gov.vn` | Tình trạng hoạt động theo mã số thuế | **Tra tay**, cột `tax_status`, `source_url`, `checked_at` | Như S1 |
 | S3 | Danh sách công khai người nộp thuế nợ thuế (website cơ quan thuế Hà Nội và các tỉnh có chuỗi gym) | Tên, mã số thuế, số nợ, ngày công bố | Khảo sát định dạng. Nếu là file tải được và không cấm tái sử dụng: viết bộ đọc. Nếu không: nhập tay | Xác định URL, định dạng, điều khoản |
 | S4 | Danh sách công khai đơn vị nợ bảo hiểm xã hội (BHXH Hà Nội và các tỉnh) | Tên đơn vị, số nợ, số tháng nợ, ngày công bố | Như S3 | Như S3 |
@@ -327,7 +327,7 @@ pipeline/
     si_debt.py           S4: đọc danh sách nợ BHXH
     financials.py        S5: đọc chỉ tiêu báo cáo tài chính từ file đã tải / nhập tay
   manual/
-    entities.csv         S1, S2 nhập tay
+    entity_facts.csv     S1, S2 nhập tay, mỗi dòng một trường (docs/decisions/09)
     brands.csv           thương hiệu → mã số thuế
     news.csv             S7
     financials.csv       S5 nhập tay khi cần

@@ -9,7 +9,7 @@
 3. Cột `vai_tro_tren_pho`: `day_kien_thuc` (nhà dạy cách đọc) và `ca_hoc_rui_ro` (HVN, NVL, HAG: nhà dùng để dạy dấu hiệu rủi ro). Lời giải thích cho nhóm `ca_hoc_rui_ro` chỉ mô tả số liệu có nguồn, không kết luận.
 4. Cột `san_da_xac_minh` phải là `co (<ngày>)` cho cả 50 dòng trước khi xuất dữ liệu. Hiện còn nhiều dòng `chua`, và MCM, DBC còn `chua_ro` sàn.
 
-5. **Kỳ báo cáo bản đầu: chỉ năm 2025, hợp nhất, đã kiểm toán** (`report_type = annual_audited`, `consolidated = true`). 11 chỉ tiêu × 50 công ty = 550 con số nhập tay. Báo cáo quý để sau, khi luồng nhập tay đã ổn. Công ty không có công ty con thì dùng báo cáo riêng, ghi `consolidated = false`.
+5. **Kỳ báo cáo bản đầu: chỉ năm 2025, hợp nhất, đã kiểm toán** (`report_type = annual_audited`, `consolidated = true`). 12 chỉ tiêu × 50 công ty = 600 con số nhập tay (9 chỉ tiêu ở `GIAI-DOAN-1.md` mục 6.3, cộng phải thu, hàng tồn kho, tài sản cố định cho các tầng trong thân nhà ở mục 10.1). Báo cáo quý để sau, khi luồng nhập tay đã ổn. Công ty không có công ty con thì dùng báo cáo riêng, ghi `consolidated = false`.
 
 ## Vì sao
 
