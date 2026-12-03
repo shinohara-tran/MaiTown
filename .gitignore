@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+# File gốc tải về: không đưa lên repo công khai, có tên cá nhân chủ hộ kinh doanh (docs/decisions/07)
+data/raw/
