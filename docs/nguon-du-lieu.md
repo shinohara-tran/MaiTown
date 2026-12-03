@@ -5,11 +5,11 @@
 | # | Nguồn | Trạng thái khảo sát |
 | --- | --- | --- |
 | S1 | Đăng ký doanh nghiệp | Chưa khảo sát |
-| S2 | Tình trạng mã số thuế | Chưa khảo sát (có manh mối, xem cuối S3) |
+| S2 | Tình trạng mã số thuế (danh sách công khai trạng thái 03, 06) | **Đã khảo sát 03/12/2026** |
 | S3 | Danh sách nợ thuế, Thuế TP Hà Nội | **Đã khảo sát 03/12/2026** |
 | S4 | Danh sách chậm đóng BHXH, BHXH TP Hà Nội | **Đã khảo sát 03/12/2026** |
 | S5 | Báo cáo tài chính niêm yết | Chưa khảo sát |
-| S6 | OpenStreetMap | Chưa khảo sát |
+| S6 | OpenStreetMap | **Đã khảo sát 03/12/2026** |
 | S7 | Báo chí | Chưa khảo sát |
 
 ---
@@ -69,7 +69,66 @@
 - Trên máy hiện **chưa cài Tesseract**.
 - Hỏi giảng viên / người có chuyên môn: thông tin công khai theo Luật Quản lý thuế có được tái sử dụng kèm ghi nguồn không, khi trang không có điều khoản.
 
-**Manh mối cho S2 (chưa mở):** trong mục "Thông báo" có "Thuế TP Hà Nội công khai danh sách người nộp thuế có mã số thuế ở trạng thái 03, 06 (dữ liệu tính đến ngày 21/11/2026)", đăng 25/11/2026. Trạng thái 06 là "không hoạt động tại địa chỉ đã đăng ký", đúng điều kiện 🔴 ở mục 7.1. Nếu file này có lớp chữ, nó có thể thay một phần việc tra tay S2.
+**Cập nhật 03/12/2026:** thư mục Google Drive của đợt công khai trạng thái 03, 06 (xem S2) có cả file "Danh sach cong khai No T11.2026 - TCS 4.pdf". Có thể một số Thuế cơ sở cũng đăng danh sách nợ thuế dạng PDF có chữ ở đây. Chưa mở file này.
+
+---
+
+## S2. Danh sách người nộp thuế có mã số thuế trạng thái 03, 06 (Thuế TP Hà Nội)
+
+Không thay được việc tra tình trạng mã số thuế của **mọi** pháp nhân (vẫn cần tra tay `tracuunnt.gdt.gov.vn` cho những nơi không có tên). Nhưng nó bắt được đúng hai trạng thái 🔴 quan trọng nhất, và có mã số thuế nên ghép chắc chắn.
+
+| Mục | Kết quả |
+| --- | --- |
+| Bài công khai | Mục "Thông báo" trên https://hanoi.gdt.gov.vn, bài "Thuế TP Hà Nội công khai danh sách người nộp thuế có mã số thuế ở trạng thái 03, 06 (Dữ liệu tính đến ngày 21/11/2026)", đăng 25/11/2026 |
+| Ý nghĩa | 03: ngừng hoạt động nhưng chưa hoàn thành thủ tục chấm dứt hiệu lực mã số thuế. 06: không hoạt động tại địa chỉ đã đăng ký |
+| Căn cứ | Điều 4 Nghị định 252/2026/NĐ-CP ngày 30/6/2026; Công văn 5322/CT-PC ngày 28/7/2026 của Cục Thuế (theo bài, chưa đọc văn bản gốc) |
+| Tần suất | Hằng tháng ("Định kỳ hàng tháng"). Đã có các đợt 25/08, 25/09, 23/10, 25/11/2026 |
+| Cách lấy file | Bài **không có file đính kèm**. Danh sách nằm sau một **mã QR** (ảnh) trỏ tới thư mục Google Drive công khai: https://drive.google.com/drive/folders/1G4YWTHsZKj03ShZTHtQ9s5crqgbk5tQA. Trong đó: thư mục theo tháng → thư mục theo Thuế cơ sở (đợt 11/2026 có TCS 1, TCS4, TCS17, TCS20) → file |
+| Định dạng | PDF **có lớp chữ** (đã thử trên "Công khai 06_T11.pdf" của TCS 1, 73 trang). Tên file và cách đóng gói **không thống nhất** giữa các Thuế cơ sở: PDF rời, PDF tách 03 / 06, có nơi nén `.zip` |
+| Các cột (file TCS 1) | STT · **Mã số thuế** · Tên người nộp thuế · Địa chỉ · "Thông tin cá nhân liên quan (nếu có)": họ tên, chức danh, 4 số cuối giấy tờ, loại giấy tờ |
+| Captcha / đăng nhập | Không. Cổng thuế chặn `curl` mặc định (trang "Request Rejected"), mở bằng trình duyệt thì được |
+| Điều khoản | Không thấy. Thư mục Drive ẩn chủ sở hữu, chỉ biết là của cơ quan thuế qua mã QR trên cổng chính thức |
+
+**Kết luận:** dùng được và có giá trị cao (có mã số thuế, có lớp chữ). Nhưng lấy file không tự động hoá sạch được: phải giải mã QR, đi qua cây thư mục Drive, mỗi Thuế cơ sở một kiểu file.
+
+**Ràng buộc bắt buộc khi viết bộ đọc:**
+
+1. **Bỏ ngay các cột "Thông tin cá nhân liên quan"** (họ tên người đại diện, chức danh, 4 số cuối giấy tờ) khi đọc, không lưu ra bất kỳ file trung gian nào. README mục 4.1 và `GIAI-DOAN-1.md` mục 5 cấm lưu tên người đại diện.
+2. Nhiều dòng là **hộ kinh doanh mang tên người** (tên người nộp thuế = tên chủ hộ). Xử lý như `docs/decisions/07`: chỉ xuất dòng ghép được với nơi có nhà trong Phố Mai.
+3. `source_url` của tín hiệu trỏ về **bài công khai trên cổng thuế** (nguồn chính thức), kèm link file Drive và số trang để đối chiếu.
+4. Mỗi đợt chỉ một số Thuế cơ sở đăng. Không có tên trong danh sách **không** có nghĩa là trạng thái bình thường; không được dùng S2 để ghi `tax_status = active`.
+
+**Đề xuất cách làm giai đoạn 1:** bán tự động. Mỗi tháng Hoàng (hoặc script có người chạy) tải các file PDF của đợt mới vào `data/raw/` → bộ đọc PDF (chung kiểu với `si_debt.py`) trích **MST, tên, địa chỉ** → ghép theo MST với các pháp nhân đang có trong `pipeline/manual/entities.csv`. Chưa viết script đi cây thư mục Drive cho tới khi thấy định dạng ổn định qua 2–3 đợt.
+
+---
+
+## S6. OpenStreetMap qua Overpass API
+
+Truy vấn ngày 03/12/2026 (dữ liệu OSM lúc 10:05 UTC), vùng `ISO3166-2=VN-HN`, thẻ: `leisure=fitness_centre`, `leisure=sports_centre` + `sport~fitness|yoga|gym`, `amenity=language_school`, `shop=beauty`, `leisure=spa`, `amenity=spa`.
+
+| Nhóm | Số phần tử | Có tên | Có địa chỉ (`addr:*`) | Có điện thoại / web |
+| --- | --- | --- | --- | --- |
+| Gym, yoga | 47 | 33 | 20 | 11 |
+| Trung tâm ngoại ngữ | 34 | 34 | 30 | 18 |
+| Làm đẹp, spa | 150 | 125 | 117 | 47 |
+| **Tổng** | **231** | 192 | 167 | 76 |
+
+- Không phần tử nào có thẻ `brand`. 194 node, 36 way, 1 relation (way/relation dùng `out center` để có toạ độ).
+- Có tên đáng chú ý cho ca kiểm tra ngược: "California Fitness & Yoga", "Elite Fitness" (2 cơ sở). Có các chuỗi ngoại ngữ "IELTS Fighter", "Apollo English".
+
+**Kết luận:** dùng được, giấy phép rõ (ODbL, ghi công "© OpenStreetMap contributors"), nhưng **dữ liệu mỏng**:
+
+1. Chỉ 33 gym có tên trên toàn Hà Nội. Thực tế có nhiều hơn rất nhiều. Mục tiêu "100 nhà sương mù" chỉ đạt nếu tính cả nhóm làm đẹp.
+2. `shop=beauty` lẫn cả **cửa hàng mỹ phẩm, tiệm nail** (ví dụ "Cửa Hàng Mỹ Phẩm Nail Kitchen"), không phải nơi bán gói trả trước. Cần lọc theo `beauty=*` hoặc lọc tay.
+3. 39 phần tử không có tên: bỏ, vì người dùng không tìm được và không ghép được.
+
+**Đề xuất:** OSM là **nguồn vị trí nền**, không phải nguồn đủ. Thêm `pipeline/manual/places.csv` (tên biển hiệu, địa chỉ, toạ độ, link nguồn) cho các cơ sở quan trọng mà OSM thiếu: các chuỗi gym có tin đóng cửa năm 2026, và các cơ sở gym / ngoại ngữ / spa vừa tìm thấy trong danh sách BHXH (S4). Nơi nhập tay có `id` dạng `manual-<số>` như `GIAI-DOAN-1.md` mục 6.4 đã định.
+
+**Overpass khi chạy định kỳ:**
+
+- Máy chủ chính `overpass-api.de` trả **502 (quá tải)** hai lần liền trong ngày khảo sát, lần thứ ba (sau ~3 phút) mới được. Hai mirror thử (`overpass.kumi.systems`, `overpass.private.coffee`) đều báo lỗi database. Bộ đọc phải **thử lại có giãn cách** và nếu vẫn lỗi thì **giữ dữ liệu lần trước**, không làm hỏng cả lần chạy.
+- Một truy vấn mỗi đêm, kèm User-Agent riêng của dự án, là mức dùng hợp lý theo chính sách sử dụng công bằng của Overpass.
+- Ghi công OSM trên giao diện và trang "Nguồn và phương pháp" (README mục 4.1.5).
 
 ---
 
@@ -77,6 +136,6 @@
 
 - Chưa OCR file nợ thuế nên chưa biết cột.
 - Chưa mở trang "các doanh nghiệp nợ đóng BHXH" thứ hai trên cổng BHXH (`/Pages/ds-don-vi-no-bhxh-bhyt-bhtn.aspx`). Trang này có vẻ trỏ cùng bài.
-- Chưa mở danh sách mã số thuế trạng thái 03, 06.
+- S2: mới mở 1 file (TCS 1, trạng thái 06). Chưa xem file trạng thái 03, chưa xem các đợt trước tháng 11, chưa đếm số dòng.
 - Chưa khảo sát các tỉnh khác có chuỗi gym (TP.HCM cho California, Getfit, Elite) cho ca kiểm tra ngược.
 - Chưa đọc văn bản gốc Luật 108/2025/QH15, Nghị định 252/2026/NĐ-CP, Quyết định 366/QĐ-BHXH.

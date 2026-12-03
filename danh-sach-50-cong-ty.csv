@@ -1,0 +1,51 @@
+stt,ma_ck,ten_goi_quen,ten_cong_ty,san,san_da_xac_minh,nhom_nganh,thuong_hieu_nguoi_tre_biet,vai_tro_tren_pho,ghi_chu
+1,VNM,Vinamilk,CTCP Sữa Việt Nam,HOSE,chua,Tiêu dùng - thực phẩm,"Sữa Vinamilk, Probi, Susu",day_kien_thuc,
+2,MCH,Masan Consumer,CTCP Hàng tiêu dùng Masan,HOSE,co (2026-12-03),Tiêu dùng - thực phẩm,"Chinsu, Omachi, Kokomi, Nam Ngư, Wake-up 247",day_kien_thuc,Chuyển từ UPCoM sang HOSE ngày 25/12/2025
+3,MSN,Masan,CTCP Tập đoàn Masan,HOSE,chua,Tiêu dùng - bán lẻ,"WinMart, Phúc Long",day_kien_thuc,Công ty mẹ của MCH
+4,SAB,Sabeco,Tổng CTCP Bia - Rượu - Nước giải khát Sài Gòn,HOSE,chua,Đồ uống,"Bia Sài Gòn, 333",day_kien_thuc,
+5,BHN,Habeco,Tổng CTCP Bia - Rượu - Nước giải khát Hà Nội,HOSE,chua,Đồ uống,Bia Hà Nội,day_kien_thuc,
+6,KDC,Kido,CTCP Tập đoàn Kido,HOSE,chua,Tiêu dùng - thực phẩm,"Dầu ăn Tường An, Kem Celano, Merino",day_kien_thuc,
+7,QNS,Đường Quảng Ngãi,CTCP Đường Quảng Ngãi,UPCoM,chua,Tiêu dùng - thực phẩm,Sữa đậu nành Fami (Vinasoy),day_kien_thuc,"UPCoM: đăng ký giao dịch, không phải niêm yết"
+8,VCF,Vinacafe,CTCP Vinacafé Biên Hòa,HOSE,chua,Tiêu dùng - thực phẩm,Vinacafé,day_kien_thuc,
+9,TLG,Thiên Long,CTCP Tập đoàn Thiên Long,HOSE,chua,Văn phòng phẩm,"Bút Thiên Long, Điểm 10",day_kien_thuc,Học sinh sinh viên nào cũng biết
+10,MCM,Sữa Mộc Châu,CTCP Giống bò sữa Mộc Châu,chua_ro,chua,Tiêu dùng - thực phẩm,Sữa Mộc Châu,day_kien_thuc,Cần kiểm tra sàn hiện tại
+11,VSN,Vissan,CTCP Việt Nam Kỹ nghệ Súc sản,UPCoM,chua,Tiêu dùng - thực phẩm,Xúc xích Vissan,day_kien_thuc,UPCoM
+12,DBC,Dabaco,CTCP Tập đoàn Dabaco Việt Nam,chua_ro,chua,Nông nghiệp - thực phẩm,Thịt và thức ăn chăn nuôi Dabaco,day_kien_thuc,Cần kiểm tra sàn hiện tại
+13,VHC,Vĩnh Hoàn,CTCP Vĩnh Hoàn,HOSE,chua,Thủy sản,Cá tra xuất khẩu,day_kien_thuc,
+14,MWG,Thế Giới Di Động,CTCP Đầu tư Thế Giới Di Động,HOSE,chua,Bán lẻ,"Thế Giới Di Động, Điện Máy Xanh, Bách Hóa Xanh",day_kien_thuc,
+15,FRT,FPT Retail,CTCP Bán lẻ Kỹ thuật số FPT,HOSE,chua,Bán lẻ - dược,"FPT Shop, nhà thuốc Long Châu",day_kien_thuc,
+16,PNJ,PNJ,CTCP Vàng bạc Đá quý Phú Nhuận,HOSE,chua,Bán lẻ - trang sức,"PNJ, Style by PNJ",day_kien_thuc,
+17,DGW,Digiworld,CTCP Thế Giới Số,HOSE,chua,Phân phối công nghệ,Phân phối Xiaomi và nhiều hãng khác,day_kien_thuc,
+18,VRE,Vincom Retail,CTCP Vincom Retail,HOSE,chua,Bất động sản bán lẻ,Trung tâm thương mại Vincom,day_kien_thuc,
+19,FPT,FPT,CTCP FPT,HOSE,chua,Công nghệ,"FPT Software, Đại học FPT, Internet FPT",day_kien_thuc,
+20,VNZ,VNG,CTCP Tập đoàn VNG,UPCoM,co (2026-12-03),Công nghệ,"Zalo, ZaloPay, Zing MP3, game",day_kien_thuc,UPCoM từ 05/01/2023; ban lãnh đạo nói sẽ chuyển lên sở giao dịch chính thức
+21,CMG,CMC,CTCP Tập đoàn Công nghệ CMC,HOSE,chua,Công nghệ,CMC Telecom,day_kien_thuc,
+22,VGI,Viettel Global,Tổng CTCP Đầu tư Quốc tế Viettel,UPCoM,chua,Viễn thông,"Mạng Viettel ở nước ngoài (Movitel, Natcom…)",day_kien_thuc,UPCoM
+23,FOX,FPT Telecom,CTCP Viễn thông FPT,UPCoM,chua,Viễn thông,Internet và truyền hình FPT,day_kien_thuc,UPCoM
+24,VJC,Vietjet,CTCP Hàng không Vietjet,HOSE,chua,Hàng không,Vietjet Air,day_kien_thuc,
+25,HVN,Vietnam Airlines,Tổng Công ty Hàng không Việt Nam - CTCP,HOSE,co (2026-12-03),Hàng không,Vietnam Airlines,ca_hoc_rui_ro,"Diện cảnh báo trên HOSE; lỗ lũy kế hơn 23.000 tỷ tại 30/6/2026 dù đã có lãi trở lại. Ca dạy: móng nứt, phần vốn bị lỗ cũ ăn mòn"
+26,VTP,Viettel Post,Tổng CTCP Bưu chính Viettel,HOSE,co (2026-12-03),Logistics,Viettel Post,day_kien_thuc,Chuyển từ UPCoM sang HOSE ngày 12/3/2024
+27,ACV,Cảng Hàng không Việt Nam,Tổng Công ty Cảng hàng không Việt Nam - CTCP,UPCoM,chua,Hạ tầng hàng không,"Các sân bay Nội Bài, Tân Sơn Nhất…",day_kien_thuc,UPCoM; cần kiểm tra có chuyển sàn chưa
+28,GMD,Gemadept,CTCP Gemadept,HOSE,chua,Cảng biển - logistics,Cảng Gemadept,day_kien_thuc,
+29,VPL,Vinpearl,CTCP Vinpearl,HOSE,co (2026-12-03),Du lịch - giải trí,"Vinpearl, VinWonders",day_kien_thuc,"Lên HOSE ngày 13/5/2025; Vingroup sở hữu khoảng 85,5%"
+30,VIC,Vingroup,Tập đoàn Vingroup - CTCP,HOSE,chua,Tập đoàn đa ngành,"Vinhomes, VinFast, Vinpearl, Vinmec, Vinschool",day_kien_thuc,Báo cáo hợp nhất rất phức tạp; tòa nhà sẽ rất cao
+31,VHM,Vinhomes,CTCP Vinhomes,HOSE,chua,Bất động sản,"Vinhomes Ocean Park, Smart City…",day_kien_thuc,
+32,NVL,Novaland,CTCP Tập đoàn Đầu tư Địa ốc No Va,HOSE,co (2026-12-03),Bất động sản,"Aqua City, NovaWorld",ca_hoc_rui_ro,"Từng bị đưa vào diện cảnh báo (chậm nộp BCTC) và tái cấu trúc nợ; 2026 đã được cấp margin lại sau khi báo lãi 2025. Ca dạy: móng nợ lớn, đọc lịch sử chứ không chỉ một kỳ"
+33,HAG,Hoàng Anh Gia Lai,CTCP Hoàng Anh Gia Lai,HOSE,chua,Nông nghiệp,"Chuối, sầu riêng, heo Hoàng Anh Gia Lai",ca_hoc_rui_ro,Lịch sử nợ lớn và tái cấu trúc; cần kiểm tra tình trạng mới nhất trước khi viết lời giải thích
+34,DXG,Đất Xanh,CTCP Tập đoàn Đất Xanh,HOSE,chua,Bất động sản,Môi giới và phát triển dự án Đất Xanh,day_kien_thuc,
+35,PLX,Petrolimex,Tập đoàn Xăng dầu Việt Nam,HOSE,chua,Năng lượng,Cây xăng Petrolimex,day_kien_thuc,
+36,OIL,PV Oil,Tổng Công ty Dầu Việt Nam - CTCP,UPCoM,chua,Năng lượng,Cây xăng PVOil,day_kien_thuc,UPCoM
+37,GAS,PV Gas,Tổng Công ty Khí Việt Nam - CTCP,HOSE,chua,Năng lượng,Khí đốt PV Gas,day_kien_thuc,
+38,POW,PV Power,Tổng Công ty Điện lực Dầu khí Việt Nam - CTCP,HOSE,chua,Điện,Nhà máy điện,day_kien_thuc,
+39,REE,REE,CTCP Cơ Điện Lạnh,HOSE,chua,Điện - hạ tầng - điện lạnh,"Máy lạnh Reetech, tòa nhà văn phòng E.town",day_kien_thuc,
+40,HPG,Hòa Phát,CTCP Tập đoàn Hòa Phát,HOSE,chua,Thép,"Thép Hòa Phát, điện gia dụng Hòa Phát",day_kien_thuc,
+41,HSG,Hoa Sen,CTCP Tập đoàn Hoa Sen,HOSE,chua,Thép - vật liệu,Tôn Hoa Sen,day_kien_thuc,
+42,DPM,Đạm Phú Mỹ,Tổng Công ty Phân bón và Hóa chất Dầu khí - CTCP,HOSE,chua,Hóa chất - phân bón,Đạm Phú Mỹ,day_kien_thuc,
+43,BMP,Nhựa Bình Minh,CTCP Nhựa Bình Minh,HOSE,chua,Vật liệu xây dựng,Ống nhựa Bình Minh,day_kien_thuc,
+44,RAL,Rạng Đông,CTCP Bóng đèn Phích nước Rạng Đông,HOSE,chua,Đồ gia dụng,"Bóng đèn, phích nước Rạng Đông",day_kien_thuc,
+45,DQC,Điện Quang,CTCP Bóng đèn Điện Quang,HOSE,chua,Đồ gia dụng,Bóng đèn Điện Quang,day_kien_thuc,
+46,CTD,Coteccons,CTCP Xây dựng Coteccons,HOSE,chua,Xây dựng,Nhà thầu xây dựng Coteccons,day_kien_thuc,
+47,GVR,Cao su Việt Nam,Tập đoàn Công nghiệp Cao su Việt Nam - CTCP,HOSE,chua,Cao su - khu công nghiệp,Cao su Việt Nam,day_kien_thuc,
+48,DHG,Dược Hậu Giang,CTCP Dược Hậu Giang,HOSE,chua,Dược phẩm,"Hapacol, Hoạt huyết dưỡng não",day_kien_thuc,
+49,IMP,Imexpharm,CTCP Dược phẩm Imexpharm,HOSE,chua,Dược phẩm,Thuốc Imexpharm,day_kien_thuc,
+50,TRA,Traphaco,CTCP Traphaco,HOSE,chua,Dược phẩm,"Boganic, Hoạt huyết dưỡng não Traphaco",day_kien_thuc,
