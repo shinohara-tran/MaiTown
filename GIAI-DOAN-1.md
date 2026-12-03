@@ -286,13 +286,14 @@ Thẻ "Việc nên làm khi nơi bạn **đã** trả trước có dấu hiệu 
 ### 8.2 Cách làm đề xuất
 
 1. **Chuẩn hoá tên:** bỏ dấu để so (vẫn giữ bản có dấu để hiển thị), viết thường, bỏ các từ chung ("gym", "fitness", "yoga", "center", "trung tâm", "công ty", "TNHH", "cổ phần", "chi nhánh", "cơ sở"…), bỏ tên quận ở cuối.
-2. **Sinh ứng viên:** pháp nhân có tên chuẩn hoá chứa hoặc gần giống phần còn lại của tên biển hiệu (độ giống ký tự, ví dụ thư viện `rapidfuzz`), **hoặc** pháp nhân có tên thương hiệu đã được nhập tay trong `pipeline/manual/brands.csv` (thương hiệu → mã số thuế, có nguồn).
+2. **Sinh ứng viên:** pháp nhân có tên chuẩn hoá chứa hoặc gần giống phần còn lại của tên biển hiệu (độ giống ký tự, `difflib` của Python, xem `docs/decisions/10`), **hoặc** pháp nhân có tên thương hiệu đã được nhập tay trong `pipeline/manual/brands.csv` (thương hiệu → mã số thuế, có nguồn).
 3. **Chấm điểm** từ các bằng chứng: độ giống tên, khớp thương hiệu đã biết, cùng quận / phường với trụ sở hoặc chi nhánh, ngành nghề đăng ký phù hợp (thể thao, giáo dục, làm đẹp).
 4. **Ngưỡng (đề xuất, hiệu chỉnh sau):**
    - ≥ 0,9 và có khớp thương hiệu đã biết: ghép tự động, vẫn ghi "do hệ thống ghép" và bằng chứng.
    - 0,6–0,9: hỏi người dùng xác nhận trong luồng A, đồng thời đưa vào hàng chờ duyệt của Hoàng.
    - < 0,6: không ghép, nhà sương mù dày, 🟡 "Chưa xác định được pháp nhân".
-5. Phương án **thủ công luôn thắng**: ghép do Hoàng nhập (`method: manual`) không bao giờ bị thuật toán ghi đè.
+5. Phương án **thủ công luôn thắng**: ghép do Hoàng nhập (`method: manual`) không bao giờ bị thuật toán ghi đè. Nhập ở `pipeline/manual/place_matches.csv`; để trống `tax_id` nghĩa là Hoàng đã xác nhận không xác định được pháp nhân (`method: none`).
+6. Hai pháp nhân điểm chênh nhau ≤ 0,05 thì không ghép tự động, chuyển thành ứng viên (`method: candidate`).
 
 ### 8.3 Độ phủ dữ liệu (độ dày sương mù)
 
@@ -329,6 +330,8 @@ pipeline/
   manual/
     entity_facts.csv     S1, S2 nhập tay, mỗi dòng một trường (docs/decisions/09)
     brands.csv           thương hiệu → mã số thuế
+    places.csv           cơ sở OSM thiếu, id manual-<số>
+    place_matches.csv    ghép tay cơ sở → pháp nhân, luôn thắng
     news.csv             S7
     financials.csv       S5 nhập tay khi cần
   normalize.py

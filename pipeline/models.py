@@ -123,5 +123,19 @@ class Place(Strict):
     district: str | None = None
     lat: float
     lon: float
-    entity_id: str | None = None
+    entity_id: str | None = None  # chỉ có khi ghép chắc (manual hoặc auto)
+    match: Match | None = None
     osm_attribution: bool = False
+    source_url: str | None = None  # cơ sở nhập tay: nguồn chứng minh cơ sở tồn tại
+
+
+class Match(Strict):
+    # manual: Hoàng nhập, luôn thắng · auto: ghép tự động chắc chắn · candidate: chưa chắc, hỏi người dùng (mục 8.2)
+    # none: Hoàng xác nhận là không xác định được pháp nhân
+    method: Literal["manual", "auto", "candidate", "none"]
+    entity_id: str | None = None
+    confidence: float
+    evidence: list[str] = []
+
+
+Place.model_rebuild()
