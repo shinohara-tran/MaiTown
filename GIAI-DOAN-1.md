@@ -184,6 +184,9 @@ Mọi giá trị hiển thị được bọc trong:
 | `operating_cash_flow` | Lưu chuyển tiền thuần từ hoạt động kinh doanh |
 | `cash` | Tiền và tương đương tiền |
 | `current_assets`, `current_liabilities` | Để tính khả năng thanh toán ngắn hạn |
+| `receivables`, `inventories`, `fixed_assets` | Phải thu ngắn hạn, hàng tồn kho, tài sản cố định: các tầng trong thân nhà (mục 10.1) |
+
+Mỗi chỉ tiêu lấy đúng một dòng có mã số trên báo cáo (ví dụ `net_income` là mã 60, không phải 61): xem `docs/decisions/11-dinh-nghia-chi-tieu-tai-chinh.md`.
 
 Mỗi chỉ tiêu là `Sourced<number>` (đơn vị: đồng). Ngân hàng có cấu trúc báo cáo khác: hoặc loại ngân hàng khỏi bản đầu, hoặc có mapping riêng (ghi quyết định trong `docs/decisions/`).
 

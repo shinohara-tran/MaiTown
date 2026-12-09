@@ -10,6 +10,48 @@
 
 ---
 
+## Tiến độ (cập nhật 09/12/2026)
+
+Đang ở **giai đoạn 1, phần pipeline dữ liệu** (tuần 1–3 của `GIAI-DOAN-1.md` mục 14). Web app 3D và máy chủ nhỏ chưa bắt đầu.
+
+### Đã làm
+
+| Phần | Nội dung | Code |
+| --- | --- | --- |
+| Khảo sát nguồn | 7 nguồn công khai (S1–S7): định dạng, điều khoản, tần suất cập nhật, rủi ro. Ghi ở `docs/nguon-du-lieu.md` | |
+| Mô hình dữ liệu | Pydantic, mọi giá trị hiển thị bọc trong `Sourced` (link nguồn, tên nguồn, ngày công bố, ngày kiểm tra). Thiếu nguồn thì không tạo được bản ghi | `pipeline/models.py` |
+| Đọc danh sách nợ BHXH Hà Nội (S4) | Đọc bảng trong PDF bằng PyMuPDF, kiểm tra đủ dòng và khớp tổng. Chạy thử trên file tháng 10/2026: 19.218 đơn vị, tổng nợ 1.824.741.332.525 đ | `pipeline/sources/si_debt.py` |
+| Cơ sở tại Hà Nội (S6, OpenStreetMap) | Truy vấn Overpass, lọc gym / trung tâm ngoại ngữ / spa (136 cơ sở), thử lại khi máy chủ lỗi, dùng lại phiên bản trước nếu vẫn lỗi | `pipeline/sources/osm.py` |
+| Dữ liệu nhập tay có kiểm tra | CSV dạng dài, mỗi dòng một giá trị kèm nguồn và số trang PDF. Gom mọi lỗi kèm `file:dòng` rồi dừng, không xuất dữ liệu sai. Kiểm tra cân đối kế toán (tài sản = nợ + vốn, lệch ≤ 0,5%) | `pipeline/manual.py` |
+| Báo cáo tài chính 2025 | Phạm vi 50 công ty (không ngân hàng, bảo hiểm, chứng khoán), 12 chỉ tiêu gắn với mã dòng trên báo cáo theo Thông tư 200. Đã thu thập nguồn cho cả 50 công ty, đã nhập 12 công ty | `pipeline/manual/financials.csv`, `docs/nguon-bctc-2025.csv` |
+| Ghép cơ sở với pháp nhân | Bỏ dấu, bỏ từ chung, chấm điểm theo thương hiệu đã biết, độ giống tên, cùng quận. Chỉ ghép tự động khi có thương hiệu kiểm chứng và không hoà điểm; còn lại là ứng viên để người dùng xác nhận. Ghép tay luôn thắng | `pipeline/match.py` |
+| Xuất dữ liệu có phiên bản | `v<ngày>/` gồm JSON, manifest có sha256 và ghi công OSM; `latest.json` ghi sau cùng để web không đọc phải bản dở | `pipeline/export.py`, `pipeline/run.py` |
+| Kiểm thử | 42 test pytest, chỉ dùng dữ liệu giả hoặc công khai; CI chạy trên GitHub Actions | `pipeline/tests/`, `.github/workflows/ci.yml` |
+| Quyết định thiết kế | 12 quyết định có lý do và đánh đổi | `docs/decisions/` |
+
+### Nguyên tắc đã áp dụng trong code
+
+- Không nguồn thì không hiển thị; dữ liệu nhập tay sai thì dừng cả lần chạy.
+- Repo công khai: file PDF gốc (có tên chủ hộ kinh doanh) chỉ lưu ở máy, không đẩy lên. Cột thông tin cá nhân bị bỏ ngay khi đọc.
+- Ghép sai pháp nhân là lỗi nặng nhất (gán cảnh báo cho nhầm doanh nghiệp), nên thuật toán thà hỏi lại còn hơn tự ghép.
+
+### Việc tiếp theo
+
+1. Nhập nốt báo cáo tài chính (44 công ty trong phạm vi, 6 công ty để sương mù, xem `docs/decisions/12`).
+2. Đọc danh sách mã số thuế ngừng hoạt động (S2), tạo tín hiệu nợ BHXH (S4).
+3. Luật cảnh báo 🟢🟡🔴, độ phủ dữ liệu, danh sách thay đổi giữa hai phiên bản.
+4. Web app React Three Fiber, máy chủ Web Push.
+
+### Chạy thử
+
+```bash
+python -m venv .venv && .venv/Scripts/pip install -e ".[dev]"   # Linux/macOS: .venv/bin/pip
+.venv/Scripts/python -m pytest -q
+.venv/Scripts/python -X utf8 -m pipeline.run                     # xuất vào data/published/
+```
+
+---
+
 ## 1. Câu chuyện gốc và vì sao làm
 
 ### 1.1 Câu chuyện của chủ dự án
