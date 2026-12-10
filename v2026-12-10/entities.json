@@ -1,0 +1,1393 @@
+[
+ {
+  "alert": {
+   "data_coverage": 0.55,
+   "level": "green",
+   "reasons": []
+  },
+  "entity_type": "listed_company",
+  "financials": [
+   {
+    "cash": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+     "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=8",
+     "value": 10522105729992
+    },
+    "consolidated": true,
+    "current_assets": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+     "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=8",
+     "value": 58137438254908
+    },
+    "current_liabilities": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+     "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=10",
+     "value": 41524928721230
+    },
+    "equity": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+     "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=11",
+     "value": 43748040747539
+    },
+    "fixed_assets": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+     "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=9",
+     "value": 17288541848861
+    },
+    "inventories": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+     "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=8",
+     "value": 2193769802339
+    },
+    "net_income": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+     "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=12",
+     "value": 11232339450734
+    },
+    "operating_cash_flow": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+     "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=13",
+     "value": 10136043915911
+    },
+    "period": "2025",
+    "receivables": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+     "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=8",
+     "value": 14402017450105
+    },
+    "report_type": "annual_audited",
+    "revenue": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+     "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=12",
+     "value": 70112825100710
+    },
+    "total_assets": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+     "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=9",
+     "value": 88141991634625
+    },
+    "total_liabilities": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+     "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=10",
+     "value": 44393950887086
+    }
+   }
+  ],
+  "id": "mst-0101248141",
+  "legal_name": {
+   "checked_at": "2026-12-03",
+   "published_at": "2026-03-18",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+   "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=4",
+   "value": "Công ty Cổ phần FPT"
+  },
+  "registered_address": {
+   "checked_at": "2026-12-03",
+   "published_at": "2026-03-18",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT",
+   "source_url": "https://fpt.com/api/media/20260319_fpt_bctc_hop_nhat_nam_2025_da_kiem_toan_d94e52399c.pdf#page=4",
+   "value": "Số 10, Phố Phạm Văn Bạch, Phường Cầu Giấy, Thành phố Hà Nội, Việt Nam"
+  },
+  "stock_ticker": "FPT",
+  "tax_id": "0101248141"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.55,
+   "level": "green",
+   "reasons": []
+  },
+  "entity_type": "listed_company",
+  "financials": [
+   {
+    "cash": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-19",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+     "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=7",
+     "value": 713425316747
+    },
+    "consolidated": true,
+    "current_assets": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-19",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+     "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=7",
+     "value": 16933781095682
+    },
+    "current_liabilities": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-19",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+     "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=8",
+     "value": 14680701219034
+    },
+    "equity": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-19",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+     "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=8",
+     "value": 11230784642099
+    },
+    "fixed_assets": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-19",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+     "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=7",
+     "value": 5785975696638
+    },
+    "inventories": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-19",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+     "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=7",
+     "value": 1426949537850
+    },
+    "net_income": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-19",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+     "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=9",
+     "value": 3486205325101
+    },
+    "operating_cash_flow": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-19",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+     "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=10",
+     "value": 3707999191801
+    },
+    "period": "2025",
+    "receivables": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-19",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+     "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=7",
+     "value": 2152609986778
+    },
+    "report_type": "annual_audited",
+    "revenue": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-19",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+     "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=9",
+     "value": 19506715309156
+    },
+    "total_assets": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-19",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+     "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=7",
+     "value": 26104774744853
+    },
+    "total_liabilities": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-19",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+     "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=8",
+     "value": 14873990102754
+    }
+   }
+  ],
+  "id": "mst-0101778163",
+  "legal_name": {
+   "checked_at": "2026-12-03",
+   "published_at": "2026-03-19",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+   "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=3",
+   "value": "Công ty Cổ phần Viễn thông FPT"
+  },
+  "registered_address": {
+   "checked_at": "2026-12-03",
+   "published_at": "2026-03-19",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - FPT Telecom",
+   "source_url": "https://fpt.vn/storage/upload/files/reports/bctc_hop_nhat_2025_kiem_toan.pdf#page=3",
+   "value": "Tầng 2, Tòa nhà FPT Cầu Giấy, Số 17 Phố Duy Tân, Phường Cầu Giấy, Hà Nội, Việt Nam"
+  },
+  "stock_ticker": "FOX",
+  "tax_id": "0101778163"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.55,
+   "level": "green",
+   "reasons": []
+  },
+  "entity_type": "listed_company",
+  "financials": [
+   {
+    "cash": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+     "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=8",
+     "value": 10986580442252
+    },
+    "consolidated": true,
+    "current_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+     "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=8",
+     "value": 49719146269227
+    },
+    "current_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+     "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=10",
+     "value": 46604740621386
+    },
+    "equity": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+     "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=10",
+     "value": 24809183292173
+    },
+    "fixed_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+     "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=9",
+     "value": 34938480568605
+    },
+    "inventories": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+     "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=8",
+     "value": 2194104588398
+    },
+    "net_income": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+     "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=11",
+     "value": 2123433422922
+    },
+    "operating_cash_flow": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+     "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=12",
+     "value": 1509051393021
+    },
+    "period": "2025",
+    "receivables": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+     "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=8",
+     "value": 33547327983359
+    },
+    "report_type": "annual_audited",
+    "revenue": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+     "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=11",
+     "value": 82092949674406
+    },
+    "total_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+     "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=9",
+     "value": 139391011113158
+    },
+    "total_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+     "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=10",
+     "value": 114581827820985
+    }
+   }
+  ],
+  "id": "mst-0102325399",
+  "legal_name": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-26",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+   "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=14",
+   "value": "Công ty Cổ phần Hàng không Vietjet"
+  },
+  "registered_address": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-26",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Vietjet",
+   "source_url": "https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-tai-chinh-kiem-toan/2025/20260330%20-%20VJC%20-%20BCTC%20Hop%20nhat%202025%20VN%20seal.pdf#page=14",
+   "value": "Số 302/3 phố Kim Mã, phường Ngọc Hà, thành phố Hà Nội"
+  },
+  "stock_ticker": "VJC",
+  "tax_id": "0102325399"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.4,
+   "level": "green",
+   "reasons": []
+  },
+  "entity_type": "listed_company",
+  "financials": [
+   {
+    "cash": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+     "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=7",
+     "value": 522025257031
+    },
+    "consolidated": true,
+    "current_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+     "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=7",
+     "value": 18614031193890
+    },
+    "current_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+     "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=9",
+     "value": 6874318773629
+    },
+    "equity": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+     "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=9",
+     "value": 13274913459412
+    },
+    "fixed_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+     "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=8",
+     "value": 855770473476
+    },
+    "inventories": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+     "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=7",
+     "value": 15835334529837
+    },
+    "net_income": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+     "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=10",
+     "value": 2828497462890
+    },
+    "operating_cash_flow": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+     "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=11",
+     "value": 18890403841
+    },
+    "period": "2025",
+    "receivables": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+     "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=7",
+     "value": 153980309545
+    },
+    "report_type": "annual_audited",
+    "revenue": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+     "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=10",
+     "value": 34976042929392
+    },
+    "total_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+     "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=8",
+     "value": 20163630247041
+    },
+    "total_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-18",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+     "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=9",
+     "value": 6888716787629
+    }
+   }
+  ],
+  "id": "mst-0300521758",
+  "legal_name": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-18",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+   "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=3",
+   "value": "Công ty Cổ phần Vàng bạc Đá quý Phú Nhuận"
+  },
+  "registered_address": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-18",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - PNJ",
+   "source_url": "https://cdn.pnj.io/images/quan-he-co-dong/2025/21b-20260319-PNJ-BCTC-kiem-toan-nam-2025-Hop-nhat-VN-EN.pdf#page=3",
+   "value": "170E Phan Đăng Lưu, Phường Đức Nhuận, Thành phố Hồ Chí Minh, Việt Nam"
+  },
+  "stock_ticker": "PNJ",
+  "tax_id": "0300521758"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.4,
+   "level": "green",
+   "reasons": []
+  },
+  "entity_type": "listed_company",
+  "financials": [
+   {
+    "cash": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+     "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=6",
+     "value": 4016881626734
+    },
+    "consolidated": true,
+    "current_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+     "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=6",
+     "value": 22140977869887
+    },
+    "current_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+     "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=8",
+     "value": 8880281129189
+    },
+    "equity": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+     "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=9",
+     "value": 22999815076554
+    },
+    "fixed_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+     "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=7",
+     "value": 5068260417283
+    },
+    "inventories": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+     "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=6",
+     "value": 2027351808101
+    },
+    "net_income": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+     "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=10",
+     "value": 4573125077058
+    },
+    "operating_cash_flow": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+     "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=12",
+     "value": 3898884563124
+    },
+    "period": "2025",
+    "receivables": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+     "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=6",
+     "value": 902822762749
+    },
+    "report_type": "annual_audited",
+    "revenue": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+     "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=10",
+     "value": 25888192228121
+    },
+    "total_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+     "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=7",
+     "value": 32597353623714
+    },
+    "total_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+     "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=8",
+     "value": 9597538547160
+    }
+   }
+  ],
+  "id": "mst-0300583659",
+  "legal_name": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-26",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+   "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=2",
+   "value": "Tổng Công ty Cổ phần Bia - Rượu - Nước Giải Khát Sài Gòn"
+  },
+  "registered_address": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-26",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Sabeco",
+   "source_url": "https://www.sabeco.com.vn/Data/Sites/1/media/co%20dong/bao%20cao%20tai%20chinh/2026/2026-03-26/2025FS-CONSO-VN.pdf#page=2",
+   "value": "Số 187, Đường Nguyễn Chí Thanh, Phường Chợ Lớn, Thành phố Hồ Chí Minh, Việt Nam"
+  },
+  "stock_ticker": "SAB",
+  "tax_id": "0300583659"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.4,
+   "level": "green",
+   "reasons": []
+  },
+  "entity_type": "listed_company",
+  "financials": [
+   {
+    "cash": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-02-27",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+     "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=7",
+     "value": 1794879718871
+    },
+    "consolidated": true,
+    "current_assets": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-02-27",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+     "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=7",
+     "value": 36261180908033
+    },
+    "current_liabilities": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-02-27",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+     "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=9",
+     "value": 18520286019795
+    },
+    "equity": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-02-27",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+     "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=9",
+     "value": 34483015286107
+    },
+    "fixed_assets": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-02-27",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+     "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=8",
+     "value": 12648916412221
+    },
+    "inventories": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-02-27",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+     "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=7",
+     "value": 6839279842936
+    },
+    "net_income": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-02-27",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+     "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=10",
+     "value": 9413589732469
+    },
+    "operating_cash_flow": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-02-27",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+     "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=12",
+     "value": 8668137048520
+    },
+    "period": "2025",
+    "receivables": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-02-27",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+     "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=7",
+     "value": 6027719081073
+    },
+    "report_type": "annual_audited",
+    "revenue": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-02-27",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+     "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=10",
+     "value": 63645886756227
+    },
+    "total_assets": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-02-27",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+     "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=8",
+     "value": 53312370717301
+    },
+    "total_liabilities": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-02-27",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+     "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=9",
+     "value": 18829355431194
+    }
+   }
+  ],
+  "id": "mst-0300588569",
+  "legal_name": {
+   "checked_at": "2026-12-03",
+   "published_at": "2026-02-27",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+   "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=3",
+   "value": "Công ty Cổ phần Sữa Việt Nam"
+  },
+  "registered_address": {
+   "checked_at": "2026-12-03",
+   "published_at": "2026-02-27",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Vinamilk",
+   "source_url": "https://d8um25gjecm9v.cloudfront.net/cms/20260227_BCTC_KIEM_TOAN_2025_HOP_NHAT_VN_94f1e76e45.pdf#page=3",
+   "value": "10 Tân Trào, Phường Tân Mỹ, Thành phố Hồ Chí Minh, Việt Nam"
+  },
+  "stock_ticker": "VNM",
+  "tax_id": "0300588569"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.4,
+   "level": "green",
+   "reasons": []
+  },
+  "entity_type": "listed_company",
+  "financials": [
+   {
+    "cash": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-28",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+     "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=6",
+     "value": 1622294838770
+    },
+    "consolidated": true,
+    "current_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-28",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+     "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=6",
+     "value": 6206216188548
+    },
+    "current_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-28",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+     "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=8",
+     "value": 2342521762972
+    },
+    "equity": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-28",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+     "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=9",
+     "value": 14918254153163
+    },
+    "fixed_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-28",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+     "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=7",
+     "value": 5584162628010
+    },
+    "inventories": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-28",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+     "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=6",
+     "value": 92477952063
+    },
+    "net_income": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-28",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+     "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=10",
+     "value": 2302523181352
+    },
+    "operating_cash_flow": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-28",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+     "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=11",
+     "value": 2142022560788
+    },
+    "period": "2025",
+    "receivables": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-28",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+     "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=6",
+     "value": 1398735264841
+    },
+    "report_type": "annual_audited",
+    "revenue": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-28",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+     "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=10",
+     "value": 5956025297015
+    },
+    "total_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-28",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+     "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=7",
+     "value": 19826401375577
+    },
+    "total_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-28",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+     "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=8",
+     "value": 4908147222414
+    }
+   }
+  ],
+  "id": "mst-0301116791",
+  "legal_name": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-28",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+   "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=3",
+   "value": "Công ty Cổ phần Gemadept"
+  },
+  "registered_address": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-28",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Gemadept",
+   "source_url": "https://www.gemadept.com.vn/wp-content/uploads/2026/03/20260330-GMD-BCTC-Hop-nhat-Kiem-toan-nam-2025.pdf#page=3",
+   "value": "6 Lê Thánh Tôn, Phường Sài Gòn, TP. Hồ Chí Minh, Việt Nam"
+  },
+  "stock_ticker": "GMD",
+  "tax_id": "0301116791"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.4,
+   "level": "green",
+   "reasons": []
+  },
+  "entity_type": "listed_company",
+  "financials": [
+   {
+    "cash": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-31",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+     "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=8",
+     "value": 1541628761456
+    },
+    "consolidated": true,
+    "current_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-31",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+     "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=8",
+     "value": 6674909250681
+    },
+    "current_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-31",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+     "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=10",
+     "value": 5066436251287
+    },
+    "equity": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-31",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+     "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=10",
+     "value": 7738038920499
+    },
+    "fixed_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-31",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+     "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=9",
+     "value": 2522098803816
+    },
+    "inventories": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-31",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+     "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=8",
+     "value": 1504306826902
+    },
+    "net_income": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-31",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+     "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=11",
+     "value": 587493288554
+    },
+    "operating_cash_flow": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-31",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+     "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=13",
+     "value": 86177087316
+    },
+    "period": "2025",
+    "receivables": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-31",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+     "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=8",
+     "value": 3158284881898
+    },
+    "report_type": "annual_audited",
+    "revenue": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-31",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+     "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=11",
+     "value": 9054523968593
+    },
+    "total_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-31",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+     "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=9",
+     "value": 13907212327484
+    },
+    "total_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-31",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+     "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=10",
+     "value": 6169173406985
+    }
+   }
+  ],
+  "id": "mst-0302705302",
+  "legal_name": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-31",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+   "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=15",
+   "value": "Công ty Cổ phần Tập đoàn Kido"
+  },
+  "registered_address": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-31",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Kido",
+   "source_url": "https://www.kdc.vn/files/documents/20260331%20-%20KDC%20-%20BCTC%20hop%20nhat%20nam%202025%20kiem%20toan.pdf#page=15",
+   "value": "Lầu 3, Tháp V5, Sunrise City South, số 23 Nguyễn Hữu Thọ, Phường Tân Hưng, Thành phố Hồ Chí Minh"
+  },
+  "tax_id": "0302705302"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.4,
+   "level": "green",
+   "reasons": []
+  },
+  "entity_type": "listed_company",
+  "financials": [
+   {
+    "cash": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-23",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+     "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=7",
+     "value": 4999925717187
+    },
+    "consolidated": true,
+    "current_assets": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-23",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+     "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=7",
+     "value": 77201650782966
+    },
+    "current_liabilities": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-23",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+     "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=8",
+     "value": 50769502237457
+    },
+    "equity": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-23",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+     "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=8",
+     "value": 33176117374577
+    },
+    "fixed_assets": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-23",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+     "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=7",
+     "value": 2598189217583
+    },
+    "inventories": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-23",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+     "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=7",
+     "value": 27266851974258
+    },
+    "net_income": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-23",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+     "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=9",
+     "value": 7072622885875
+    },
+    "operating_cash_flow": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-23",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+     "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=10",
+     "value": 6096140690215
+    },
+    "period": "2025",
+    "receivables": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-23",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+     "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=7",
+     "value": 10182835978469
+    },
+    "report_type": "annual_audited",
+    "revenue": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-23",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+     "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=9",
+     "value": 155928145619367
+    },
+    "total_assets": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-23",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+     "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=7",
+     "value": 83945619612034
+    },
+    "total_liabilities": {
+     "checked_at": "2026-12-03",
+     "published_at": "2026-03-23",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+     "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=8",
+     "value": 50769502237457
+    }
+   }
+  ],
+  "id": "mst-0306731335",
+  "legal_name": {
+   "checked_at": "2026-12-03",
+   "published_at": "2026-03-23",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+   "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=3",
+   "value": "Công ty Cổ phần Đầu tư Thế Giới Di Động"
+  },
+  "registered_address": {
+   "checked_at": "2026-12-03",
+   "published_at": "2026-03-23",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - MWG",
+   "source_url": "https://cdnv2.tgdd.vn/mwgvn/investorrelations/files/posts/2026/3/5679/8d/2c/8d2c28cb4822955f98e31dcfe587f1d7.pdf#page=3",
+   "value": "Số 222, Đường Yersin, Phường Thủ Dầu Một, Thành phố Hồ Chí Minh, Việt Nam"
+  },
+  "stock_ticker": "MWG",
+  "tax_id": "0306731335"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.4,
+   "level": "green",
+   "reasons": []
+  },
+  "entity_type": "listed_company",
+  "financials": [
+   {
+    "cash": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-24",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+     "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=7",
+     "value": 8300890304205
+    },
+    "consolidated": true,
+    "current_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-24",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+     "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=7",
+     "value": 103659402759724
+    },
+    "current_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-24",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+     "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=9",
+     "value": 94186268324508
+    },
+    "equity": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-24",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+     "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=9",
+     "value": 131220010876575
+    },
+    "fixed_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-24",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+     "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=8",
+     "value": 133608057859977
+    },
+    "inventories": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-24",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+     "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=7",
+     "value": 52828227344442
+    },
+    "net_income": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-24",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+     "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=10",
+     "value": 15514931571606
+    },
+    "operating_cash_flow": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-24",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+     "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=11",
+     "value": 17365859056591
+    },
+    "period": "2025",
+    "receivables": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-24",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+     "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=7",
+     "value": 15042323117690
+    },
+    "report_type": "annual_audited",
+    "revenue": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-24",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+     "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=10",
+     "value": 156116094618482
+    },
+    "total_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-24",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+     "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=8",
+     "value": 257899200817547
+    },
+    "total_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-24",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+     "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=9",
+     "value": 126679189940972
+    }
+   }
+  ],
+  "id": "mst-0900189284",
+  "legal_name": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-24",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+   "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=13",
+   "value": "Công ty Cổ phần Tập đoàn Hòa Phát"
+  },
+  "registered_address": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-24",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Hòa Phát",
+   "source_url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/03/20260327-hpg-bctc-hop-nhat-nam-2025-sau-kiem-toan.pdf#page=13",
+   "value": "Khu Công nghiệp Phố Nối A, xã Nguyễn Văn Linh, tỉnh Hưng Yên, Việt Nam"
+  },
+  "stock_ticker": "HPG",
+  "tax_id": "0900189284"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.4,
+   "level": "green",
+   "reasons": []
+  },
+  "entity_type": "listed_company",
+  "financials": [
+   {
+    "cash": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-30",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+     "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=7",
+     "value": 2008261260343
+    },
+    "consolidated": true,
+    "current_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-30",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+     "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=7",
+     "value": 9321970265394
+    },
+    "current_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-30",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+     "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=9",
+     "value": 3311251179674
+    },
+    "equity": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-30",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+     "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=9",
+     "value": 10044873548566
+    },
+    "fixed_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-30",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+     "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=8",
+     "value": 3310396934595
+    },
+    "inventories": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-30",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+     "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=7",
+     "value": 2784994459066
+    },
+    "net_income": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-30",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+     "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=10",
+     "value": 1506795315615
+    },
+    "operating_cash_flow": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-30",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+     "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=11",
+     "value": 2407151117141
+    },
+    "period": "2025",
+    "receivables": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-30",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+     "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=7",
+     "value": 1984670923966
+    },
+    "report_type": "annual_audited",
+    "revenue": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-30",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+     "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=10",
+     "value": 12020897758218
+    },
+    "total_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-30",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+     "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=8",
+     "value": 13408288560345
+    },
+    "total_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-03-30",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+     "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=9",
+     "value": 3363415011779
+    }
+   }
+  ],
+  "id": "mst-1400112623",
+  "legal_name": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-30",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+   "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=3",
+   "value": "Công ty Cổ phần Vĩnh Hoàn"
+  },
+  "registered_address": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-03-30",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Vĩnh Hoàn",
+   "source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/03/VHC-_BCTC-hop-nhat-kiem-toan-2025_VN.pdf#page=3",
+   "value": "Quốc lộ 30, Phường Mỹ Ngãi, Tỉnh Đồng Tháp, Việt Nam"
+  },
+  "stock_ticker": "VHC",
+  "tax_id": "1400112623"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.4,
+   "level": "green",
+   "reasons": []
+  },
+  "entity_type": "listed_company",
+  "financials": [
+   {
+    "cash": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-02-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+     "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=7",
+     "value": 272162624875
+    },
+    "consolidated": true,
+    "current_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-02-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+     "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=7",
+     "value": 10880768027045
+    },
+    "current_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-02-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+     "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=8",
+     "value": 3544457081077
+    },
+    "equity": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-02-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+     "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=8",
+     "value": 10645778709185
+    },
+    "fixed_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-02-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+     "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=7",
+     "value": 3141000317420
+    },
+    "inventories": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-02-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+     "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=7",
+     "value": 1365867430934
+    },
+    "net_income": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-02-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+     "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=9",
+     "value": 1916482764451
+    },
+    "operating_cash_flow": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-02-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+     "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=10",
+     "value": 2106348502955
+    },
+    "period": "2025",
+    "receivables": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-02-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+     "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=7",
+     "value": 1075643037162
+    },
+    "report_type": "annual_audited",
+    "revenue": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-02-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+     "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=9",
+     "value": 10574875899983
+    },
+    "total_assets": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-02-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+     "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=7",
+     "value": 14350118600886
+    },
+    "total_liabilities": {
+     "checked_at": "2026-12-07",
+     "published_at": "2026-02-26",
+     "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+     "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=8",
+     "value": 3704339891701
+    }
+   }
+  ],
+  "id": "mst-4300205943",
+  "legal_name": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-02-26",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+   "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=3",
+   "value": "Công ty Cổ phần Đường Quảng Ngãi"
+  },
+  "registered_address": {
+   "checked_at": "2026-12-07",
+   "published_at": "2026-02-26",
+   "source_name": "BCTC hợp nhất kiểm toán 2025 - Đường Quảng Ngãi",
+   "source_url": "https://qns.com.vn/upload/product/vi-2025-skt-bc-hop-nhat-full-1772104459.pdf#page=3",
+   "value": "02 Nguyễn Chí Thanh, Phường Nghĩa Lộ, Tỉnh Quảng Ngãi"
+  },
+  "stock_ticker": "QNS",
+  "tax_id": "4300205943"
+ }
+]

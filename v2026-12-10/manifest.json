@@ -1,0 +1,17 @@
+{
+ "version": "v2026-12-10",
+ "generated_at": "2026-12-10T11:05:05+00:00",
+ "counts": {
+  "entities": 12,
+  "places": 137,
+  "signals": 0
+ },
+ "files": {
+  "entities.json": "ae45041e60bfc855ff70502bd627cdef7876507c60519a8ed4af0035d69800a7",
+  "places-hanoi.json": "ecb2e0537455b9ceb6f73d60085ff89eff6bf6507fdf5602792eea27676a2221",
+  "signals.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+ },
+ "attribution": [
+  "© OpenStreetMap contributors (ODbL)"
+ ]
+}

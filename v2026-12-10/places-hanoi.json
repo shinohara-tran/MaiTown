@@ -1,0 +1,2888 @@
+[
+ {
+  "address": "28N7A Phố Nguyễn Thị Thập",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Trung tâm Ngoại Ngữ NP Education (Nhung Phạm)",
+  "district": "Thanh Xuân",
+  "id": "osm-node-10008397011",
+  "lat": 21.0050881,
+  "lon": 105.8007421,
+  "osm_attribution": true,
+  "ward": "Nhân Chính"
+ },
+ {
+  "address": "36 Phố Hoàng Cầu",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Thẩm mỹ viện Orchard Group",
+  "district": "Đống Đa",
+  "id": "osm-node-10196169252",
+  "lat": 21.0181525,
+  "lon": 105.8240192,
+  "osm_attribution": true,
+  "ward": "Phường Ô Chợ Dừa"
+ },
+ {
+  "address": "2 Phố Mai Anh Tuấn",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Thẩm mỹ Huy Hoàng",
+  "district": "Quận Đống Đa",
+  "id": "osm-node-10198711515",
+  "lat": 21.0182105,
+  "lon": 105.8237429,
+  "osm_attribution": true,
+  "ward": "Phường Ô Chợ Dừa"
+ },
+ {
+  "address": "267 Phố Trần Quốc Hoàn",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Hoàn Mỹ Clinic",
+  "district": "Quận Cầu Giấy",
+  "id": "osm-node-10248628273",
+  "lat": 21.0416964,
+  "lon": 105.7816053,
+  "osm_attribution": true,
+  "ward": "Phường Dịch Vọng Hậu"
+ },
+ {
+  "address": "20 Đường Thụy Khuê",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "British Council Thuỵ Khuê",
+  "district": "Tây Hồ",
+  "id": "osm-node-10774406294",
+  "lat": 21.0416258,
+  "lon": 105.8281738,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Hương Anh Beauty Spa",
+  "id": "osm-node-10846785320",
+  "lat": 21.0485582,
+  "lon": 105.8075063,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Minh Trang Spa",
+  "id": "osm-node-11159386676",
+  "lat": 21.2074429,
+  "lon": 105.415567,
+  "osm_attribution": true
+ },
+ {
+  "address": "2 Phố Chương Dương Độ",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Fit24",
+  "district": "Hoàn Kiếm",
+  "id": "osm-node-11197639619",
+  "lat": 21.0285734,
+  "lon": 105.8587721,
+  "osm_attribution": true,
+  "ward": "Chương Dương Độ"
+ },
+ {
+  "address": "174 Ngõ Xã Đàn 2",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Trung tâm Anh ngữ Ms Lan",
+  "district": "Đống Đa",
+  "id": "osm-node-11211915130",
+  "lat": 21.0133012,
+  "lon": 105.831816,
+  "osm_attribution": true,
+  "ward": "Nam Đồng"
+ },
+ {
+  "address": "194 Ngõ Xã Đàn 2",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Green Spa",
+  "district": "Đống Đa",
+  "id": "osm-node-11211915134",
+  "lat": 21.0129643,
+  "lon": 105.8321093,
+  "osm_attribution": true,
+  "ward": "Nam Đồng"
+ },
+ {
+  "address": "17 Ngõ 234 Hoàng Quốc Việt",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Spa Mai Lê",
+  "district": "Quận Bắc Từ Liêm",
+  "id": "osm-node-11211967775",
+  "lat": 21.0485018,
+  "lon": 105.7841769,
+  "osm_attribution": true,
+  "ward": "Phường Cổ Nhuế 1"
+ },
+ {
+  "address": "190 Ngõ Xã Đàn 2",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Tiếng Trung Anlaoshi",
+  "district": "Đống Đa",
+  "id": "osm-node-11217641979",
+  "lat": 21.0130092,
+  "lon": 105.8320383,
+  "osm_attribution": true,
+  "ward": "Nam Đồng"
+ },
+ {
+  "address": "186 Ngõ Xã Đàn 2",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Deutsch Liebe",
+  "district": "Đống Đa",
+  "id": "osm-node-11217641980",
+  "lat": 21.0130671,
+  "lon": 105.831986,
+  "osm_attribution": true,
+  "ward": "Nam Đồng"
+ },
+ {
+  "address": "31 Ngõ 234 Hoàng Quốc Việt",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Healthy & Beauty Việt Nam",
+  "district": "Quận Bắc Từ Liêm",
+  "id": "osm-node-11227192944",
+  "lat": 21.0488962,
+  "lon": 105.7841221,
+  "osm_attribution": true,
+  "ward": "Phường Cổ Nhuế 1"
+ },
+ {
+  "address": "173 Ngõ Xã Đàn 2",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "TH Education",
+  "district": "Đống Đa",
+  "id": "osm-node-11277792308",
+  "lat": 21.0144095,
+  "lon": 105.8315908,
+  "osm_attribution": true,
+  "ward": "Nam Đồng"
+ },
+ {
+  "address": "26 Ngõ 211 Xã Đàn",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Eikoh Vietnam",
+  "district": "Đống Đa",
+  "id": "osm-node-11281683486",
+  "lat": 21.0154352,
+  "lon": 105.8318446,
+  "osm_attribution": true,
+  "ward": "Nam Đồng"
+ },
+ {
+  "address": "239 Phố Xã Đàn",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Lapari Beauty Center",
+  "district": "Đống Đa",
+  "id": "osm-node-11281683532",
+  "lat": 21.0165172,
+  "lon": 105.8314302,
+  "osm_attribution": true,
+  "ward": "Nam Đồng"
+ },
+ {
+  "address": "141 Đường Đê La Thành",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Charis Beauty & Spa",
+  "district": "Đống Đa",
+  "id": "osm-node-11286564280",
+  "lat": 21.0172833,
+  "lon": 105.8316676,
+  "osm_attribution": true,
+  "ward": "Nam Đồng"
+ },
+ {
+  "address": "115 Đường Đê La Thành",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Spa Mỹ Á Beauty & Clinic",
+  "district": "Đống Đa",
+  "id": "osm-node-11295820790",
+  "lat": 21.0167398,
+  "lon": 105.8322029,
+  "osm_attribution": true,
+  "ward": "Nam Đồng"
+ },
+ {
+  "address": "366 Phố Xã Đàn",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "IELTS Fighter",
+  "district": "Đống Đa",
+  "id": "osm-node-11301620131",
+  "lat": 21.0146755,
+  "lon": 105.8341453,
+  "osm_attribution": true,
+  "ward": "Nam Đồng"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Thẩm mỹ Hoàng Tuấn",
+  "id": "osm-node-11372720515",
+  "lat": 20.9915555,
+  "lon": 105.9459204,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "United Fitness",
+  "id": "osm-node-11389774669",
+  "lat": 21.055941,
+  "lon": 105.8670741,
+  "osm_attribution": true
+ },
+ {
+  "address": "179 Phố Bùi Thị Xuân",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "AuViet Beauty Salon & Spa",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11462471454",
+  "lat": 21.0119656,
+  "lon": 105.849899,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "88A Phố Mai Hắc Đế",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Phương Anh Beauty & Spa",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11470110664",
+  "lat": 21.0129394,
+  "lon": 105.8509006,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "145 Phố Triệu Việt Vương",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "The MOC Beauty Lab",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11470121169",
+  "lat": 21.0127533,
+  "lon": 105.8505567,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "141 Phố Bùi Thị Xuân",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Maikan Spa & Academy",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11486942489",
+  "lat": 21.0137761,
+  "lon": 105.8500117,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "135-137 Phố Bùi Thị Xuân",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Dencoss Luxury Health Care & Spa",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11486942491",
+  "lat": 21.0139295,
+  "lon": 105.8500226,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "119 Phố Bùi Thị Xuân",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "H.E.R Beauty Clinic",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11486942496",
+  "lat": 21.0144668,
+  "lon": 105.8500204,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "35-37 Phố Tuệ Tĩnh",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Menard Shop & Spa",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11486942536",
+  "lat": 21.0150519,
+  "lon": 105.8500618,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "110C Phố Triệu Việt Vương",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Aoki Beauty",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11491092586",
+  "lat": 21.0149172,
+  "lon": 105.8502567,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "136 Phố Triệu Việt Vương",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Rohto Aohal Clinic",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11491290556",
+  "lat": 21.014259,
+  "lon": 105.8502446,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "123 Phố Triệu Việt Vương",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "SeSe Beauty",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11505669847",
+  "lat": 21.01391,
+  "lon": 105.8505967,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "88C Phố Bùi Thị Xuân",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Emma Lab",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11510383976",
+  "lat": 21.0149747,
+  "lon": 105.84982,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Toàn Thắng Gym",
+  "id": "osm-node-11556835427",
+  "lat": 21.0424533,
+  "lon": 105.7882031,
+  "osm_attribution": true
+ },
+ {
+  "address": "475 Đường Hoàng Quốc Việt",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "AM Education",
+  "district": "Quận Bắc Từ Liêm",
+  "id": "osm-node-11563157245",
+  "lat": 21.045898,
+  "lon": 105.7845372,
+  "osm_attribution": true,
+  "ward": "Phường Cổ Nhuế 1"
+ },
+ {
+  "address": "461 Đường Hoàng Quốc Việt",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Anh ngữ Ms. Hoa",
+  "district": "Quận Bắc Từ Liêm",
+  "id": "osm-node-11563334811",
+  "lat": 21.0458995,
+  "lon": 105.7849479,
+  "osm_attribution": true,
+  "ward": "Phường Cổ Nhuế 1"
+ },
+ {
+  "address": "457 Đường Hoàng Quốc Việt",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Dũng Mori",
+  "district": "Quận Bắc Từ Liêm",
+  "id": "osm-node-11563334813",
+  "lat": 21.0458992,
+  "lon": 105.7850346,
+  "osm_attribution": true,
+  "ward": "Phường Cổ Nhuế 1"
+ },
+ {
+  "address": "449 Đường Hoàng Quốc Việt",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Ngoại ngữ Hà Nội",
+  "district": "Quận Bắc Từ Liêm",
+  "id": "osm-node-11563334818",
+  "lat": 21.0459015,
+  "lon": 105.7852663,
+  "osm_attribution": true,
+  "ward": "Phường Cổ Nhuế 1"
+ },
+ {
+  "address": "2A Ngõ 61 Phạm Tuấn Tài",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Ogana Spa Cosmetics",
+  "district": "Quận Bắc Từ Liêm",
+  "id": "osm-node-11563431180",
+  "lat": 21.0453348,
+  "lon": 105.7860713,
+  "osm_attribution": true,
+  "ward": "Phường Cổ Nhuế 1"
+ },
+ {
+  "address": "3 Ngõ 61 Phạm Tuấn Tài",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Spa Quỳnh Hương",
+  "district": "Quận Bắc Từ Liêm",
+  "id": "osm-node-11563520043",
+  "lat": 21.0451431,
+  "lon": 105.7861238,
+  "osm_attribution": true,
+  "ward": "Phường Cổ Nhuế 1"
+ },
+ {
+  "address": "55 Phố Phạm Tuấn Tài",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Spa H2 Beauty",
+  "district": "Quận Bắc Từ Liêm",
+  "id": "osm-node-11563562479",
+  "lat": 21.0450824,
+  "lon": 105.7862741,
+  "osm_attribution": true,
+  "ward": "Phường Cổ Nhuế 1"
+ },
+ {
+  "address": "35 Phố Phạm Tuấn Tài",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Amslink",
+  "district": "Quận Cầu Giấy",
+  "id": "osm-node-11563562484",
+  "lat": 21.0443574,
+  "lon": 105.7862749,
+  "osm_attribution": true,
+  "ward": "Phường Dịch Vọng Hậu"
+ },
+ {
+  "address": "33 Phố Phạm Tuấn Tài",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "IPP IELTS",
+  "district": "Quận Cầu Giấy",
+  "id": "osm-node-11563562485",
+  "lat": 21.0442283,
+  "lon": 105.7862613,
+  "osm_attribution": true,
+  "ward": "Phường Dịch Vọng Hậu"
+ },
+ {
+  "address": "36 Phố Phạm Tuấn Tài",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Apollo English",
+  "district": "Quận Cầu Giấy",
+  "id": "osm-node-11563562486",
+  "lat": 21.044157,
+  "lon": 105.7862634,
+  "osm_attribution": true,
+  "ward": "Phường Dịch Vọng Hậu"
+ },
+ {
+  "address": "25 Phố Phạm Tuấn Tài",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Thanhmaihsk",
+  "district": "Quận Cầu Giấy",
+  "id": "osm-node-11563562488",
+  "lat": 21.0440528,
+  "lon": 105.7862655,
+  "osm_attribution": true,
+  "ward": "Phường Dịch Vọng Hậu"
+ },
+ {
+  "address": "63 Đường Đặng Thùy Trâm",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Dream House",
+  "district": "Quận Cầu Giấy",
+  "id": "osm-node-11564316608",
+  "lat": 21.0440579,
+  "lon": 105.7858858,
+  "osm_attribution": true,
+  "ward": "Phường Dịch Vọng Hậu"
+ },
+ {
+  "address": "37 Phố Đặng Thùy Trâm",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Lan Beauty Center",
+  "district": "Quận Bắc Từ Liêm",
+  "id": "osm-node-11564316610",
+  "lat": 21.0445242,
+  "lon": 105.7852792,
+  "osm_attribution": true,
+  "ward": "Phường Cổ Nhuế 1"
+ },
+ {
+  "address": "10 Ngách 61/33 Phạm Tuấn Tài",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Anh Ngữ A&U",
+  "district": "Quận Bắc Từ Liêm",
+  "id": "osm-node-11564331892",
+  "lat": 21.0449107,
+  "lon": 105.7850919,
+  "osm_attribution": true,
+  "ward": "Phường Cổ Nhuế 1"
+ },
+ {
+  "address": "3 Ngõ 6 Đặng Thùy Trâm",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Kosei",
+  "district": "Quận Bắc Từ Liêm",
+  "id": "osm-node-11568539978",
+  "lat": 21.0446886,
+  "lon": 105.7843066,
+  "osm_attribution": true,
+  "ward": "Phường Cổ Nhuế 1"
+ },
+ {
+  "address": "44 Phố Đặng Thùy Trâm",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Dr. Zo Spa & Clinic",
+  "district": "Quận Cầu Giấy",
+  "id": "osm-node-11568907803",
+  "lat": 21.0438221,
+  "lon": 105.7857489,
+  "osm_attribution": true,
+  "ward": "Phường Dịch Vọng Hậu"
+ },
+ {
+  "address": "16 Ngõ 1 Phạm Tuấn Tài",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "The Book Garden",
+  "district": "Quận Cầu Giấy",
+  "id": "osm-node-11569613661",
+  "lat": 21.0426988,
+  "lon": 105.785698,
+  "osm_attribution": true,
+  "ward": "Phường Dịch Vọng Hậu"
+ },
+ {
+  "address": "3 Ngách 3/1 Phạm Tuấn Tài",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "IELTS Mentor",
+  "district": "Quận Cầu Giấy",
+  "id": "osm-node-11571705770",
+  "lat": 21.0428567,
+  "lon": 105.7859762,
+  "osm_attribution": true,
+  "ward": "Phường Dịch Vọng Hậu"
+ },
+ {
+  "address": "5 Ngách 3/1 Phạm Tuấn Tài",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Mộc Tấm Spa",
+  "district": "Quận Cầu Giấy",
+  "id": "osm-node-11571705771",
+  "lat": 21.0428583,
+  "lon": 105.7859301,
+  "osm_attribution": true,
+  "ward": "Phường Dịch Vọng Hậu"
+ },
+ {
+  "address": "44 Phố Trần Quốc Hoàn",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "IELTS Fighter",
+  "district": "Quận Cầu Giấy",
+  "id": "osm-node-11572142328",
+  "lat": 21.041801,
+  "lon": 105.7864212,
+  "osm_attribution": true,
+  "ward": "Phường Dịch Vọng Hậu"
+ },
+ {
+  "address": "35 Ngách 3/1 Phạm Tuấn Tài",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Tiếng Trung Khởi Nguyên",
+  "district": "Quận Cầu Giấy",
+  "id": "osm-node-11586911194",
+  "lat": 21.0428512,
+  "lon": 105.7851564,
+  "osm_attribution": true,
+  "ward": "Phường Dịch Vọng Hậu"
+ },
+ {
+  "address": "60 Phố Tuệ Tĩnh",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Oceania Spa & Clinic",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11591740415",
+  "lat": 21.0153512,
+  "lon": 105.8495224,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "32 Phố Tuệ Tĩnh",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Junhee Beauty Center",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11613547703",
+  "lat": 21.0153642,
+  "lon": 105.8502914,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "100 Phố Triệu Việt Vương",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Viện thẩm mỹ Korea",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11613547714",
+  "lat": 21.0156478,
+  "lon": 105.8502139,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "74 Phố Triệu Việt Vương",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Swizz Clinic",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11615961388",
+  "lat": 21.0162869,
+  "lon": 105.8502182,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "97 Phố Bùi Thị Xuân",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Prolifting",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11615961410",
+  "lat": 21.0155134,
+  "lon": 105.8499967,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "LXFitness",
+  "id": "osm-node-11617459421",
+  "lat": 21.0409077,
+  "lon": 105.7818392,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Zenlish",
+  "id": "osm-node-11617804911",
+  "lat": 21.0405487,
+  "lon": 105.7841935,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Muay Thái",
+  "id": "osm-node-11617804912",
+  "lat": 21.0405115,
+  "lon": 105.7841211,
+  "osm_attribution": true
+ },
+ {
+  "address": "30 Phố Mai Hắc Đế",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Pilates Lab",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11649693280",
+  "lat": 21.0157081,
+  "lon": 105.8507965,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "59 Phố Triệu Việt Vương",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "OM Factory",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11649693312",
+  "lat": 21.015939,
+  "lon": 105.850582,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "12A Phố Mai Hắc Đế",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "July Beauty Care",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11652137674",
+  "lat": 21.0161995,
+  "lon": 105.8507421,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "171 Phố Mai Hắc Đế",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Tra My Beauty & Spa",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11680976229",
+  "lat": 21.0094381,
+  "lon": 105.8507911,
+  "osm_attribution": true,
+  "ward": "Lê Đại Hành"
+ },
+ {
+  "address": "150 Phố Huế",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Zema Beauty & more",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-11782452948",
+  "lat": 21.0153181,
+  "lon": 105.8513405,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Elite Fitness",
+  "id": "osm-node-11985285019",
+  "lat": 21.0231775,
+  "lon": 105.8096224,
+  "osm_attribution": true
+ },
+ {
+  "address": "114 Phố Huế",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "I Can Read",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-12104684991",
+  "lat": 21.0162563,
+  "lon": 105.8511418,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "9 Phố Mai Hắc Đế",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "May School",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-12105870161",
+  "lat": 21.0164056,
+  "lon": 105.8509796,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "106 Phố Huế",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Thẩm mỹ viện Ngọc Dung",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-12105870164",
+  "lat": 21.0165233,
+  "lon": 105.8512246,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "3 Phố Mai Hắc Đế",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "C's Clinic",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-12105870171",
+  "lat": 21.016561,
+  "lon": 105.850975,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "8 Phố Bùi Thị Xuân",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Stendhal Beauty Lab",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-12116589724",
+  "lat": 21.0183941,
+  "lon": 105.8497935,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "79 Phố Bà Triệu",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Viện thẩm mỹ Thiên Hà",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-12116601425",
+  "lat": 21.0183268,
+  "lon": 105.8494881,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "75 Phố Bà Triệu",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Bloom Spa",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-12116601427",
+  "lat": 21.0184396,
+  "lon": 105.8495207,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Elite Fitness",
+  "id": "osm-node-12118199561",
+  "lat": 21.0359869,
+  "lon": 105.7828956,
+  "osm_attribution": true
+ },
+ {
+  "address": "Đường 19 Tháng 5",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Daksh Yoga Studio Văn Quán",
+  "district": "Hà Đông",
+  "id": "osm-node-12425285840",
+  "lat": 20.9748842,
+  "lon": 105.7879461,
+  "osm_attribution": true,
+  "ward": "Văn Quán"
+ },
+ {
+  "address": "102 Trần Phú",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Daksh Yoga Studio Hồ Gươm",
+  "district": "Hà Đông",
+  "id": "osm-node-12425291201",
+  "lat": 20.9790745,
+  "lon": 105.785637,
+  "osm_attribution": true,
+  "ward": "Mộ Lao"
+ },
+ {
+  "address": "Ngõ 38 Yên Lãng",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Cửa hàng Hi Beauty",
+  "id": "osm-node-13011221832",
+  "lat": 21.0131849,
+  "lon": 105.8172181,
+  "osm_attribution": true
+ },
+ {
+  "address": "Ngõ 28 Ngô Quyền",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "BLA",
+  "id": "osm-node-13232804201",
+  "lat": 20.9714583,
+  "lon": 105.7629885,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Fit City",
+  "id": "osm-node-13264733253",
+  "lat": 21.004636,
+  "lon": 105.794447,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "New Talent English",
+  "id": "osm-node-13408720223",
+  "lat": 20.8716761,
+  "lon": 105.8611683,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "SEN 1992",
+  "id": "osm-node-13468461132",
+  "lat": 21.0078853,
+  "lon": 105.8190794,
+  "osm_attribution": true
+ },
+ {
+  "address": "2a Phố Đường Thành",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "7fit",
+  "district": "Phường Hoàn Kiếm",
+  "id": "osm-node-13583649002",
+  "lat": 21.0335144,
+  "lon": 105.845903,
+  "osm_attribution": true
+ },
+ {
+  "address": "27 Ngõ 144 Phố Quan Nhân",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Ivy Beauty",
+  "id": "osm-node-13617875901",
+  "lat": 21.0043621,
+  "lon": 105.8101822,
+  "osm_attribution": true
+ },
+ {
+  "address": "35 Ngõ 144 Phố Quan Nhân",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Beauty Mi Lan Hair Salon",
+  "id": "osm-node-13617885501",
+  "lat": 21.0042729,
+  "lon": 105.8099592,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Apollo English",
+  "id": "osm-node-13632874603",
+  "lat": 21.1335515,
+  "lon": 105.8455593,
+  "osm_attribution": true
+ },
+ {
+  "address": "58A Ngõ 38 Phố Yên Lãng",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Heni Skin Beauty & Spa",
+  "district": "Đống Đa",
+  "id": "osm-node-14079699746",
+  "lat": 21.0137215,
+  "lon": 105.8165303,
+  "osm_attribution": true,
+  "ward": "Láng Hạ"
+ },
+ {
+  "address": "461 Đường Trương Định",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "OneXsports",
+  "id": "osm-node-14087028501",
+  "lat": 20.9851691,
+  "lon": 105.8466746,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Panther",
+  "id": "osm-node-14087058801",
+  "lat": 20.9817424,
+  "lon": 105.8454149,
+  "osm_attribution": true
+ },
+ {
+  "address": "42 Ngõ 31 Xuân Diệu",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Hali Beauty",
+  "id": "osm-node-14156602302",
+  "lat": 21.0613946,
+  "lon": 105.8274061,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "United Gym",
+  "id": "osm-node-14210783201",
+  "lat": 21.1293286,
+  "lon": 105.7789825,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Aimerbeauty",
+  "id": "osm-node-14280303701",
+  "lat": 21.0331193,
+  "lon": 105.853188,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Moon n spa",
+  "id": "osm-node-14282776801",
+  "lat": 21.0306812,
+  "lon": 105.8414588,
+  "osm_attribution": true
+ },
+ {
+  "address": "3A Ngõ 136A Đường Âu Cơ",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Vietlesson",
+  "id": "osm-node-14324811429",
+  "lat": 21.0639291,
+  "lon": 105.8321787,
+  "osm_attribution": true
+ },
+ {
+  "address": "27 Phố Phó Đức Chính",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "CloudFit Private Training",
+  "id": "osm-node-14432195658",
+  "lat": 21.0492457,
+  "lon": 105.8405109,
+  "osm_attribution": true
+ },
+ {
+  "address": "32/D2 Bạch Thái Bưởi",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Cửa Hàng Spa Eros",
+  "district": "Hà Đông",
+  "id": "osm-node-3813789573",
+  "lat": 20.9698086,
+  "lon": 105.7882242,
+  "osm_attribution": true,
+  "ward": "Phúc La"
+ },
+ {
+  "address": "Phố Nguyễn Khuyến",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Hoa Banh Gym",
+  "id": "osm-node-4132418089",
+  "lat": 21.0279846,
+  "lon": 105.840572,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Trung Tâm Tiếng Anh Apax",
+  "id": "osm-node-4165073290",
+  "lat": 21.0194852,
+  "lon": 105.8165734,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Vietfighter",
+  "id": "osm-node-4711118290",
+  "lat": 21.0604388,
+  "lon": 105.8336163,
+  "osm_attribution": true
+ },
+ {
+  "address": "35 Phố Thợ Nhuộm",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Queen Luxury spa & clinic",
+  "id": "osm-node-4719849289",
+  "lat": 21.0276954,
+  "lon": 105.8445477,
+  "osm_attribution": true
+ },
+ {
+  "address": "9 Đường Phạm Văn Đồng",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Level Fitness - The Nine",
+  "id": "osm-node-5485660042",
+  "lat": 21.0405419,
+  "lon": 105.7803143,
+  "osm_attribution": true,
+  "ward": "Phú Diễn"
+ },
+ {
+  "address": "1 Ngõ 163 - Hoàng Ngân",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "M Fitness Club",
+  "district": "Cầu Giấy",
+  "id": "osm-node-5485663761",
+  "lat": 21.0089677,
+  "lon": 105.8029663,
+  "osm_attribution": true,
+  "ward": "Trung Hòa"
+ },
+ {
+  "address": "12 Phạm Huy Thông",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Spa July",
+  "district": "Quận Ba Đình",
+  "id": "osm-node-5485796271",
+  "lat": 21.0285149,
+  "lon": 105.8108051,
+  "osm_attribution": true,
+  "ward": "Ngọc Khánh"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Thẩm mĩ viện Hoài Anh",
+  "id": "osm-node-5485798268",
+  "lat": 21.0226801,
+  "lon": 105.8006521,
+  "osm_attribution": true
+ },
+ {
+  "address": "42 Phúc Xá",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Phòng Tập F4 Fitness Yoga",
+  "id": "osm-node-6621505887",
+  "lat": 21.0444024,
+  "lon": 105.8498611,
+  "osm_attribution": true
+ },
+ {
+  "address": "84 Phố Nguyễn Du",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Cửa Hàng Mỹ Phẩm Michelia Beauty",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-6709438259",
+  "lat": 21.0200885,
+  "lon": 105.8437061,
+  "osm_attribution": true,
+  "ward": "Trần Hưng Đạo"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Phòng Gym Tràng An",
+  "id": "osm-node-6917863791",
+  "lat": 21.0445505,
+  "lon": 105.8030295,
+  "osm_attribution": true
+ },
+ {
+  "address": "C11",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Spa 911",
+  "id": "osm-node-6917941592",
+  "lat": 21.0614463,
+  "lon": 105.9103514,
+  "osm_attribution": true
+ },
+ {
+  "address": "81 Tổ 17",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Phòng Tập Aerobic - Zumba - Yoga - Huệ Sala",
+  "district": "Đông Anh",
+  "id": "osm-node-7016199314",
+  "lat": 21.1594453,
+  "lon": 105.8477039,
+  "osm_attribution": true,
+  "ward": "Thị trấn Đông Anh"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Thuan Beauty Salon",
+  "id": "osm-node-7162759375",
+  "lat": 21.0310169,
+  "lon": 105.8559287,
+  "osm_attribution": true
+ },
+ {
+  "address": "34 Ngõ 152 Bồ Đề",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "CLB Thể Hình Khải Phát",
+  "id": "osm-node-7306319686",
+  "lat": 21.037659,
+  "lon": 105.8705847,
+  "osm_attribution": true
+ },
+ {
+  "address": "57 Phố Đào Tấn",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Thẩm Mỹ Sen",
+  "district": "Quận Ba Đình",
+  "id": "osm-node-7472889610",
+  "lat": 21.0332109,
+  "lon": 105.8065326,
+  "osm_attribution": true,
+  "ward": "Ngọc Khánh"
+ },
+ {
+  "address": "19 Phố Lê Thanh Nghị",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "Hệ Thống Tiếng Anh English Now",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-8340838060",
+  "lat": 21.0030184,
+  "lon": 105.8502701,
+  "osm_attribution": true,
+  "ward": "Bạch Mai"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Spa Vân Anh",
+  "id": "osm-node-8353908041",
+  "lat": 21.0722824,
+  "lon": 105.7728887,
+  "osm_attribution": true
+ },
+ {
+  "address": "505 Phố Minh Khai",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Cửa Hàng Thẩm Mỹ Dr Pluscell",
+  "district": "Hai Bà Trưng",
+  "id": "osm-node-8784791199",
+  "lat": 20.999642,
+  "lon": 105.8703136,
+  "osm_attribution": true,
+  "ward": "Vĩnh Tuy"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "California Fitness & Yoga",
+  "id": "osm-node-9903217945",
+  "lat": 21.0254087,
+  "lon": 105.8481776,
+  "osm_attribution": true
+ },
+ {
+  "address": "A8 BT4 Phố Bùi Xuân Phái",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "HADOO SPA",
+  "district": "Mỹ Đình 2",
+  "id": "osm-node-9969377389",
+  "lat": 21.0310235,
+  "lon": 105.7660273,
+  "osm_attribution": true,
+  "ward": "Bùi Xuân Phái"
+ },
+ {
+  "address": "8 Phố Lý Đạo Thành",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Hà Anh Health & Beauty",
+  "district": "Hoàn Kiếm",
+  "id": "osm-relation-20959387",
+  "lat": 21.025458,
+  "lon": 105.8571773,
+  "osm_attribution": true,
+  "ward": "Tràng Tiền"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "SENAVI BEAUTY SOLUTION",
+  "id": "osm-relation-22789496",
+  "lat": 21.0186542,
+  "lon": 105.8421522,
+  "osm_attribution": true
+ },
+ {
+  "address": "480 Phố Xã Đàn",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Charlie International Clinic",
+  "district": "Đống Đa",
+  "id": "osm-way-1219036275",
+  "lat": 21.0169314,
+  "lon": 105.8317321,
+  "osm_attribution": true,
+  "ward": "Nam Đồng"
+ },
+ {
+  "address": "454 Phố Xã Đàn",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Phòng khám thẩm mỹ quốc tế Mega Gangnam",
+  "district": "Đống Đa",
+  "id": "osm-way-1219334461",
+  "lat": 21.0163079,
+  "lon": 105.8324942,
+  "osm_attribution": true,
+  "ward": "Nam Đồng"
+ },
+ {
+  "address": "149 Phố Triệu Việt Vương",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Charm by Cham Clinic",
+  "district": "Hai Bà Trưng",
+  "id": "osm-way-1235442380",
+  "lat": 21.0125859,
+  "lon": 105.8505395,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "76 Phố Bùi Thị Xuân",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Uyen Beauty",
+  "district": "Hai Bà Trưng",
+  "id": "osm-way-1247335539",
+  "lat": 21.0154675,
+  "lon": 105.8496947,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "14-16 Phố Mai Hắc Đế",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Viện thẩm mỹ Kang Jin",
+  "district": "Hai Bà Trưng",
+  "id": "osm-way-1253325088",
+  "lat": 21.0160947,
+  "lon": 105.8507443,
+  "osm_attribution": true,
+  "ward": "Nguyễn Du"
+ },
+ {
+  "address": "62 Đường Cao Lỗ",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Thẩm mỹ Karena",
+  "id": "osm-way-1274311735",
+  "lat": 21.1403365,
+  "lon": 105.8487049,
+  "osm_attribution": true
+ },
+ {
+  "address": "Phố Thọ Tháp",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "CN Vision",
+  "id": "osm-way-1287008820",
+  "lat": 21.0306302,
+  "lon": 105.7926904,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Fitness Village",
+  "id": "osm-way-1368415729",
+  "lat": 21.0581761,
+  "lon": 105.8381811,
+  "osm_attribution": true
+ },
+ {
+  "address": "158 Phố Chùa Láng",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "language_center",
+  "display_name": "EFIS English - Hanoi Free Private Tour Guide",
+  "district": "Đống Đa",
+  "id": "osm-way-1454168851",
+  "lat": 21.0228297,
+  "lon": 105.8005669,
+  "osm_attribution": true,
+  "ward": "Láng Thượng"
+ },
+ {
+  "address": "Mặt hồ tai trâu",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Câu lạc bộ Yoga và Thiền Việt",
+  "district": "Long Biên",
+  "id": "osm-way-583891755",
+  "lat": 21.0473817,
+  "lon": 105.8714137,
+  "osm_attribution": true,
+  "ward": "Ngọc Lâm"
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "I",
+  "id": "osm-way-596222839",
+  "lat": 21.0218548,
+  "lon": 105.8048691,
+  "osm_attribution": true
+ },
+ {
+  "address": "174 Phố Tân Mai",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Thùy Dương Hair & Beauty",
+  "id": "osm-way-702889625",
+  "lat": 20.9829227,
+  "lon": 105.8498676,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Khu Thể thao Phức hợp Trong nhà",
+  "id": "osm-way-881048981",
+  "lat": 20.9895301,
+  "lon": 105.9474931,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Swimming & Fitness Renaissance Japan",
+  "id": "osm-way-899221621",
+  "lat": 21.0260502,
+  "lon": 105.9002046,
+  "osm_attribution": true
+ },
+ {
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "gym",
+  "display_name": "Swimming & Fitness Renaissance Japan",
+  "id": "osm-way-899476422",
+  "lat": 21.0259845,
+  "lon": 105.9001749,
+  "osm_attribution": true
+ },
+ {
+  "address": "42 Phố Lê Đại Hành",
+  "alert": {
+   "data_coverage": 0.0,
+   "level": "yellow",
+   "reasons": [
+    {
+     "code": "entity_not_identified",
+     "level": "yellow",
+     "text_vi": "Chưa xác định được pháp nhân (công ty) đứng sau nơi này."
+    }
+   ]
+  },
+  "category": "beauty_spa",
+  "display_name": "Arina Clinic",
+  "district": "Hai Bà Trưng",
+  "id": "osm-way-904729835",
+  "lat": 21.0115098,
+  "lon": 105.8484904,
+  "osm_attribution": true,
+  "ward": "Lê Đại Hành"
+ }
+]
