@@ -47,6 +47,8 @@
 
 ### Chạy thử
 
+Bản trên mạng: https://shinohara-tran.github.io/MaiTown/ (web ở `main`, dữ liệu ở nhánh `data`, workflow `.github/workflows/pages.yml`).
+
 ```bash
 python -m venv .venv && .venv/Scripts/pip install -e ".[dev]"   # Linux/macOS: .venv/bin/pip
 .venv/Scripts/python -m pytest -q
