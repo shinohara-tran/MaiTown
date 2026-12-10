@@ -1,0 +1,23 @@
+# Luật cảnh báo và độ phủ (GIAI-DOAN-1.md mục 7.1, 8.3). Ngưỡng ban đầu, hiệu chỉnh bằng ca kiểm tra ngược.
+# Đổi số ở đây không cần sửa code. Viết TOML (đọc bằng tomllib có sẵn) thay vì YAML: không thêm thư viện.
+
+[red]
+debt_list_days = 365          # có tên trong danh sách nợ thuế / nợ BHXH công bố trong ngần này ngày
+tax_status = ["suspended", "not_at_address", "closed"]
+
+[yellow]
+young_entity_days = 365       # thành lập dưới 12 tháng
+stale_days = 90               # dữ liệu quan trọng cũ hơn
+min_coverage = 0.40           # độ phủ dưới mức này
+
+[coverage]                    # trọng số, tổng 1,0
+matched = 0.30
+tax_status = 0.20
+founded_on = 0.10
+tax_debt_checked = 0.15
+si_debt_checked = 0.15
+financials = 0.10             # chỉ công ty niêm yết
+fresh_days = 90               # giá trị cũ hơn thì không tính
+
+[text]
+green = "Chưa thấy tín hiệu xấu trong các nguồn công khai mà Phố Mai theo dõi. Điều này không có nghĩa là an toàn tuyệt đối."

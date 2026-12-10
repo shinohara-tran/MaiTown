@@ -27,9 +27,10 @@
 | Ghép cơ sở với pháp nhân | Bỏ dấu, bỏ từ chung, chấm điểm theo thương hiệu đã biết, độ giống tên, cùng quận. Chỉ ghép tự động khi có thương hiệu kiểm chứng và không hoà điểm; còn lại là ứng viên để người dùng xác nhận. Ghép tay luôn thắng | `pipeline/match.py` |
 | Trạng thái mã số thuế (S2) | Đọc danh sách mã số thuế trạng thái 03, 06 của Thuế TP Hà Nội (thử trên file thật 73 trang, 1.513 dòng). Bỏ 4 cột thông tin cá nhân ngay khi đọc. Ghép chắc theo mã số thuế, không suy ra "đang hoạt động" khi không có tên | `pipeline/sources/tax_status_list.py` |
 | Tín hiệu nợ BHXH | Gắn dòng nợ vào pháp nhân chỉ khi tên trùng khớp hoàn toàn (file thật có hơn 20 đơn vị tên chứa "Hòa Phát" không phải Tập đoàn Hòa Phát). Mỗi tín hiệu có số nợ, ngày công bố, ngày hết hiệu lực, link tới đúng trang PDF | `pipeline/signals.py` |
+| Luật cảnh báo 🟢🟡🔴 và độ phủ dữ liệu | Mỗi pháp nhân và cơ sở có mức cảnh báo, danh sách lý do (mỗi lý do có ngày và link nguồn) và độ phủ 0–1 quyết định độ dày sương mù. Ngưỡng ở file cấu hình, sửa không cần đụng code | `pipeline/alerts.py`, `pipeline/rules.toml` |
 | Xuất dữ liệu có phiên bản | `v<ngày>/` gồm JSON, manifest có sha256 và ghi công OSM; `latest.json` ghi sau cùng để web không đọc phải bản dở | `pipeline/export.py`, `pipeline/run.py` |
-| Kiểm thử | 51 test pytest, chỉ dùng dữ liệu giả hoặc công khai; CI chạy trên GitHub Actions | `pipeline/tests/`, `.github/workflows/ci.yml` |
-| Quyết định thiết kế | 14 quyết định có lý do và đánh đổi | `docs/decisions/` |
+| Kiểm thử | 57 test pytest, chỉ dùng dữ liệu giả hoặc công khai; CI chạy trên GitHub Actions | `pipeline/tests/`, `.github/workflows/ci.yml` |
+| Quyết định thiết kế | 15 quyết định có lý do và đánh đổi | `docs/decisions/` |
 
 ### Nguyên tắc đã áp dụng trong code
 
@@ -41,7 +42,7 @@
 
 1. Nhập nốt báo cáo tài chính (44 công ty trong phạm vi, 6 công ty để sương mù, xem `docs/decisions/12`).
 2. Đọc danh sách nợ thuế (S3, file scan cần OCR); nơi lưu file gốc riêng tư cho workflow chạy hằng đêm.
-3. Luật cảnh báo 🟢🟡🔴, độ phủ dữ liệu, danh sách thay đổi giữa hai phiên bản.
+3. Danh sách thay đổi giữa hai phiên bản (`changes-*.json`) để máy chủ gửi thông báo.
 4. Web app React Three Fiber, máy chủ Web Push.
 
 ### Chạy thử

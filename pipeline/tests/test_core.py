@@ -158,7 +158,9 @@ def test_run_reuses_previous_places_when_overpass_down(tmp_path, monkeypatch):
     monkeypatch.setattr(si_debt, "fetch", lambda raw_dir: (_ for _ in ()).throw(RuntimeError("BHXH không vào được")))
 
     assert run.main(tmp_path, raw_dir=tmp_path / "raw") == 0
-    assert export.load_latest_places(tmp_path) == [_place()]
+    [p] = export.load_latest_places(tmp_path)
+    assert p.model_copy(update={"alert": None}) == _place()
+    assert p.alert.level == "yellow" and p.alert.reasons[0].code == "entity_not_identified"
 
 
 def test_financials_reject_wrong_line(tmp_path):

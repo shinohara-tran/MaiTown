@@ -97,6 +97,22 @@ class Financials(Strict):
         return self
 
 
+class Reason(Strict):
+    """Một điều kiện đã kích hoạt, hiện thành một dòng trên thẻ cảnh báo (mục 7.2)."""
+    code: str  # tên luật, ví dụ si_debt_listed, entity_not_identified
+    level: Literal["red", "yellow"]
+    text_vi: str
+    on: date | None = None  # ngày của sự kiện (công bố, thành lập, kiểm tra)
+    source_url: str | None = None
+    source_name: str | None = None
+
+
+class Alert(Strict):
+    level: Literal["red", "yellow", "green"]
+    reasons: list[Reason] = []
+    data_coverage: float  # 0–1, mục 8.3: quyết định độ dày sương mù
+
+
 class Entity(Strict):
     id: str
     tax_id: str
@@ -107,6 +123,7 @@ class Entity(Strict):
     tax_status: Sourced[TaxStatus] | None = None
     stock_ticker: str | None = None
     financials: list[Financials] = []
+    alert: Alert | None = None  # pipeline/alerts.py điền, nhập tay không có
 
     @field_validator("tax_id")
     @classmethod
@@ -133,6 +150,7 @@ class Place(Strict):
     lon: float
     entity_id: str | None = None  # chỉ có khi ghép chắc (manual hoặc auto)
     match: Match | None = None
+    alert: Alert | None = None
     osm_attribution: bool = False
     source_url: str | None = None  # cơ sở nhập tay: nguồn chứng minh cơ sở tồn tại
 

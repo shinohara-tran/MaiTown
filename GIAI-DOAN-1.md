@@ -240,7 +240,7 @@ Web tải `latest.json`, rồi `manifest.json` của phiên bản đó, rồi t�
 
 ## 7. Luật cảnh báo
 
-Cảnh báo **chỉ dựa trên tín hiệu có nguồn**, luật cố định, viết trong một file cấu hình (`pipeline/rules.yaml`) để đọc và chỉnh được. Ngưỡng dưới đây là **đề xuất ban đầu**, sẽ hiệu chỉnh bằng ca kiểm tra ngược (mục 3).
+Cảnh báo **chỉ dựa trên tín hiệu có nguồn**, luật cố định, viết trong một file cấu hình (`pipeline/rules.toml`, xem `docs/decisions/15`) để đọc và chỉnh được. Ngưỡng dưới đây là **đề xuất ban đầu**, sẽ hiệu chỉnh bằng ca kiểm tra ngược (mục 3).
 
 ### 7.1 Bảng luật
 
@@ -343,7 +343,7 @@ pipeline/
   validate.py
   match.py               mục 8
   signals.py             tạo Signal từ dữ liệu
-  rules.yaml             luật cảnh báo mục 7
+  rules.toml             luật cảnh báo mục 7 (TOML thay YAML, docs/decisions/15)
   alerts.py              tính mức cho từng entity / place
   export.py              ghi data/published/<phiên bản>/ và changes-*.json
   evaluate_matching.py
