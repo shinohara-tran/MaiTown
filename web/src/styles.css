@@ -60,7 +60,20 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
     radial-gradient(120% 70% at 70% -10%, #E7DEFF 0%, rgba(231, 222, 255, 0) 60%),
     linear-gradient(180deg, #EFE6FF 0%, #F9EEDD 30%, #F4E9D2 100%);
 }
-.stage { position: absolute; inset: 0; z-index: 0; touch-action: none; }
+.stage {
+  position: absolute; inset: 0; z-index: 0; touch-action: none; cursor: grab;
+  /* trời sáng mùng một: hồng đào nhạt trên cao, tan vào màu sương phố */
+  background: linear-gradient(180deg, #F9D9C6 0%, #FBE7D2 28%, #F4E9D2 60%);
+}
+.stage:active { cursor: grabbing; }
+.steer-hint {
+  position: absolute; left: 50%; bottom: 28px; margin: 0; transform: translateX(-50%); z-index: 2; pointer-events: none;
+  padding: 10px 18px; border-radius: 999px; background: rgba(37, 28, 59, 0.82); color: #fff;
+  font-size: var(--fs-small); font-weight: 600; white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis;
+  animation: hint-in 400ms var(--ease) 1.2s both;
+}
+@keyframes hint-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+@media (max-width: 760px) { .steer-hint { white-space: normal; text-align: center; bottom: 150px; width: max-content; } }
 
 .state { min-height: 100%; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; }
 .state h1 { font-family: var(--font-display); font-size: var(--fs-h2); }

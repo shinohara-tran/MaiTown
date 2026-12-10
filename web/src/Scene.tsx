@@ -21,13 +21,16 @@ interface Props {
 
 export default function Scene(props: Props) {
   const { city, reduced } = props;
+  const narrow = innerWidth <= 760;
   return (
     <Canvas
       shadows
-      dpr={[1, 2]}
-      frameloop={reduced ? "demand" : "always"}
+      dpr={[1, narrow ? 1.5 : 2]}
+      // Chỉ vẽ khi có thay đổi (camera, chọn nhà); cánh mai rơi tự xin vẽ tiếp. Phố đứng yên không tốn GPU.
+      frameloop="demand"
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      camera={{ fov: 32, near: 0.5, far: 600, position: [city.size * 0.6, city.size * 0.7, city.size * 0.8] }}
+      // bắt đầu cao và xa, camera hạ xuống toàn cảnh khi mở trang
+      camera={{ fov: 32, near: 0.5, far: 900, position: reduced ? [city.size * 0.6, city.size * 0.7, city.size * 0.8] : [city.size * 0.2, city.size * 2.2, city.size * 1.6] }}
       onPointerMissed={() => props.onHover(null)}
     >
       <fog attach="fog" args={["#F4E9D2", city.size * 1.7, city.size * 3.6]} />
@@ -37,7 +40,7 @@ export default function Scene(props: Props) {
         intensity={1.7}
         color="#FFF1D0"
         castShadow
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={narrow ? [1024, 1024] : [2048, 2048]}
         shadow-bias={-0.0004}
         shadow-camera-left={-city.size * 0.7}
         shadow-camera-right={city.size * 0.7}
@@ -109,11 +112,21 @@ function Camera({ city, selectedId, overview, reduced }: Props) {
 }
 
 const Ground = memo(function Ground({ city, labels }: { city: City; labels: boolean }) {
+  // mặt đường: một tấm phủ quanh mọi khối, khe giữa các khối thành phố
+  const road = useMemo(() => {
+    const x0 = Math.min(...city.blocks.map((b) => b.x)) - 2.4, x1 = Math.max(...city.blocks.map((b) => b.x + b.w)) + 2.4;
+    const z0 = Math.min(...city.blocks.map((b) => b.z)) - 2.4, z1 = Math.max(...city.blocks.map((b) => b.z + b.d)) + 2.4;
+    return { x: (x0 + x1) / 2, z: (z0 + z1) / 2, w: x1 - x0, d: z1 - z0 };
+  }, [city]);
   return (
     <group>
       <mesh rotation-x={-Math.PI / 2} position-y={-0.02} receiveShadow>
         <planeGeometry args={[city.size * 12, city.size * 12]} />
         <meshStandardMaterial color="#E2D2B2" roughness={1} />
+      </mesh>
+      <mesh rotation-x={-Math.PI / 2} position={[road.x, -0.005, road.z]} receiveShadow>
+        <planeGeometry args={[road.w, road.d]} />
+        <meshStandardMaterial color="#B9AEA6" roughness={1} />
       </mesh>
       {city.blocks.map((b) => (
         <group key={b.name}>
@@ -319,8 +332,10 @@ const Trees = memo(function Trees({ lots, reduced }: { lots: Lot[]; reduced: boo
     placePetals(f, built.petals, reduced ? 0.37 : 0);
   }, [built, reduced]);
 
-  useFrame(({ clock }) => {
-    if (!reduced && fall.current) placePetals(fall.current, built.petals, clock.elapsedTime);
+  useFrame(({ clock, invalidate }) => {
+    if (reduced || !fall.current || !built.petals.length) return;
+    placePetals(fall.current, built.petals, clock.elapsedTime);
+    invalidate();
   });
 
   return (

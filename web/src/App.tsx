@@ -36,6 +36,7 @@ export default function App() {
   const [learning, setLearning] = useState(false);
   const [welcomed, setWelcomed] = useLocal("pho-mai-welcomed", false);
   const [maiOn, setMaiOn] = useLocal("pho-mai-mai", true);
+  const [steered, setSteered] = useLocal("pho-mai-steered", false); // đã tự kéo hoặc phóng to phố ít nhất một lần
   const [followIds, setFollowIds] = useLocal<string[]>("pho-mai-follow", []);
   const [paidIds, setPaidIds] = useLocal<string[]>("pho-mai-paid", []);
   const follow: Follow = { ids: followIds, paid: paidIds };
@@ -98,12 +99,18 @@ export default function App() {
     <div className="app">
       <h1 className="sr-only">Phố Mai: soi doanh nghiệp trước khi trả trước</h1>
       {view === "3d" ? (
-        <div className="stage" role="application" aria-label="Phố 3D. Kéo để xoay, cuộn để phóng to. Dùng ô tìm kiếm hoặc chế độ danh sách nếu dùng bàn phím.">
+        <div className="stage" role="application" aria-label="Phố 3D. Kéo để xoay, cuộn để phóng to. Dùng ô tìm kiếm hoặc chế độ danh sách nếu dùng bàn phím."
+          onPointerDown={() => steered || setSteered(true)} onWheel={() => steered || setSteered(true)}>
           <Suspense fallback={null}>
             <Scene city={city} selectedId={selectedId} hoveredId={hoveredId} dimmed={dimmed} reduced={reduced} overview={overview}
               lit={Object.keys(CONCEPTS).every((c) => known.includes(c))}
               onSelect={setSelectedId} onHover={setHoveredId} />
           </Suspense>
+          {welcomed && !steered && !selectedId && (
+            <p className="steer-hint" aria-hidden="true">
+              {matchMedia("(pointer: coarse)").matches ? "Kéo để xoay phố, chụm hai ngón để phóng to, chạm vào nhà để xem." : "Kéo để xoay phố, cuộn để phóng to, bấm vào nhà để xem."}
+            </p>
+          )}
         </div>
       ) : (
         <ListView lots={city.lots} dimmed={dimmed} selectedId={selectedId} onSelect={setSelectedId} />

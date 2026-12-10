@@ -43,3 +43,12 @@
 - Các tấm "giấy tờ" dán quanh nhà sương mù (mục 10.2) nằm ở tab Giấy tờ, chưa vẽ trong 3D.
 - Tải theo khu (mục 10.4): 136 nơi vẽ một lần vẫn nhẹ. Cần khi lên vài nghìn nơi.
 - Chưa đo khung hình trên điện thoại tầm trung thật.
+
+## Mượt hơn, dễ thao tác hơn (10/12/2026)
+
+- Cảnh 3D chỉ vẽ khi có thay đổi (`frameloop="demand"`): camera di chuyển, chọn hoặc rê chuột lên nhà. Phố đứng yên thì GPU nghỉ. Cánh mai rơi quanh cây 🔴 tự xin vẽ tiếp, nên chỉ khi có nơi 🔴 trên phố mới vẽ liên tục.
+- Điện thoại: bóng đổ 1024 thay vì 2048, độ phân giải tối đa 1,5 lần.
+- Màn Học dùng lại một canvas cho mọi câu thay vì tạo canvas mới mỗi câu.
+- Mặt đường phủ quanh các khối để khe giữa khối đọc thành phố; nền trời chuyển màu nhẹ sau phố.
+- Lần đầu mở, camera hạ từ trên cao xuống toàn cảnh (tắt khi giảm chuyển động).
+- Gợi ý thao tác ("Kéo để xoay phố…") hiện tới khi người dùng tự kéo hoặc phóng to lần đầu.

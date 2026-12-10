@@ -68,7 +68,7 @@ export default function Learn({ entities, reduced, known, setKnown, onClose }:
       <div className="learn-body">
         <div className="learn-stage" role="img" aria-label={q.entities.length > 1 ? "Hai ngôi nhà công ty niêm yết đặt cạnh nhau" : "Một ngôi nhà công ty niêm yết"}>
           <Suspense fallback={null}>
-            <HouseView key={q.entities.map((e) => e.id).join() + q.concept} shapes={q.entities.map(houseShape)} reduced={reduced} />
+            <HouseView shapes={q.entities.map(houseShape)} reduced={reduced} />
           </Suspense>
           {answered && (
             <div className="learn-names">
