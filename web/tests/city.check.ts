@@ -1,6 +1,7 @@
 // Tự kiểm tra cách xếp phố bằng dữ liệu BỊA: chạy `npm test`.
 import assert from "node:assert/strict";
 import { buildCity, houseShape } from "../src/city";
+import { CONCEPTS, type Concept, makeQuestion } from "../src/quiz";
 import type { Dataset, Entity, Place } from "../src/data";
 
 const src = { source_url: "https://example.org/a.pdf#page=3", source_name: "Nguồn giả", checked_at: "2026-12-01" };
@@ -33,4 +34,19 @@ const small = houseShape(entities[0]), big = houseShape(entities[1]);
 assert.ok(big.height > small.height && big.height <= 11, "nhà công ty lớn cao hơn nhưng không vượt trần");
 assert.ok(small.cracked && !big.cracked, "móng nứt khi nợ > 70% tài sản");
 assert.ok(!small.cashIn && small.profit > 0, "cửa sổ tối khi dòng tiền âm, đèn mái sáng khi lãi");
+let seed = 1;
+const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+for (const c of Object.keys(CONCEPTS) as Concept[]) {
+  for (let i = 0; i < 20; i++) {
+    const q = makeQuestion(c, entities, rand);
+    assert.ok(q, `có câu hỏi cho ${c}`);
+    assert.ok(q.answer >= 0 && q.answer < q.options.length, `đáp án nằm trong lựa chọn (${c})`);
+    if (c === "debt_ratio") {
+      const r = q.entities[0].financials![0].total_liabilities.value / q.entities[0].financials![0].total_assets.value;
+      assert.equal(q.options[q.answer].startsWith("Dày"), r >= 0.5);
+    }
+    if (c === "total_liabilities") assert.ok(q.options[q.answer].startsWith("Tiền công ty đi vay"));
+  }
+}
+assert.equal(makeQuestion("total_assets", [entities[0]], rand), null, "so tài sản cần hai công ty");
 console.log("city.check: OK");

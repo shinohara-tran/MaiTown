@@ -163,7 +163,7 @@ const House = memo(function House({ lot, selected, hovered, dim, onSelect, onHov
 const WINDOW_ON = new THREE.MeshStandardMaterial({ color: "#FFE9A8", emissive: "#FFC94A", emissiveIntensity: 0.9 });
 const WINDOW_OFF = new THREE.MeshStandardMaterial({ color: "#4A3F66", roughness: 0.6 });
 
-function FullHouse({ shape }: { shape: ReturnType<typeof houseShape> }) {
+export function FullHouse({ shape }: { shape: ReturnType<typeof houseShape> }) {
   const W = 2.7;
   let y = shape.foundation;
   const layers = LAYERS.map((l) => {

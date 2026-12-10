@@ -1,4 +1,4 @@
-import { Info, LayoutList, Map as MapIcon, Maximize2, Search } from "lucide-react";
+import { GraduationCap, Info, LayoutList, Map as MapIcon, Maximize2, Search } from "lucide-react";
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import { type City, type Lot, buildCity } from "./city";
 import { type Dataset, type Level, loadDataset } from "./data";
@@ -9,6 +9,7 @@ import { LevelBadge, MaiIcon } from "./ui";
 import { useLocal } from "./useLocal";
 
 const Scene = lazy(() => import("./Scene"));
+const Learn = lazy(() => import("./Learn"));
 const LEVELS: Level[] = ["red", "yellow", "green"];
 const KINDS = ["gym", "language_center", "beauty_spa", "listed"] as const;
 
@@ -27,6 +28,7 @@ export default function App() {
   const [kinds, setKinds] = useState<Set<string>>(new Set());
   const [view, setView] = useState<"3d" | "list">(() => (hasWebGL() ? "3d" : "list"));
   const [overview, setOverview] = useState(0);
+  const [learning, setLearning] = useState(false);
   const [welcomed, setWelcomed] = useLocal("pho-mai-welcomed", false);
   const [maiOn, setMaiOn] = useLocal("pho-mai-mai", true);
   const [reduced] = useState(reducedMotion);
@@ -60,6 +62,14 @@ export default function App() {
     </main>
   );
 
+  if (learning) return (
+    <div className="app app-learn">
+      <Suspense fallback={null}>
+        <Learn entities={ds.entities} reduced={reduced} onClose={() => setLearning(false)} />
+      </Suspense>
+    </div>
+  );
+
   return (
     <div className="app">
       <h1 className="sr-only">Phố Mai: soi doanh nghiệp trước khi trả trước</h1>
@@ -86,6 +96,9 @@ export default function App() {
               <Maximize2 size={20} />
             </button>
           )}
+          <button className="btn btn-learn" onClick={() => { setSelectedId(null); setLearning(true); }}>
+            <GraduationCap size={18} /><span>Học</span>
+          </button>
           <div className="seg" role="group" aria-label="Cách xem">
             <button aria-pressed={view === "3d"} onClick={() => setView("3d")} disabled={!hasWebGL()}><MapIcon size={18} /><span>Phố</span></button>
             <button aria-pressed={view === "list"} onClick={() => setView("list")}><LayoutList size={18} /><span>Danh sách</span></button>

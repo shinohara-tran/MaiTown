@@ -22,10 +22,17 @@
 - Thông tin chỉ nằm ở nhà và cây mai. Mặt đường, đèn lồng chỉ là cảnh, để người xem không đoán nghĩa từ trang trí.
 - Không vẽ chữ trong 3D bằng font tải từ CDN. Nhãn quận, tên nhà là HTML, dùng chung phông với trang.
 
+## Màn Học (bổ sung 10/12/2026)
+
+- Nút "Học" ở thanh trên mở màn riêng (`src/Learn.tsx`, câu hỏi ở `src/quiz.ts`). Mỗi câu dạy một trong 6 khái niệm: tổng tài sản, nợ phải trả, tỷ lệ nợ, vốn chủ, lợi nhuận, dòng tiền kinh doanh.
+- Câu hỏi dựng từ báo cáo tài chính thật của công ty niêm yết, nhà 3D vẽ bằng đúng hàm của phố. Tên công ty chỉ hiện sau khi trả lời, để người học nhìn nhà chứ không đoán theo tên.
+- Lời giải thích kèm link nguồn từng con số. Khái niệm đã trả lời đúng lưu trên máy (`pho-mai-learn`). Không chấm điểm, không xếp hạng.
+- Câu so tài sản chỉ chọn hai công ty chênh nhau trên 3 lần: nhà vẽ theo thang log, chênh ít thì mắt không phân biệt được.
+
 ## Chưa làm
 
 - Thông báo đẩy: nút Theo dõi mới lưu trên máy, chưa có máy chủ.
-- Màn Học, Đóng góp, Duyệt. "Báo dữ liệu sai" tạm mở một issue trên GitHub.
+- Màn Đóng góp, Duyệt. "Báo dữ liệu sai" tạm mở một issue trên GitHub.
 - Các tấm "giấy tờ" dán quanh nhà sương mù (mục 10.2) nằm ở tab Giấy tờ, chưa vẽ trong 3D.
 - Tải theo khu (mục 10.4): 136 nơi vẽ một lần vẫn nhẹ. Cần khi lên vài nghìn nơi.
 - Chưa đo khung hình trên điện thoại tầm trung thật.
