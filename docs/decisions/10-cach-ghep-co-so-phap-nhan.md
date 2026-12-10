@@ -25,3 +25,10 @@ Ghép sai thì cảnh báo của công ty này hiện lên biển hiệu của c
 ## Đổi lại
 
 Lúc đầu gần như mọi cơ sở là `candidate` hoặc không ghép, cho tới khi `brands.csv` và `place_matches.csv` có dữ liệu. Nếu số cơ sở tăng lên hàng chục nghìn, đổi sang `rapidfuzz`.
+
+## Đánh giá (bổ sung 10/12/2026)
+
+- `python -m pipeline.evaluate_matching --sample` đã chọn 50 cơ sở (17 spa, 17 ngoại ngữ, 16 gym, hạt giống 2026) vào `pipeline/manual/match_labels.csv`. Lệnh này không ghi đè khi file đã có.
+- Hoàng điền cột `label`: mã số thuế đúng, hoặc `khong_xac_dinh` nếu đã tìm mà không ra. Để trống là chưa gán. Ghi cách tìm vào `note`, ngày vào `checked_at`.
+- `python -m pipeline.evaluate_matching` chạy trong CI. Không dùng `place_matches.csv`, để chỉ đo phần máy tự làm. CI đỏ khi có cơ sở bị ghép tự động sai.
+- Nhãn cũng là dữ liệu để chỉnh trọng số và ngưỡng: khi có nhãn, sửa ngưỡng rồi chạy lại để so.
