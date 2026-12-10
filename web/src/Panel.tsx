@@ -15,6 +15,15 @@ export default function Panel({ lot, ds, onClose }: { lot: Lot; ds: Dataset; onC
   const id = useId();
   const head = useRef<HTMLHeadingElement>(null);
   useEffect(() => { setTab("alert"); head.current?.focus(); }, [lot.id]);
+  useEffect(() => {
+    // Escape đóng thẻ, trừ khi đang ở ô nhập hoặc hộp thoại (chúng tự xử lý Escape).
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.key === "Escape" && !e.defaultPrevented && !t.closest("input, dialog")) onClose();
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   const p = lot.place;
   const alert = p?.alert ?? lot.entity?.alert;
@@ -39,9 +48,18 @@ export default function Panel({ lot, ds, onClose }: { lot: Lot; ds: Dataset; onC
         </div>
       </header>
 
-      <div className="tabs" role="tablist" aria-label="Nội dung thẻ">
+      <div className="tabs" role="tablist" aria-label="Nội dung thẻ" onKeyDown={(e) => {
+        // Mẫu ARIA tabs: mũi tên trái/phải, Home/End chuyển tab và focus.
+        const i = tabs.findIndex(([k]) => k === tab);
+        const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault();
+        const k = tabs[(j + tabs.length) % tabs.length][0];
+        setTab(k);
+        document.getElementById(`${id}-t-${k}`)?.focus();
+      }}>
         {tabs.map(([k, label]) => (
-          <button key={k} role="tab" id={`${id}-t-${k}`} aria-selected={tab === k} aria-controls={`${id}-p-${k}`} className="tab" onClick={() => setTab(k)}>
+          <button key={k} role="tab" id={`${id}-t-${k}`} aria-selected={tab === k} aria-controls={`${id}-p-${k}`} tabIndex={tab === k ? 0 : -1} className="tab" onClick={() => setTab(k)}>
             {label}
           </button>
         ))}
