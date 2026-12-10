@@ -38,7 +38,7 @@ def _vnd(amount: int) -> str:
 
 
 def si_debt_signals(debt: SiDebtList, entities: list[Entity], source_url: str, today: date) -> list[Signal]:
-    # shortcut: detected_at = hôm nay; khi có changes-*.json thì lấy ngày thấy lần đầu từ phiên bản trước.
+    # detected_at = hôm nay; run.py thay bằng ngày thấy lần đầu (changes.keep_detected_at).
     by_key: dict[str, list[Entity]] = {}
     for e in entities:
         by_key.setdefault(legal_key(e.legal_name.value), []).append(e)

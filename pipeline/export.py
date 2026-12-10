@@ -20,7 +20,8 @@ def _dump(items: list[BaseModel]) -> bytes:
 
 
 def export(entities: list[Entity], places: list[Place], out_root: Path = PUBLISHED_DIR,
-           today: date | None = None, signals: list[Signal] | None = None) -> Path:
+           today: date | None = None, signals: list[Signal] | None = None,
+           changes: list[dict] | None = None) -> Path:
     version = f"v{(today or date.today()).isoformat()}"
     out = out_root / version
     out.mkdir(parents=True, exist_ok=True)
@@ -38,6 +39,10 @@ def export(entities: list[Entity], places: list[Place], out_root: Path = PUBLISH
         "attribution": ["© OpenStreetMap contributors (ODbL)"] if any(p.osm_attribution for p in places) else [],
     }
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    # shortcut: chạy lại trong cùng ngày thì ghi đè changes của lần trước trong ngày; gộp khi chạy nhiều lần/ngày.
+    (out_root / f"changes-{version[1:]}.json").write_text(
+        json.dumps({"version": version, "changes": changes or []}, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
     # latest.json ghi sau cùng: web chỉ thấy phiên bản mới khi mọi file đã có.
     (out_root / "latest.json").write_text(
         json.dumps({"version": version, "manifest": f"{version}/manifest.json"}), encoding="utf-8"
@@ -57,6 +62,10 @@ def _load_latest(out_root: Path, name: str, cls):
 
 def load_latest_places(out_root: Path = PUBLISHED_DIR) -> list[Place] | None:
     return _load_latest(out_root, "places-hanoi.json", Place)
+
+
+def load_latest_entities(out_root: Path = PUBLISHED_DIR) -> list[Entity] | None:
+    return _load_latest(out_root, "entities.json", Entity)
 
 
 def load_latest_signals(out_root: Path = PUBLISHED_DIR) -> list[Signal] | None:

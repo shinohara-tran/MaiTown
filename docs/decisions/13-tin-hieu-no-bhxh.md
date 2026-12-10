@@ -25,4 +25,4 @@ Xuất bản mới mà thiếu tín hiệu thì doanh nghiệp đang nợ sẽ h
 
 - Bỏ sót khi tên trên danh sách BHXH viết khác tên đăng ký (sai chính tả, tên cũ). Bổ sung sau bằng file ghép tay theo mã đơn vị BHXH, giống `place_matches.csv`, nếu gặp ca thật.
 - Đọc cả file mất khoảng 30 phút mỗi lần chạy.
-- `detected_at` hiện là ngày chạy. Khi có `changes-*.json` sẽ lấy ngày thấy lần đầu.
+- `detected_at` là ngày pipeline thấy tín hiệu lần đầu, giữ từ phiên bản trước (`pipeline/changes.py`).

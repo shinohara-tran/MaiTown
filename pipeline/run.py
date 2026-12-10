@@ -1,6 +1,6 @@
 """Chạy toàn bộ pipeline: python -m pipeline.run
 
-shortcut: tín hiệu mới có nợ BHXH (S4) và trạng thái MST (S2); chưa có S3, tin tức, changes-*.json (tuần 3 của GIAI-DOAN-1.md mục 14).
+shortcut: tín hiệu mới có nợ BHXH (S4) và trạng thái MST (S2); chưa có S3, tin tức (tuần 3 của GIAI-DOAN-1.md mục 14).
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from pipeline import alerts, export, manual, match, signals
+from pipeline import alerts, changes, export, manual, match, signals
 from pipeline.sources import osm, si_debt, tax_status_list
 
 RAW_DIR = Path(__file__).parents[1] / "data" / "raw"
@@ -63,11 +63,15 @@ def main(out_root=export.PUBLISHED_DIR, raw_dir=RAW_DIR) -> int:
         print(f"DỪNG: {sig_note}; chưa có phiên bản cũ để dùng lại.", file=sys.stderr)
         return 1
 
+    prev_signals = export.load_latest_signals(out_root)
+    sigs = changes.keep_detected_at(sigs, prev_signals)
     entities, places = alerts.apply(entities, places, sigs, date.today(), si_checked_on)
-    out = export.export(entities, places, out_root, signals=sigs)
+    diff = changes.diff(entities, places, sigs, export.load_latest_entities(out_root),
+                        export.load_latest_places(out_root), prev_signals)
+    out = export.export(entities, places, out_root, signals=sigs, changes=diff)
     methods = Counter(p.match.method if p.match else "chưa ghép" for p in places)
     print(f"Đã xuất {out}: {len(entities)} pháp nhân, {len(places)} cơ sở ({places_note}). Ghép: {dict(methods)}")
-    print(f"Tín hiệu nợ BHXH: {len(sigs)} ({sig_note})")
+    print(f"Tín hiệu nợ BHXH: {len(sigs)} ({sig_note}). Thay đổi so với bản trước: {len(diff)}")
     print("Mức cảnh báo cơ sở:", dict(Counter(p.alert.level for p in places)),
           "· pháp nhân:", dict(Counter(e.alert.level for e in entities)))
     return 0
