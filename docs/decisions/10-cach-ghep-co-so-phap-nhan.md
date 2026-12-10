@@ -6,6 +6,7 @@
 
 - Code ở `pipeline/match.py`. Thứ tự: ghép tay (`place_matches.csv`) → thương hiệu đã biết (`brands.csv`) → giống tên.
 - Độ giống tên dùng `difflib.SequenceMatcher` của Python, **không** thêm `rapidfuzz`. Tên được bỏ dấu, viết thường, bỏ từ chung ("gym", "công ty", "TNHH", "thể hình", "đào tạo"…) trước khi so.
+- Chỉ so độ giống tên khi hai tên (sau khi bỏ từ chung) có chung ít nhất một từ nguyên vẹn dài từ 3 chữ trở lên. Bổ sung 10/12/2026 sau ca thật: "Hoàn Mỹ Clinic" còn lại "hoan", "Tập đoàn Hòa Phát" còn lại "hoa", so ký tự ra 86% nên bị hỏi nhầm là cùng công ty.
 - Điểm:
   - Tên biển hiệu chứa nguyên từ thương hiệu đã biết của pháp nhân: 0,9.
   - Giống tên: độ giống × 0,85. Giống tên một mình không bao giờ đạt 0,9.

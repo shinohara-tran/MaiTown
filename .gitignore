@@ -6,3 +6,10 @@ __pycache__/
 data/raw/
 # Dữ liệu xuất: nằm ở nhánh data, không ở main (docs/decisions/03)
 data/published/
+
+# Web
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+# Bản sao dữ liệu xuất cho chạy thử (nguồn thật ở nhánh data)
+web/public/data/

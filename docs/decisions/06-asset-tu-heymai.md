@@ -23,3 +23,12 @@ Bản HeyMai mới nhất nằm ở `F:\project cá nhân\mới\vn-finance-analy
 
 - Cây mai 🟢: hoa nở (`01_Hoa_Nu/hoa-mai-no-*`). 🟡: nụ (`nu-mai-*`). 🔴: cánh rơi (`03_La_Canh_Hoa_Roi/canh-hoa-mai-roi-*`). Trong 3D có thể dùng làm sprite/billboard thay vì dựng hình hoa bằng khối.
 - Mai báo tin xấu: sticker kiểu `lo-lang` hoặc `xin-loi`, không dùng biểu cảm hoảng hốt.
+
+## Đã chép vào repo (10/12/2026)
+
+Từ `mới\vn-finance-analyzer\web\public\` sang `web/public/`:
+
+- `mascot/`: `mac-dinh`, `mac-dinh-chop`, `mac-dinh-nham`, `suy-nghi`, `lo-lang`, `chao-vay`, `avatar` (`.webp`).
+- `icon.svg` từ `brand/icon.svg`.
+
+Hoa và cánh rơi trên phố vẽ bằng khối 3D, chưa dùng ảnh hoa mai.

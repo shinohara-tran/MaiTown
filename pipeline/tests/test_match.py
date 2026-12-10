@@ -64,6 +64,13 @@ def test_unrelated_name_not_matched():
     assert p.entity_id is None and p.match is None
 
 
+def test_short_names_need_a_shared_word():
+    # Ca thật 12/2026: "Hoàn Mỹ Clinic" bị gợi ý là Tập đoàn Hòa Phát vì "hoan" ~ "hoa" = 86%.
+    hp = _entity("0900189284", "Công ty Cổ phần Tập đoàn Hòa Phát")
+    p = match.match_place(_place("Hoàn Mỹ Clinic"), [hp], [], {})
+    assert p.match is None
+
+
 def test_brand_needs_whole_words():
     # "Sao Xanhh" không được tính là chứa thương hiệu "Sao Xanh"
     p = match.match_place(_place("Sao Xanhh Club"), [A], BRAND_A, {})

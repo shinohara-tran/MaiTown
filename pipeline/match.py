@@ -52,7 +52,9 @@ def score(place: Place, entity: Entity, brands: list[tuple[str, str, Sourced]]) 
             break
 
     entity_core = core_name(entity.legal_name.value)
-    if place_core and entity_core:
+    # So ký tự trên tên ngắn sai nặng ("hoan" ~ "hoa" = 86%): chỉ tính khi chung ít nhất một từ nguyên vẹn ≥ 3 chữ.
+    shared = {w for w in place_core.split() if len(w) >= 3} & set(entity_core.split())
+    if shared:
         sim = SequenceMatcher(None, place_core, entity_core).ratio()
         if sim * 0.85 > best:
             best = sim * 0.85

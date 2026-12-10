@@ -12,7 +12,7 @@
 
 ## Tiến độ (cập nhật 09/12/2026)
 
-Đang ở **giai đoạn 1, phần pipeline dữ liệu** (tuần 1–3 của `GIAI-DOAN-1.md` mục 14). Web app 3D và máy chủ nhỏ chưa bắt đầu.
+Đang ở **giai đoạn 1**: pipeline dữ liệu xong phần chính (tuần 1–3 của `GIAI-DOAN-1.md` mục 14), web app 3D có bản đầu. Máy chủ nhỏ (thông báo đẩy) chưa bắt đầu.
 
 ### Đã làm
 
@@ -29,8 +29,9 @@
 | Tín hiệu nợ BHXH | Gắn dòng nợ vào pháp nhân chỉ khi tên trùng khớp hoàn toàn (file thật có hơn 20 đơn vị tên chứa "Hòa Phát" không phải Tập đoàn Hòa Phát). Mỗi tín hiệu có số nợ, ngày công bố, ngày hết hiệu lực, link tới đúng trang PDF | `pipeline/signals.py` |
 | Luật cảnh báo 🟢🟡🔴 và độ phủ dữ liệu | Mỗi pháp nhân và cơ sở có mức cảnh báo, danh sách lý do (mỗi lý do có ngày và link nguồn) và độ phủ 0–1 quyết định độ dày sương mù. Ngưỡng ở file cấu hình, sửa không cần đụng code | `pipeline/alerts.py`, `pipeline/rules.toml` |
 | Xuất dữ liệu có phiên bản | `v<ngày>/` gồm JSON, manifest có sha256 và ghi công OSM; `latest.json` ghi sau cùng để web không đọc phải bản dở. So với phiên bản trước, ghi `changes-<ngày>.json` (tín hiệu mới, mức cảnh báo đổi) cho máy chủ gửi thông báo | `pipeline/export.py`, `pipeline/run.py` |
-| Kiểm thử | 62 test pytest, chỉ dùng dữ liệu giả hoặc công khai; CI chạy trên GitHub Actions | `pipeline/tests/`, `.github/workflows/ci.yml` |
-| Quyết định thiết kế | 16 quyết định có lý do và đánh đổi | `docs/decisions/` |
+| Web app 3D | React Three Fiber. Mỗi nơi là một ngôi nhà: nhà công ty niêm yết dựng từ báo cáo tài chính (chiều cao, tầng tài sản, móng nợ, đèn mái lợi nhuận, cửa sổ dòng tiền), nhà chưa đủ dữ liệu phủ sương. Cây mai trước cửa báo mức cảnh báo. Thẻ nơi có lý do kèm nguồn, giấy tờ, việc nên làm. Có tìm kiếm, bộ lọc, bản danh sách 2D, bé Mai, giao diện điện thoại | `web/` |
+| Kiểm thử | 63 test pytest và bài tự kiểm tra web, chỉ dùng dữ liệu giả hoặc công khai; CI chạy trên GitHub Actions | `pipeline/tests/`, `.github/workflows/ci.yml` |
+| Quyết định thiết kế | 17 quyết định có lý do và đánh đổi | `docs/decisions/` |
 
 ### Nguyên tắc đã áp dụng trong code
 
@@ -42,7 +43,7 @@
 
 1. Nhập nốt báo cáo tài chính (44 công ty trong phạm vi, 6 công ty để sương mù, xem `docs/decisions/12`).
 2. Đọc danh sách nợ thuế (S3, file scan cần OCR); nơi lưu file gốc riêng tư cho workflow chạy hằng đêm.
-3. Web app React Three Fiber, máy chủ Web Push.
+3. Máy chủ Web Push cho nút Theo dõi; màn Học, Đóng góp; đưa web lên GitHub Pages đọc dữ liệu từ nhánh `data`.
 
 ### Chạy thử
 
@@ -50,6 +51,7 @@
 python -m venv .venv && .venv/Scripts/pip install -e ".[dev]"   # Linux/macOS: .venv/bin/pip
 .venv/Scripts/python -m pytest -q
 .venv/Scripts/python -X utf8 -m pipeline.run                     # xuất vào data/published/
+cd web && npm install && npm run dev                              # chép bản mới nhất sang web/public/data rồi mở http://localhost:5173
 ```
 
 ---
