@@ -8,13 +8,13 @@ DATA_URL = "https://raw.githubusercontent.com/shinohara-tran/MaiTown/data"
 APP_URL = "https://shinohara-tran.github.io/MaiTown/"
 ALLOWED_ORIGINS = "https://shinohara-tran.github.io,http://localhost:5173"
 # Hai khoá dưới là khoá công khai, để ở đây được. Điền theo server/README.md bước 2 và 3.
-VAPID_PUBLIC_KEY = ""
-TURNSTILE_SITE_KEY = ""
+VAPID_PUBLIC_KEY = "BJz3kiSDGProwa1X4IHuEw08mzVnWk01WVYY4FOBy_qfBQhtID3HRQiChyrT7hTcWQfY8loUMOLBgKvGZricewU"
+TURNSTILE_SITE_KEY = "0x4AAAAAAGpXYwegmHhkfYYf"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "pho-mai"
-database_id = "DIEN-ID-D1-VAO-DAY"
+database_id = "24ac72d4-90f4-478a-bb3a-5b76a4001750"
 
 [triggers]
 crons = ["17 * * * *"]
