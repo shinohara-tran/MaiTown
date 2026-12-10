@@ -11,7 +11,8 @@ import { CATEGORY, LEVEL, day } from "./text";
 import { LevelBadge, MaiIcon } from "./ui";
 import { useLocal } from "./useLocal";
 
-const Scene = lazy(() => import("./Scene"));
+// Không tải lười: Scene chỉ 12 KB, three đã tải cùng trang; tách riêng làm phố trống hàng chục giây khi CDN chậm.
+import Scene from "./Scene";
 const Learn = lazy(() => import("./Learn"));
 const Contribute = lazy(() => import("./Contribute"));
 const LEVELS: Level[] = ["red", "yellow", "green"];
@@ -87,7 +88,7 @@ export default function App() {
 
   if (learning) return (
     <div className="app app-learn">
-      <Suspense fallback={null}>
+      <Suspense fallback={<p className="calm" role="status">Đang mở màn Học…</p>}>
         <Learn entities={ds.entities} reduced={reduced} known={known} setKnown={setKnown} onClose={() => setLearning(false)} />
       </Suspense>
     </div>
@@ -164,7 +165,7 @@ export default function App() {
 
       {API && (
         <dialog ref={contribRef} className="sheet" aria-labelledby="contrib-h" onClose={() => setContrib(null)}>
-          {contrib && <Suspense fallback={null}><Contribute target={contrib.target} onClose={() => contribRef.current?.close()} /></Suspense>}
+          {contrib && <Suspense fallback={<p className="method" role="status">Đang mở form…</p>}><Contribute target={contrib.target} onClose={() => contribRef.current?.close()} /></Suspense>}
         </dialog>
       )}
 
