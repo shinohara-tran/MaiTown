@@ -182,3 +182,26 @@ def load_place_matches(manual_dir: Path = MANUAL_DIR) -> dict[str, str | None]:
     if errors:
         raise ManualDataError(errors)
     return out
+
+
+S2_FILE_COLUMNS = ["file", "status_code", "tcs", "data_as_of", "source_url", "source_name", "published_at", "checked_at"]
+
+
+def load_s2_files(manual_dir: Path = MANUAL_DIR, raw_dir: Path | None = None) -> list[dict]:
+    """File danh sách MST trạng thái 03/06 (S2) Hoàng đã tải vào data/raw/s2/. Trả dict có 'path' và 'source'."""
+    raw_dir = raw_dir or manual_dir.parents[1] / "data" / "raw"
+    errors, out = [], []
+    for lineno, row in _rows(manual_dir / "s2_files.csv", S2_FILE_COLUMNS):
+        try:
+            if row["status_code"] not in ("03", "06"):
+                raise ValueError(f"status_code phải là 03 hoặc 06: {row['status_code']!r}")
+            path = raw_dir / "s2" / row["file"]
+            if not path.is_file():
+                raise ValueError(f"không thấy file {path}")
+            out.append({"path": path, "status_code": row["status_code"],
+                        "data_as_of": date.fromisoformat(row["data_as_of"]), "source": _sourced(row, row["tcs"])})
+        except (ValueError, ValidationError) as e:
+            errors.append(f"s2_files.csv:{lineno}: {_short(e)}")
+    if errors:
+        raise ManualDataError(errors)
+    return out

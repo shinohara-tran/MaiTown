@@ -329,12 +329,14 @@ pipeline/
     osm.py               S6: lấy cơ sở tại Hà Nội
     tax_debt.py          S3: đọc danh sách nợ thuế (khi đã khảo sát)
     si_debt.py           S4: đọc danh sách nợ BHXH
+    tax_status_list.py   S2: đọc danh sách mã số thuế trạng thái 03, 06 (docs/decisions/14)
     financials.py        S5: đọc chỉ tiêu báo cáo tài chính từ file đã tải / nhập tay
   manual/
     entity_facts.csv     S1, S2 nhập tay, mỗi dòng một trường (docs/decisions/09)
     brands.csv           thương hiệu → mã số thuế
     places.csv           cơ sở OSM thiếu, id manual-<số>
     place_matches.csv    ghép tay cơ sở → pháp nhân, luôn thắng
+    s2_files.csv         file S2 đã tải vào data/raw/s2/
     news.csv             S7
     financials.csv       S5 nhập tay khi cần
   normalize.py

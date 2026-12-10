@@ -86,6 +86,14 @@ class Financials(Strict):
         a, l, e = self.total_assets.value, self.total_liabilities.value, self.equity.value
         if a <= 0 or abs(a - (l + e)) > 0.005 * a:
             raise ValueError(f"{self.period}: tổng tài sản {a:,} ≠ nợ {l:,} + vốn {e:,}")
+        # docs/decisions/11: bắt lỗi chép nhầm dòng
+        v = lambda m: getattr(self, m).value
+        if v("current_liabilities") > l:
+            raise ValueError(f"{self.period}: nợ ngắn hạn (310) lớn hơn nợ phải trả (300)")
+        if v("current_assets") > a:
+            raise ValueError(f"{self.period}: tài sản ngắn hạn (100) lớn hơn tổng tài sản (270)")
+        if v("cash") + v("receivables") + v("inventories") > v("current_assets"):
+            raise ValueError(f"{self.period}: tiền (110) + phải thu (130) + tồn kho (140) lớn hơn tài sản ngắn hạn (100)")
         return self
 
 
@@ -136,6 +144,27 @@ class Match(Strict):
     entity_id: str | None = None
     confidence: float
     evidence: list[str] = []
+
+
+SignalType = Literal["tax_debt_listed", "social_insurance_debt_listed", "tax_status_changed", "branch_closure_news",
+                     "wage_arrears_news", "member_dispute_news", "young_entity", "entity_not_identified", "data_stale"]
+
+
+class Signal(Strict):
+    """GIAI-DOAN-1.md mục 6.5. Tín hiệu luôn có nguồn; câu tóm tắt trung tính, không kết luận."""
+    id: str
+    entity_id: str
+    type: SignalType
+    severity: Literal["red", "yellow", "info"]
+    amount: int | None = None  # đồng
+    published_at: date | None = None
+    detected_at: date
+    expires_at: date | None = None
+    source_url: str
+    source_name: str
+    summary_vi: str
+
+    _http = field_validator("source_url")(Sourced._http.__func__)
 
 
 Place.model_rebuild()

@@ -1,27 +1,44 @@
 """Chạy toàn bộ pipeline: python -m pipeline.run
 
-shortcut: chưa có tín hiệu, cảnh báo, độ phủ, changes-*.json (tuần 3 của GIAI-DOAN-1.md mục 14).
+shortcut: tín hiệu mới có nợ BHXH (S4) và trạng thái MST (S2); chưa có S3, cảnh báo, độ phủ, changes-*.json (tuần 3 của GIAI-DOAN-1.md mục 14).
 """
 
 from __future__ import annotations
 
+import json
 import sys
 from collections import Counter
+from datetime import date
+from pathlib import Path
 
-from pipeline import export, manual, match
-from pipeline.sources import osm
+from pipeline import export, manual, match, signals
+from pipeline.sources import osm, si_debt, tax_status_list
+
+RAW_DIR = Path(__file__).parents[1] / "data" / "raw"
 
 
-def main(out_root=export.PUBLISHED_DIR) -> int:
+def main(out_root=export.PUBLISHED_DIR, raw_dir=RAW_DIR) -> int:
     try:
         entities = manual.load_entities()
         manual_places = manual.load_places()
         brands = manual.load_brands()
         place_matches = manual.load_place_matches()
+        s2_files = manual.load_s2_files(raw_dir=raw_dir)
     except manual.ManualDataError as e:
         print(e, file=sys.stderr)
         print("DỪNG: dữ liệu nhập tay lỗi, không xuất phiên bản mới.", file=sys.stderr)
         return 1
+
+    try:  # file S2 do Hoàng khai báo: đọc lỗi là lỗi nhập, dừng
+        s2 = [(f, tax_status_list.parse(f["path"])) for f in s2_files]
+    except tax_status_list.TaxStatusParseError as e:
+        print(f"DỪNG: file S2 đọc lỗi: {e}", file=sys.stderr)
+        return 1
+    for f, (code, _) in s2:
+        if code != f["status_code"]:
+            print(f"DỪNG: {f['path'].name} là danh sách {code}, s2_files.csv khai {f['status_code']}", file=sys.stderr)
+            return 1
+    entities = signals.apply_tax_status(entities, [(f, rows) for f, (_, rows) in s2])
 
     try:
         places = osm.to_places(osm.fetch())
@@ -41,10 +58,29 @@ def main(out_root=export.PUBLISHED_DIR) -> int:
         print(f"DỪNG: {e}", file=sys.stderr)
         return 1
 
-    out = export.export(entities, places, out_root)
+    sigs, sig_note = _si_debt_signals(entities, raw_dir, out_root)
+    if sigs is None:
+        print(f"DỪNG: {sig_note}; chưa có phiên bản cũ để dùng lại.", file=sys.stderr)
+        return 1
+
+    out = export.export(entities, places, out_root, signals=sigs)
     methods = Counter(p.match.method if p.match else "chưa ghép" for p in places)
     print(f"Đã xuất {out}: {len(entities)} pháp nhân, {len(places)} cơ sở ({places_note}). Ghép: {dict(methods)}")
+    print(f"Tín hiệu nợ BHXH: {len(sigs)} ({sig_note})")
     return 0
+
+
+def _si_debt_signals(entities, raw_dir, out_root):
+    """Tải và đọc danh sách nợ BHXH mới nhất (đọc cả file mất khoảng 30 phút). Lỗi thì dùng lại tín hiệu cũ."""
+    try:
+        pdf = si_debt.fetch(raw_dir)
+        debt = si_debt.parse(pdf)
+        si_debt.check_complete(debt.rows)
+        url = json.loads(pdf.with_suffix(".json").read_text(encoding="utf-8"))["source_url"]
+        return signals.si_debt_signals(debt, entities, url, date.today()), f"S4 mới, {len(debt.rows)} dòng"
+    except Exception as e:  # mạng, trang đổi cấu trúc, file thiếu dòng
+        old = export.load_latest_signals(out_root)
+        return old, f"dùng lại phiên bản trước ({type(e).__name__}: {e})"
 
 
 if __name__ == "__main__":

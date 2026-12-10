@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from pipeline import export, manual, run
 from pipeline.models import FINANCIAL_METRICS, Entity, Place, Sourced
-from pipeline.sources import osm
+from pipeline.sources import osm, si_debt
 
 SRC = "https://example.org/bao-cao.pdf#page=12,Nguồn giả,2026-03-30,2026-12-03"
 FAKE_MST = "0100000001"
@@ -45,7 +45,8 @@ def _write_manual(tmp_path, facts, fins):
 
 
 def _fin_rows(total=1000, liab=600, equity=400):
-    values = {m: 100 for m in FINANCIAL_METRICS} | {"total_assets": total, "total_liabilities": liab, "equity": equity}
+    values = {m: 100 for m in FINANCIAL_METRICS} | {"total_assets": total, "total_liabilities": liab, "equity": equity,
+                                                    "current_assets": 500}
     return [f"{FAKE_MST},2025,annual_audited,true,{m},{v},{SRC}" for m, v in values.items()]
 
 
@@ -153,6 +154,16 @@ def test_run_reuses_previous_places_when_overpass_down(tmp_path, monkeypatch):
     def down():
         raise RuntimeError("Overpass không trả dữ liệu")
     monkeypatch.setattr(osm, "fetch", down)
+    monkeypatch.setattr(manual, "load_s2_files", lambda **kw: [])  # file S2 thật chỉ có trên máy Hoàng
+    monkeypatch.setattr(si_debt, "fetch", lambda raw_dir: (_ for _ in ()).throw(RuntimeError("BHXH không vào được")))
 
-    assert run.main(tmp_path) == 0
+    assert run.main(tmp_path, raw_dir=tmp_path / "raw") == 0
     assert export.load_latest_places(tmp_path) == [_place()]
+
+
+def test_financials_reject_wrong_line(tmp_path):
+    # nợ ngắn hạn lớn hơn tổng nợ: chép nhầm dòng
+    rows = [r.replace(",current_liabilities,100,", ",current_liabilities,700,") for r in _fin_rows()]
+    _write_manual(tmp_path, GOOD_FACTS, rows)
+    with pytest.raises(manual.ManualDataError, match="310"):
+        manual.load_entities(tmp_path)
