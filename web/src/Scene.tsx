@@ -14,6 +14,7 @@ interface Props {
   dimmed: Set<string> | null;
   reduced: boolean;
   overview: number;
+  lit: boolean; // đã hiểu đủ 6 khái niệm ở màn Học: đèn lồng Phố niêm yết sáng
   onSelect: (id: string) => void;
   onHover: (id: string | null) => void;
 }
@@ -59,7 +60,7 @@ export default function Scene(props: Props) {
       ))}
       <Trees lots={city.lots} reduced={reduced} />
       <Fog lots={city.lots} />
-      <Lanterns city={city} />
+      <Lanterns city={city} lit={props.lit} />
     </Canvas>
   );
 }
@@ -386,7 +387,7 @@ const Fog = memo(function Fog({ lots }: { lots: Lot[] }) {
 });
 
 /** Đèn lồng quanh Phố niêm yết: chỉ trang trí ngày Tết. */
-const Lanterns = memo(function Lanterns({ city }: { city: City }) {
+const Lanterns = memo(function Lanterns({ city, lit }: { city: City; lit: boolean }) {
   const lamp = useRef<THREE.InstancedMesh>(null);
   const pole = useRef<THREE.InstancedMesh>(null);
   const spots = useMemo(() => {
@@ -409,7 +410,7 @@ const Lanterns = memo(function Lanterns({ city }: { city: City }) {
     <group>
       <instancedMesh ref={lamp} args={[undefined, undefined, spots.length]} frustumCulled={false} raycast={() => null}>
         <sphereGeometry args={[1, 16, 12]} />
-        <meshStandardMaterial color="#D8342F" emissive="#B0201C" emissiveIntensity={0.35} roughness={0.6} />
+        <meshStandardMaterial color="#D8342F" emissive={lit ? "#FF6A3D" : "#B0201C"} emissiveIntensity={lit ? 1.8 : 0.35} roughness={0.6} />
       </instancedMesh>
       <instancedMesh ref={pole} args={[undefined, undefined, spots.length]} frustumCulled={false} raycast={() => null}>
         <cylinderGeometry args={[1, 1, 1, 6]} />

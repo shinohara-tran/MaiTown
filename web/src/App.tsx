@@ -1,9 +1,10 @@
-import { GraduationCap, Info, LayoutList, Map as MapIcon, Maximize2, Search } from "lucide-react";
+import { BellRing, GraduationCap, Info, LayoutList, LocateFixed, Map as MapIcon, Maximize2, Search } from "lucide-react";
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
-import { type City, type Lot, buildCity } from "./city";
+import { type City, type Lot, buildCity, distanceKm } from "./city";
 import { type Dataset, type Level, loadDataset } from "./data";
 import Mai, { maiLine } from "./Mai";
-import Panel from "./Panel";
+import Panel, { type Follow } from "./Panel";
+import { CONCEPTS } from "./quiz";
 import { CATEGORY, LEVEL, day } from "./text";
 import { LevelBadge, MaiIcon } from "./ui";
 import { useLocal } from "./useLocal";
@@ -31,6 +32,12 @@ export default function App() {
   const [learning, setLearning] = useState(false);
   const [welcomed, setWelcomed] = useLocal("pho-mai-welcomed", false);
   const [maiOn, setMaiOn] = useLocal("pho-mai-mai", true);
+  const [followIds, setFollowIds] = useLocal<string[]>("pho-mai-follow", []);
+  const [paidIds, setPaidIds] = useLocal<string[]>("pho-mai-paid", []);
+  const follow: Follow = { ids: followIds, paid: paidIds };
+  const setFollow = (f: Follow) => { setFollowIds(f.ids); setPaidIds(f.paid); };
+  const followRef = useRef<HTMLDialogElement>(null);
+  const [known, setKnown] = useLocal<string[]>("pho-mai-learn", []);
   const [reduced] = useState(reducedMotion);
   const searchRef = useRef<HTMLInputElement>(null);
   const methodRef = useRef<HTMLDialogElement>(null);
@@ -65,7 +72,7 @@ export default function App() {
   if (learning) return (
     <div className="app app-learn">
       <Suspense fallback={null}>
-        <Learn entities={ds.entities} reduced={reduced} onClose={() => setLearning(false)} />
+        <Learn entities={ds.entities} reduced={reduced} known={known} setKnown={setKnown} onClose={() => setLearning(false)} />
       </Suspense>
     </div>
   );
@@ -77,6 +84,7 @@ export default function App() {
         <div className="stage" role="application" aria-label="Phố 3D. Kéo để xoay, cuộn để phóng to. Dùng ô tìm kiếm hoặc chế độ danh sách nếu dùng bàn phím.">
           <Suspense fallback={null}>
             <Scene city={city} selectedId={selectedId} hoveredId={hoveredId} dimmed={dimmed} reduced={reduced} overview={overview}
+              lit={Object.keys(CONCEPTS).every((c) => known.includes(c))}
               onSelect={setSelectedId} onHover={setHoveredId} />
           </Suspense>
         </div>
@@ -92,7 +100,7 @@ export default function App() {
         <SearchBox lots={city.lots} inputRef={searchRef} onPick={(id) => { setSelectedId(id); }} />
         <div className="tools">
           {view === "3d" && (
-            <button className="icon-btn" onClick={() => { setSelectedId(null); setOverview((x) => x + 1); }} aria-label="Về toàn cảnh" title="Về toàn cảnh">
+            <button className="icon-btn btn-overview" onClick={() => { setSelectedId(null); setOverview((x) => x + 1); }} aria-label="Về toàn cảnh" title="Về toàn cảnh">
               <Maximize2 size={20} />
             </button>
           )}
@@ -103,6 +111,10 @@ export default function App() {
             <button aria-pressed={view === "3d"} onClick={() => setView("3d")} disabled={!hasWebGL()}><MapIcon size={18} /><span>Phố</span></button>
             <button aria-pressed={view === "list"} onClick={() => setView("list")}><LayoutList size={18} /><span>Danh sách</span></button>
           </div>
+          <button className="icon-btn icon-count" onClick={() => followRef.current?.showModal()}
+            aria-label={`Đang theo dõi ${followIds.length} nơi`} title="Đang theo dõi">
+            <BellRing size={20} />{followIds.length > 0 && <span aria-hidden="true">{followIds.length}</span>}
+          </button>
           <button className="icon-btn" onClick={() => methodRef.current?.showModal()} aria-label="Nguồn dữ liệu và cách tính"><Info size={20} /></button>
         </div>
       </header>
@@ -121,11 +133,16 @@ export default function App() {
 
       {view === "3d" && <Legend />}
 
-      {selected && <Panel key={selected.id} lot={selected} ds={ds} onClose={() => setSelectedId(null)} />}
+      {selected && <Panel key={selected.id} lot={selected} ds={ds} follow={follow} setFollow={setFollow} onClose={() => setSelectedId(null)} />}
 
       {maiOn && !selected && welcomed && view === "3d" && <Mai level={null} line={maiLine(null)} onHide={() => setMaiOn(false)} />}
       {maiOn && selected && <Mai level={selected.level} line={maiLine(selected)} onHide={() => setMaiOn(false)} docked />}
       {!maiOn && <button className="mai-return" onClick={() => setMaiOn(true)} aria-label="Hiện bé Mai"><img src="./mascot/avatar.webp" alt="" width={48} height={48} /></button>}
+
+      <dialog ref={followRef} className="sheet" aria-labelledby="follow-h">
+        <Following lots={city.lots} follow={follow} onOpen={(id) => { followRef.current?.close(); setSelectedId(id); }}
+          onClear={() => setFollow({ ids: [], paid: [] })} onClose={() => followRef.current?.close()} />
+      </dialog>
 
       <dialog ref={methodRef} className="sheet" aria-labelledby="method-h">
         <Method ds={ds} onClose={() => methodRef.current?.close()} />
@@ -145,12 +162,28 @@ export default function App() {
 function SearchBox({ lots, inputRef, onPick }: { lots: Lot[]; inputRef: React.RefObject<HTMLInputElement>; onPick: (id: string) => void }) {
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
+  // Vị trí chỉ dùng trên máy để xếp theo khoảng cách, không gửi đi đâu (GIAI-DOAN-1.md mục 4.1).
+  const [near, setNear] = useState<{ lat: number; lon: number } | "busy" | "denied" | null>(null);
   const index = useMemo(() => lots.map((l) => ({ l, key: fold(`${l.name} ${l.place?.address ?? ""} ${l.district} ${l.entity?.legal_name.value ?? ""} ${l.entity?.tax_id ?? ""}`) })), [lots]);
   const hits = useMemo(() => {
     const t = fold(q.trim());
-    return t.length < 2 ? [] : index.filter((x) => t.split(/\s+/).every((w) => x.key.includes(w))).slice(0, 8).map((x) => x.l);
-  }, [q, index]);
-  const pick = (l: Lot) => { onPick(l.id); setQ(""); inputRef.current?.blur(); };
+    if (t.length >= 2) return index.filter((x) => t.split(/\s+/).every((w) => x.key.includes(w))).slice(0, 8).map((x) => x.l);
+    if (near && typeof near === "object")
+      return lots.filter((l) => l.place).sort((a, b) => distanceKm(near, a.place!) - distanceKm(near, b.place!)).slice(0, 8);
+    return [];
+  }, [q, index, lots, near]);
+  const pick = (l: Lot) => { onPick(l.id); setQ(""); setNear(null); inputRef.current?.blur(); };
+  const locate = () => {
+    if (!("geolocation" in navigator)) { setNear("denied"); return; }
+    setNear("busy");
+    navigator.geolocation.getCurrentPosition(
+      (p) => { setNear({ lat: p.coords.latitude, lon: p.coords.longitude }); setActive(0); inputRef.current?.focus(); },
+      () => setNear("denied"),
+      { maximumAge: 300_000, timeout: 10_000 },
+    );
+  };
+  const open = q.trim().length >= 2 || near !== null;
+  const km = (l: Lot) => (near && typeof near === "object" && l.place ? `${distanceKm(near, l.place).toLocaleString("vi-VN", { maximumFractionDigits: 1 })} km, ` : "");
   return (
     <div className="search" role="search">
       <label htmlFor="q" className="sr-only">Tìm nơi bạn sắp trả trước</label>
@@ -165,18 +198,24 @@ function SearchBox({ lots, inputRef, onPick }: { lots: Lot[]; inputRef: React.Re
           if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, hits.length - 1)); }
           if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)); }
           if (e.key === "Enter" && hits[active]) pick(hits[active]);
-          if (e.key === "Escape") setQ("");
+          if (e.key === "Escape") { setQ(""); setNear(null); }
         }}
       />
-      {q.trim().length >= 2 && (
+      <button type="button" className="near-btn" onClick={locate} aria-pressed={typeof near === "object" && near !== null}
+        aria-label="Gần tôi: xếp theo khoảng cách từ vị trí của bạn" title="Gần tôi">
+        <LocateFixed size={18} />
+      </button>
+      {open && (
         <ul id="q-list" role="listbox" className="results" aria-label="Kết quả">
-          {hits.length === 0 && <li className="results-empty">Chưa có nơi này trên phố. Thử gõ tên ngắn hơn, hoặc tên công ty.</li>}
+          {near === "busy" && <li className="results-empty">Đang lấy vị trí trên máy…</li>}
+          {near === "denied" && !hits.length && <li className="results-empty">Chưa lấy được vị trí. Cho phép trình duyệt dùng vị trí, hoặc gõ tên nơi bạn cần tìm.</li>}
+          {hits.length === 0 && q.trim().length >= 2 && <li className="results-empty">Chưa có nơi này trên phố. Thử gõ tên ngắn hơn, hoặc tên công ty.</li>}
           {hits.map((l, i) => (
             <li key={l.id} id={`q-${l.id}`} role="option" aria-selected={i === active}
               onMouseDown={(e) => e.preventDefault()} onClick={() => pick(l)} onMouseEnter={() => setActive(i)}>
               <MaiIcon level={l.level} size={18} />
               <span className="r-name">{l.name}</span>
-              <span className="r-meta">{CATEGORY[l.kind]}, {l.place?.address ?? l.district}</span>
+              <span className="r-meta">{km(l)}{CATEGORY[l.kind]}, {l.place?.address ?? l.district}</span>
             </li>
           ))}
         </ul>
@@ -252,6 +291,44 @@ function Welcome({ counts, onSearch, onWalk }: { counts: { places: number; liste
         về một doanh nghiệp.
       </p>
     </dialog>
+  );
+}
+
+function Following({ lots, follow, onOpen, onClear, onClose }:
+  { lots: Lot[]; follow: Follow; onOpen: (id: string) => void; onClear: () => void; onClose: () => void }) {
+  const rank: Record<Level, number> = { red: 0, yellow: 1, green: 2 };
+  // Nơi đã bị bỏ khỏi dữ liệu vẫn nằm trong danh sách của người dùng: báo, không âm thầm xoá.
+  const items = follow.ids.map((id) => ({ id, lot: lots.find((l) => l.id === id), paid: follow.paid.includes(id) }))
+    .sort((a, b) => (a.lot ? rank[a.lot.level] : -1) - (b.lot ? rank[b.lot.level] : -1) || Number(b.paid) - Number(a.paid));
+  return (
+    <div className="method">
+      <h2 id="follow-h">Đang theo dõi</h2>
+      {!items.length ? (
+        <p>Chưa theo dõi nơi nào. Mở một ngôi nhà rồi bấm "Theo dõi nơi này" để Mai nhắc khi nơi đó có tín hiệu mới.</p>
+      ) : (
+        <ul className="follow-list">
+          {items.map(({ id, lot, paid }) => (
+            <li key={id}>
+              {lot ? (
+                <button className="row" onClick={() => onOpen(id)}>
+                  <span className="r-name"><MaiIcon level={lot.level} size={18} />{lot.name}</span>
+                  <span className="r-meta">{LEVEL[lot.level].label}{paid ? ", bạn đã trả trước" : ""}</span>
+                </button>
+              ) : (
+                <p className="row">Một nơi bạn theo dõi không còn trong dữ liệu mới. Có thể cơ sở đã đổi tên hoặc bị gỡ khỏi bản đồ.</p>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="muted small">
+        Danh sách chỉ lưu trên máy này. Chưa có thông báo đẩy: mở lại Phố Mai để xem mức mới nhất.
+      </p>
+      <div className="ask-actions">
+        <button className="btn" onClick={onClose} autoFocus>Đóng</button>
+        {items.length > 0 && <button className="btn btn-quiet" onClick={() => { if (confirm("Ngừng theo dõi tất cả và xoá danh sách khỏi máy này?")) onClear(); }}>Ngừng theo dõi tất cả</button>}
+      </div>
+    </div>
   );
 }
 

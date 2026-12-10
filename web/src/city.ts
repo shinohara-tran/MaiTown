@@ -133,3 +133,11 @@ export function houseShape(e: Entity) {
     cashIn: v("operating_cash_flow") > 0,
   };
 }
+
+/** Khoảng cách gần đúng (km) giữa hai điểm; đủ chính xác trong phạm vi một thành phố. */
+export function distanceKm(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
+  const rad = Math.PI / 180;
+  const x = (b.lon - a.lon) * rad * Math.cos(((a.lat + b.lat) / 2) * rad);
+  const y = (b.lat - a.lat) * rad;
+  return Math.hypot(x, y) * 6371;
+}

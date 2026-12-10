@@ -5,7 +5,6 @@ import { type Entity, latestFinancials } from "./data";
 import { CONCEPTS, type Concept, type Question, makeQuestion } from "./quiz";
 import { METRIC_TEXT } from "./text";
 import { SourceLink } from "./ui";
-import { useLocal } from "./useLocal";
 
 const HouseView = lazy(() => import("./HouseView"));
 const ALL = Object.keys(CONCEPTS) as Concept[];
@@ -17,9 +16,9 @@ function next(pool: Entity[], known: string[], last?: Concept): Question | null 
   return null;
 }
 
-export default function Learn({ entities, reduced, onClose }: { entities: Entity[]; reduced: boolean; onClose: () => void }) {
+export default function Learn({ entities, reduced, known, setKnown, onClose }:
+  { entities: Entity[]; reduced: boolean; known: string[]; setKnown: (k: string[]) => void; onClose: () => void }) {
   const pool = useMemo(() => entities.filter((e) => latestFinancials(e)), [entities]);
-  const [known, setKnown] = useLocal<string[]>("pho-mai-learn", []);
   const [q, setQ] = useState(() => next(pool, known));
   const [picked, setPicked] = useState<number | null>(null);
   const head = useRef<HTMLHeadingElement>(null);
@@ -60,6 +59,11 @@ export default function Learn({ entities, reduced, onClose }: { entities: Entity
           </li>
         ))}
       </ul>
+      <p className="muted small learn-reward" aria-live="polite">
+        {ALL.every((c) => known.includes(c))
+          ? "Bạn đã hiểu đủ 6 khái niệm. Đèn lồng trên Phố niêm yết đã sáng."
+          : `Hiểu đủ 6 khái niệm để thắp đèn lồng trên Phố niêm yết (đã hiểu ${known.length}/6).`}
+      </p>
 
       <div className="learn-body">
         <div className="learn-stage" role="img" aria-label={q.entities.length > 1 ? "Hai ngôi nhà công ty niêm yết đặt cạnh nhau" : "Một ngôi nhà công ty niêm yết"}>

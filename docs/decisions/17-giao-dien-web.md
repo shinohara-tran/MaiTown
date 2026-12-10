@@ -29,9 +29,16 @@
 - Lời giải thích kèm link nguồn từng con số. Khái niệm đã trả lời đúng lưu trên máy (`pho-mai-learn`). Không chấm điểm, không xếp hạng.
 - Câu so tài sản chỉ chọn hai công ty chênh nhau trên 3 lần: nhà vẽ theo thang log, chênh ít thì mắt không phân biệt được.
 
+## Luồng A, B, C trên máy (bổ sung 10/12/2026)
+
+- **Gần tôi** (luồng A): nút định vị trong ô tìm kiếm. Vị trí chỉ dùng trong trình duyệt để xếp 8 cơ sở gần nhất kèm khoảng cách, không gửi đi đâu, không lưu. Từ chối quyền thì báo và gợi ý gõ tên.
+- **Theo dõi** (luồng B): bấm "Theo dõi nơi này" thì hỏi "Bạn đã trả trước cho nơi này chưa?". Hai danh sách `pho-mai-follow` và `pho-mai-paid` lưu trên máy. Nút chuông trên thanh trên cùng mở màn "Đang theo dõi": nơi đỏ và nơi đã trả tiền lên đầu, bấm để mở lại thẻ, có "Ngừng theo dõi tất cả". Nơi đã biến mất khỏi dữ liệu mới vẫn hiện một dòng báo, không âm thầm xoá.
+- **Phần thưởng màn Học** (luồng C): hiểu đủ 6 khái niệm thì đèn lồng trên Phố niêm yết sáng. Tiến độ lưu `pho-mai-learn`.
+- Trên điện thoại, nút "Về toàn cảnh" ẩn để thanh công cụ vừa một dòng; chụm hai ngón để thu nhỏ.
+
 ## Chưa làm
 
-- Thông báo đẩy: nút Theo dõi mới lưu trên máy, chưa có máy chủ.
+- Thông báo đẩy và xin quyền thông báo (luồng B): cần máy chủ. Danh sách theo dõi đã sẵn trên máy.
 - Màn Đóng góp, Duyệt. "Báo dữ liệu sai" tạm mở một issue trên GitHub.
 - Các tấm "giấy tờ" dán quanh nhà sương mù (mục 10.2) nằm ở tab Giấy tờ, chưa vẽ trong 3D.
 - Tải theo khu (mục 10.4): 136 nơi vẽ một lần vẫn nhẹ. Cần khi lên vài nghìn nơi.

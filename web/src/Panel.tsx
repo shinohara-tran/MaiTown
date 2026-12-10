@@ -9,12 +9,15 @@ import { useLocal } from "./useLocal";
 type Tab = "alert" | "papers" | "todo";
 const REPO = "https://github.com/shinohara-tran/MaiTown/issues/new";
 
-export default function Panel({ lot, ds, onClose }: { lot: Lot; ds: Dataset; onClose: () => void }) {
+export type Follow = { ids: string[]; paid: string[] };
+
+export default function Panel({ lot, ds, follow, setFollow, onClose }:
+  { lot: Lot; ds: Dataset; follow: Follow; setFollow: (f: Follow) => void; onClose: () => void }) {
   const [tab, setTab] = useState<Tab>("alert");
-  const [follow, setFollow] = useLocal<string[]>("pho-mai-follow", []);
+  const [asking, setAsking] = useState(false);
   const id = useId();
   const head = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { setTab("alert"); head.current?.focus(); }, [lot.id]);
+  useEffect(() => { setTab("alert"); setAsking(false); head.current?.focus(); }, [lot.id]);
   useEffect(() => {
     // Escape đóng thẻ, trừ khi đang ở ô nhập hoặc hộp thoại (chúng tự xử lý Escape).
     const onKey = (e: KeyboardEvent) => {
@@ -28,7 +31,12 @@ export default function Panel({ lot, ds, onClose }: { lot: Lot; ds: Dataset; onC
   const p = lot.place;
   const alert = p?.alert ?? lot.entity?.alert;
   const level = lot.level;
-  const following = follow.includes(lot.id);
+  const following = follow.ids.includes(lot.id);
+  const start = (paid: boolean) => {
+    setFollow({ ids: [...follow.ids, lot.id], paid: paid ? [...follow.paid, lot.id] : follow.paid });
+    setAsking(false);
+  };
+  const stop = () => setFollow({ ids: follow.ids.filter((x) => x !== lot.id), paid: follow.paid.filter((x) => x !== lot.id) });
   const tabs: [Tab, string][] = [["alert", "Cảnh báo"], ["papers", "Giấy tờ"], ["todo", "Nên làm gì"]];
   const bad = encodeURIComponent(`Báo sai: ${lot.name}`);
 
@@ -87,9 +95,19 @@ export default function Panel({ lot, ds, onClose }: { lot: Lot; ds: Dataset; onC
         )}
       </div>
 
+      {asking && (
+        <div className="ask-paid" role="group" aria-labelledby={`${id}-paid`}>
+          <p id={`${id}-paid`}>Bạn đã trả trước cho nơi này chưa? Mai sẽ ưu tiên báo cho nơi bạn đã trả tiền.</p>
+          <div className="ask-actions">
+            <button className="btn btn-primary" onClick={() => start(true)} autoFocus>Rồi, đã trả</button>
+            <button className="btn" onClick={() => start(false)}>Chưa, chỉ theo dõi</button>
+          </div>
+        </div>
+      )}
+
       <footer className="panel-foot">
-        <button className={`btn${following ? " btn-on" : ""}`} aria-pressed={following}
-          onClick={() => setFollow(following ? follow.filter((x) => x !== lot.id) : [...follow, lot.id])}>
+        <button className={`btn${following ? " btn-on" : ""}`} aria-pressed={following} aria-expanded={following ? undefined : asking}
+          onClick={() => (following ? stop() : setAsking(!asking))}>
           {following ? <BellRing size={18} /> : <Bell size={18} />}
           {following ? "Đang theo dõi" : "Theo dõi nơi này"}
         </button>

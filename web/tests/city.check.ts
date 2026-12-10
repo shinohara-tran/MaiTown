@@ -1,6 +1,6 @@
 // Tự kiểm tra cách xếp phố bằng dữ liệu BỊA: chạy `npm test`.
 import assert from "node:assert/strict";
-import { buildCity, houseShape } from "../src/city";
+import { buildCity, distanceKm, houseShape } from "../src/city";
 import { CONCEPTS, type Concept, makeQuestion } from "../src/quiz";
 import type { Dataset, Entity, Place } from "../src/data";
 
@@ -49,4 +49,9 @@ for (const c of Object.keys(CONCEPTS) as Concept[]) {
   }
 }
 assert.equal(makeQuestion("total_assets", [entities[0]], rand), null, "so tài sản cần hai công ty");
+// Hồ Gươm tới Lăng Bác khoảng 2,2 km đường chim bay.
+const d = distanceKm({ lat: 21.0287, lon: 105.8524 }, { lat: 21.0367, lon: 105.8346 });
+assert.ok(d > 1.9 && d < 2.3, `distanceKm = ${d}`);
+assert.equal(distanceKm({ lat: 21, lon: 105 }, { lat: 21, lon: 105 }), 0);
+
 console.log("city.check: OK");

@@ -89,6 +89,14 @@ h1, h2, h3 { margin: 0; text-wrap: balance; }
 .search input::placeholder { color: #7A7090; }
 .search input:focus { outline: none; border-color: var(--mai); }
 .search-icon { position: absolute; left: 16px; top: 15px; color: var(--muted); }
+.search input { padding-right: 52px; }
+.near-btn {
+  position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; border-radius: 999px; background: none; color: var(--ink-2); cursor: pointer;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+.near-btn:hover { background: var(--mai-soft); }
+.near-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .results {
   position: absolute; top: 56px; left: 0; right: 0; z-index: 60; margin: 0; padding: 6px; list-style: none;
   background: var(--surface); border-radius: var(--r-md); box-shadow: var(--shadow); max-height: min(60vh, 440px); overflow: auto;
@@ -338,6 +346,16 @@ dialog::backdrop { background: rgba(37, 28, 59, 0.42); }
 .method ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
 .method p { max-width: 64ch; }
 .method .btn { margin-top: 12px; }
+.ask-paid { padding: 14px 16px; border-top: 1.5px solid var(--line); background: var(--mai-soft); }
+.ask-paid p { margin: 0 0 10px; }
+.ask-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.follow-list { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; }
+.follow-list .r-name { display: flex; align-items: center; gap: 8px; }
+.icon-count { position: relative; }
+.icon-count span {
+  position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  background: var(--mai); color: #fff; font-size: 0.75rem; font-weight: 700; line-height: 20px; text-align: center;
+}
 
 /* ---------- điện thoại ---------- */
 @media (max-width: 760px) {
@@ -345,6 +363,8 @@ dialog::backdrop { background: rgba(37, 28, 59, 0.42); }
   .topbar { flex-wrap: wrap; gap: 8px; }
   .brand span { display: none; }
   .brand { padding: 4px; }
+  /* điện thoại: chụm hai ngón để thu nhỏ, nhường chỗ cho đủ nút trên một dòng */
+  .btn-overview { display: none; }
   .search { order: 3; flex-basis: 100%; max-width: none; }
   /* chữ ẩn bằng mắt nhưng vẫn là tên đọc được của nút */
   .seg button span, .btn-learn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -422,3 +442,5 @@ dialog::backdrop { background: rgba(37, 28, 59, 0.42); }
   .learn-body { grid-template-columns: 1fr; }
   .learn-head h2 { font-size: 1.5rem; }
 }
+
+.learn-reward { margin: 0; }
