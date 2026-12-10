@@ -60,12 +60,12 @@ Commit và push `server/wrangler.toml` đã điền 3 giá trị công khai: ID 
 
 1. Chọn **Workers & Pages → Create → Import a repository**, rồi chọn `shinohara-tran/MaiTown`.
 2. Điền cấu hình build:
-   - Project name: `pho-mai`
+   - Project name: `maitown` (phải trùng `name` trong `wrangler.toml`)
    - **Root directory: `server`**
    - Build command: để trống
    - Deploy command: `npx wrangler deploy`
 3. Bấm **Deploy**. Lần đầu có thể báo lỗi vì chưa có khoá bí mật. Bạn vẫn làm tiếp các bước sau.
-4. Mở Worker `pho-mai`, chọn **Settings → Variables and Secrets**. Thêm 4 mục, loại **Secret**:
+4. Mở Worker `maitown`, chọn **Settings → Variables and Secrets**. Thêm 4 mục, loại **Secret**:
 
    | Tên | Giá trị |
    | --- | --- |
@@ -80,12 +80,12 @@ Từ giờ, mỗi lần push lên `main`, Cloudflare tự deploy lại. Muốn c
 
 ### 6. Kiểm tra máy chủ
 
-Mở `https://pho-mai.<tên-tài-khoản>.workers.dev/api/health`. Trang hiện `{"ok":true}` là máy chủ đã chạy.
+Mở `https://maitown.<subdomain>.workers.dev/api/health`. Trang hiện `{"ok":true}` là máy chủ đã chạy.
 
 ### 7. Nối web với máy chủ
 
 1. Trên GitHub, vào **Settings → Secrets and variables → Actions → tab Variables → New repository variable**.
-2. Name: `API_URL`, Value: `https://pho-mai.<tên-tài-khoản>.workers.dev` (không có `/` ở cuối).
+2. Name: `API_URL`, Value: `https://maitown.<subdomain>.workers.dev` (không có `/` ở cuối).
 3. Vào tab **Actions → Pages → Run workflow**.
 
 Khi build xong, web có thêm:
@@ -96,7 +96,7 @@ Khi build xong, web có thêm:
 
 ### 8. Duyệt phiếu
 
-Mở `https://pho-mai.<tên-tài-khoản>.workers.dev/admin`. Tên đăng nhập gõ gì cũng được, mật khẩu là `ADMIN_PASSWORD`.
+Mở `https://maitown.<subdomain>.workers.dev/admin`. Tên đăng nhập gõ gì cũng được, mật khẩu là `ADMIN_PASSWORD`.
 
 **Chấp nhận** một phiếu chỉ đánh dấu phiếu đó. Dữ liệu chỉ vào phố khi bạn tự nhập nguồn vào `pipeline/manual/*.csv` rồi chạy pipeline.
 
@@ -110,7 +110,7 @@ Mở `https://pho-mai.<tên-tài-khoản>.workers.dev/admin`. Tên đăng nhập
 Muốn gửi ngay mà không chờ lịch:
 
 ```powershell
-curl.exe -X POST -H "X-Pipeline-Key: <PIPELINE_KEY>" https://pho-mai.<tên-tài-khoản>.workers.dev/api/internal/changes
+curl.exe -X POST -H "X-Pipeline-Key: <PIPELINE_KEY>" https://maitown.<subdomain>.workers.dev/api/internal/changes
 ```
 
 ## Chạy thử trên máy

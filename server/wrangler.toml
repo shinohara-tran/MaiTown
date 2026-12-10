@@ -1,5 +1,5 @@
 # Máy chủ nhỏ Phố Mai. Hướng dẫn triển khai: server/README.md
-name = "pho-mai"
+name = "maitown" # phải trùng tên Worker trên Cloudflare, nếu không bước Deploying báo lỗi
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
