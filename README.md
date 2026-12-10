@@ -45,7 +45,7 @@
 
 1. Nhập nốt báo cáo tài chính (44 công ty trong phạm vi, 6 công ty để sương mù, xem `docs/decisions/12`).
 2. Đọc danh sách nợ thuế (S3, file scan cần OCR); nơi lưu file gốc riêng tư cho workflow chạy hằng đêm.
-3. Máy chủ Web Push cho nút Theo dõi; màn Đóng góp. (Đã có trên máy: Gần tôi, hỏi đã trả trước, màn Đang theo dõi, màn Học và phần thưởng đèn lồng.)
+3. Triển khai máy chủ `server/` lên Cloudflare theo `server/README.md`, rồi thử thông báo đẩy trên Chrome Android và Chrome máy tính. (Đã có: máy chủ Workers + D1 cho thông báo đẩy, phiếu đóng góp, trang duyệt; Gần tôi, màn Đang theo dõi, màn Học.)
 
 ### Chạy thử
 

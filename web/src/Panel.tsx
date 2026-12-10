@@ -5,16 +5,17 @@ import { type Dataset, type Entity, type Metric, latestFinancials } from "./data
 import { ADVICE, CATEGORY, LAYERS, LEVEL, METRIC_TEXT, QUESTIONS, TAX_STATUS, day, money, pct } from "./text";
 import { Fact, MaiIcon, SourceLink } from "./ui";
 import { useLocal } from "./useLocal";
+import { API, enablePush, pushOn, pushSupported } from "./api";
 
 type Tab = "alert" | "papers" | "todo";
 const REPO = "https://github.com/shinohara-tran/MaiTown/issues/new";
 
 export type Follow = { ids: string[]; paid: string[] };
 
-export default function Panel({ lot, ds, follow, setFollow, onClose }:
-  { lot: Lot; ds: Dataset; follow: Follow; setFollow: (f: Follow) => void; onClose: () => void }) {
+export default function Panel({ lot, ds, follow, setFollow, onReport, onClose }:
+  { lot: Lot; ds: Dataset; follow: Follow; setFollow: (f: Follow) => void; onReport: () => void; onClose: () => void }) {
   const [tab, setTab] = useState<Tab>("alert");
-  const [asking, setAsking] = useState(false);
+  const [asking, setAsking] = useState<false | "paid" | "push" | string>(false);
   const id = useId();
   const head = useRef<HTMLHeadingElement>(null);
   useEffect(() => { setTab("alert"); setAsking(false); head.current?.focus(); }, [lot.id]);
@@ -34,11 +35,22 @@ export default function Panel({ lot, ds, follow, setFollow, onClose }:
   const following = follow.ids.includes(lot.id);
   const start = (paid: boolean) => {
     setFollow({ ids: [...follow.ids, lot.id], paid: paid ? [...follow.paid, lot.id] : follow.paid });
-    setAsking(false);
+    // Giải thích trước rồi mới để trình duyệt hỏi quyền thông báo (GIAI-DOAN-1.md mục 4.2).
+    setAsking(pushSupported() && !pushOn() && Notification.permission !== "denied" ? "push" : false);
+  };
+  const turnOn = async () => {
+    setAsking("busy");
+    try { setAsking((await enablePush(follow.ids.includes(lot.id) ? follow.ids : [...follow.ids, lot.id])) ? false : "Bạn chưa cho phép thông báo. Mai vẫn theo dõi trên máy này; mở lại Phố Mai để xem mức mới."); }
+    catch (e) { setAsking(`Chưa bật được thông báo: ${(e as Error).message}. Mai vẫn theo dõi trên máy này.`); }
   };
   const stop = () => setFollow({ ids: follow.ids.filter((x) => x !== lot.id), paid: follow.paid.filter((x) => x !== lot.id) });
   const tabs: [Tab, string][] = [["alert", "Cảnh báo"], ["papers", "Giấy tờ"], ["todo", "Nên làm gì"]];
   const bad = encodeURIComponent(`Báo sai: ${lot.name}`);
+  const report = API ? (
+    <button className="btn btn-quiet" onClick={onReport}><Flag size={18} />Báo dữ liệu sai</button>
+  ) : (
+    <a className="btn btn-quiet" href={`${REPO}?title=${bad}`} target="_blank" rel="noopener noreferrer"><Flag size={18} />Báo dữ liệu sai</a>
+  );
 
   return (
     <aside className={`panel panel-${level}`} aria-labelledby={`${id}-h`}>
@@ -75,7 +87,7 @@ export default function Panel({ lot, ds, follow, setFollow, onClose }:
 
       <div className="panel-body" role="tabpanel" id={`${id}-p-${tab}`} aria-labelledby={`${id}-t-${tab}`}>
         {tab === "alert" && <AlertTab lot={lot} ds={ds} />}
-        {tab === "papers" && <Papers lot={lot} ds={ds} />}
+        {tab === "papers" && <Papers lot={lot} ds={ds} onReport={API ? onReport : null} />}
         {tab === "todo" && (
           <>
             <h3>Việc nên làm</h3>
@@ -95,7 +107,17 @@ export default function Panel({ lot, ds, follow, setFollow, onClose }:
         )}
       </div>
 
-      {asking && (
+      {asking === "push" || asking === "busy" ? (
+        <div className="ask-paid" role="group" aria-labelledby={`${id}-push`}>
+          <p id={`${id}-push`}>Bật thông báo để Mai báo ngay khi nơi này có tín hiệu mới? Trình duyệt sẽ hỏi quyền. Máy chủ chỉ giữ địa chỉ nhận thông báo và danh sách nơi bạn theo dõi, không giữ tên hay vị trí của bạn.</p>
+          <div className="ask-actions">
+            <button className="btn btn-primary" onClick={turnOn} disabled={asking === "busy"} autoFocus>{asking === "busy" ? "Đang bật…" : "Bật thông báo"}</button>
+            <button className="btn" onClick={() => setAsking(false)}>Để sau</button>
+          </div>
+        </div>
+      ) : asking && asking !== "paid" ? (
+        <div className="ask-paid" role="status"><p>{asking}</p></div>
+      ) : asking === "paid" && (
         <div className="ask-paid" role="group" aria-labelledby={`${id}-paid`}>
           <p id={`${id}-paid`}>Bạn đã trả trước cho nơi này chưa? Mai sẽ ưu tiên báo cho nơi bạn đã trả tiền.</p>
           <div className="ask-actions">
@@ -106,14 +128,12 @@ export default function Panel({ lot, ds, follow, setFollow, onClose }:
       )}
 
       <footer className="panel-foot">
-        <button className={`btn${following ? " btn-on" : ""}`} aria-pressed={following} aria-expanded={following ? undefined : asking}
-          onClick={() => (following ? stop() : setAsking(!asking))}>
+        <button className={`btn${following ? " btn-on" : ""}`} aria-pressed={following} aria-expanded={following ? undefined : asking === "paid"}
+          onClick={() => (following ? stop() : setAsking(asking === "paid" ? false : "paid"))}>
           {following ? <BellRing size={18} /> : <Bell size={18} />}
           {following ? "Đang theo dõi" : "Theo dõi nơi này"}
         </button>
-        <a className="btn btn-quiet" href={`${REPO}?title=${bad}`} target="_blank" rel="noopener noreferrer">
-          <Flag size={18} />Báo dữ liệu sai
-        </a>
+        {report}
       </footer>
     </aside>
   );
@@ -200,7 +220,7 @@ function HouseReading({ entity }: { entity: Entity }) {
   );
 }
 
-function Papers({ lot, ds }: { lot: Lot; ds: Dataset }) {
+function Papers({ lot, ds, onReport }: { lot: Lot; ds: Dataset; onReport: (() => void) | null }) {
   const e = lot.entity;
   const p = lot.place;
   const sigs = e ? ds.signals.filter((s) => s.entity_id === e.id) : [];
@@ -242,7 +262,9 @@ function Papers({ lot, ds }: { lot: Lot; ds: Dataset }) {
       ) : (
         <p className="calm">
           Chưa xác định được công ty đứng sau nơi này, nên chưa đọc được giấy tờ nào.{" "}
-          <a href={`${REPO}?title=${encodeURIComponent(`Đề nghị ghép: ${lot.name}`)}`} target="_blank" rel="noopener noreferrer">Đề nghị thêm nguồn</a>
+          {onReport
+            ? <button className="link-btn" onClick={onReport}>Đề nghị thêm nguồn</button>
+            : <a href={`${REPO}?title=${encodeURIComponent(`Đề nghị ghép: ${lot.name}`)}`} target="_blank" rel="noopener noreferrer">Đề nghị thêm nguồn</a>}
         </p>
       )}
       {f && (

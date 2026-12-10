@@ -444,3 +444,15 @@ dialog::backdrop { background: rgba(37, 28, 59, 0.42); }
 }
 
 .learn-reward { margin: 0; }
+
+.contrib { display: grid; gap: 8px; }
+.contrib label { display: grid; gap: 4px; font-weight: 600; }
+.contrib input, .contrib textarea {
+  font: inherit; font-weight: 400; padding: 10px 12px; min-height: 44px; border: 1.5px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface);
+}
+.contrib input:focus-visible, .contrib textarea:focus-visible { outline: 2px solid var(--mai); outline-offset: 1px; }
+.contrib .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.contrib .check input { min-height: 0; width: 20px; height: 20px; margin-top: 2px; }
+.form-error { color: var(--red-t); font-weight: 600; }
+.turnstile { min-height: 65px; }
+.link-btn { padding: 0; border: 0; background: none; color: var(--mai-text); text-decoration: underline; font: inherit; cursor: pointer; }

@@ -4,6 +4,8 @@ import { type City, type Lot, buildCity, distanceKm } from "./city";
 import { type Dataset, type Level, loadDataset } from "./data";
 import Mai, { maiLine } from "./Mai";
 import Panel, { type Follow } from "./Panel";
+import { API, disablePush, pushOn, pushSupported, enablePush, syncPush } from "./api";
+import type { Target } from "./Contribute";
 import { CONCEPTS } from "./quiz";
 import { CATEGORY, LEVEL, day } from "./text";
 import { LevelBadge, MaiIcon } from "./ui";
@@ -11,6 +13,7 @@ import { useLocal } from "./useLocal";
 
 const Scene = lazy(() => import("./Scene"));
 const Learn = lazy(() => import("./Learn"));
+const Contribute = lazy(() => import("./Contribute"));
 const LEVELS: Level[] = ["red", "yellow", "green"];
 const KINDS = ["gym", "language_center", "beauty_spa", "listed"] as const;
 
@@ -35,7 +38,13 @@ export default function App() {
   const [followIds, setFollowIds] = useLocal<string[]>("pho-mai-follow", []);
   const [paidIds, setPaidIds] = useLocal<string[]>("pho-mai-paid", []);
   const follow: Follow = { ids: followIds, paid: paidIds };
-  const setFollow = (f: Follow) => { setFollowIds(f.ids); setPaidIds(f.paid); };
+  const setFollow = (f: Follow) => {
+    setFollowIds(f.ids); setPaidIds(f.paid);
+    syncPush(f.ids).catch(() => { /* máy chủ lỗi: danh sách trên máy vẫn đúng, lần sửa sau gửi lại */ });
+  };
+  const contribRef = useRef<HTMLDialogElement>(null);
+  const [contrib, setContrib] = useState<{ target: Target } | null>(null);
+  const openContrib = (target: Target) => { setContrib({ target }); setTimeout(() => contribRef.current?.showModal(), 0); };
   const followRef = useRef<HTMLDialogElement>(null);
   const [known, setKnown] = useLocal<string[]>("pho-mai-learn", []);
   const [reduced] = useState(reducedMotion);
@@ -43,6 +52,13 @@ export default function App() {
   const methodRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => { loadDataset().then(setDs, (e: Error) => setError(e.message)); }, []);
+  // Bấm thông báo đẩy mở ?place=<id>: chọn nơi đó rồi bỏ tham số khỏi thanh địa chỉ.
+  useEffect(() => {
+    const id = new URLSearchParams(location.search).get("place");
+    if (!ds || !id) return;
+    setSelectedId(id);
+    history.replaceState(null, "", location.pathname);
+  }, [ds]);
   const city: City | null = useMemo(() => (ds ? buildCity(ds) : null), [ds]);
   const selected = city?.lots.find((l) => l.id === selectedId) ?? null;
   const dimmed = useMemo(() => {
@@ -97,7 +113,7 @@ export default function App() {
           <img src="./icon.svg" alt="" width={36} height={36} />
           <span>Phố Mai</span>
         </a>
-        <SearchBox lots={city.lots} inputRef={searchRef} onPick={(id) => { setSelectedId(id); }} />
+        <SearchBox lots={city.lots} inputRef={searchRef} onPick={(id) => { setSelectedId(id); }} onSuggest={API ? () => openContrib(null) : null} />
         <div className="tools">
           {view === "3d" && (
             <button className="icon-btn btn-overview" onClick={() => { setSelectedId(null); setOverview((x) => x + 1); }} aria-label="Về toàn cảnh" title="Về toàn cảnh">
@@ -133,7 +149,8 @@ export default function App() {
 
       {view === "3d" && <Legend />}
 
-      {selected && <Panel key={selected.id} lot={selected} ds={ds} follow={follow} setFollow={setFollow} onClose={() => setSelectedId(null)} />}
+      {selected && <Panel key={selected.id} lot={selected} ds={ds} follow={follow} setFollow={setFollow}
+        onReport={() => openContrib({ id: selected.id, name: selected.name })} onClose={() => setSelectedId(null)} />}
 
       {maiOn && !selected && welcomed && view === "3d" && <Mai level={null} line={maiLine(null)} onHide={() => setMaiOn(false)} />}
       {maiOn && selected && <Mai level={selected.level} line={maiLine(selected)} onHide={() => setMaiOn(false)} docked />}
@@ -141,8 +158,15 @@ export default function App() {
 
       <dialog ref={followRef} className="sheet" aria-labelledby="follow-h">
         <Following lots={city.lots} follow={follow} onOpen={(id) => { followRef.current?.close(); setSelectedId(id); }}
-          onClear={() => setFollow({ ids: [], paid: [] })} onClose={() => followRef.current?.close()} />
+          onClear={() => { setFollow({ ids: [], paid: [] }); disablePush().catch(() => { /* đã xoá trên máy; máy chủ tự xoá khi push trả 410 */ }); }}
+          onClose={() => followRef.current?.close()} />
       </dialog>
+
+      {API && (
+        <dialog ref={contribRef} className="sheet" aria-labelledby="contrib-h" onClose={() => setContrib(null)}>
+          {contrib && <Suspense fallback={null}><Contribute target={contrib.target} onClose={() => contribRef.current?.close()} /></Suspense>}
+        </dialog>
+      )}
 
       <dialog ref={methodRef} className="sheet" aria-labelledby="method-h">
         <Method ds={ds} onClose={() => methodRef.current?.close()} />
@@ -159,7 +183,8 @@ export default function App() {
   );
 }
 
-function SearchBox({ lots, inputRef, onPick }: { lots: Lot[]; inputRef: React.RefObject<HTMLInputElement>; onPick: (id: string) => void }) {
+function SearchBox({ lots, inputRef, onPick, onSuggest }:
+  { lots: Lot[]; inputRef: React.RefObject<HTMLInputElement>; onPick: (id: string) => void; onSuggest: (() => void) | null }) {
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
   // Vị trí chỉ dùng trên máy để xếp theo khoảng cách, không gửi đi đâu (GIAI-DOAN-1.md mục 4.1).
@@ -209,7 +234,12 @@ function SearchBox({ lots, inputRef, onPick }: { lots: Lot[]; inputRef: React.Re
         <ul id="q-list" role="listbox" className="results" aria-label="Kết quả">
           {near === "busy" && <li className="results-empty">Đang lấy vị trí trên máy…</li>}
           {near === "denied" && !hits.length && <li className="results-empty">Chưa lấy được vị trí. Cho phép trình duyệt dùng vị trí, hoặc gõ tên nơi bạn cần tìm.</li>}
-          {hits.length === 0 && q.trim().length >= 2 && <li className="results-empty">Chưa có nơi này trên phố. Thử gõ tên ngắn hơn, hoặc tên công ty.</li>}
+          {hits.length === 0 && q.trim().length >= 2 && (
+            <li className="results-empty">
+              Chưa có nơi này trên phố. Thử gõ tên ngắn hơn, hoặc tên công ty.
+              {onSuggest && <> <button className="link-btn" onMouseDown={(e) => e.preventDefault()} onClick={() => { setQ(""); onSuggest(); }}>Đề nghị thêm nơi này</button></>}
+            </li>
+          )}
           {hits.map((l, i) => (
             <li key={l.id} id={`q-${l.id}`} role="option" aria-selected={i === active}
               onMouseDown={(e) => e.preventDefault()} onClick={() => pick(l)} onMouseEnter={() => setActive(i)}>
@@ -321,13 +351,29 @@ function Following({ lots, follow, onOpen, onClear, onClose }:
           ))}
         </ul>
       )}
-      <p className="muted small">
-        Danh sách chỉ lưu trên máy này. Chưa có thông báo đẩy: mở lại Phố Mai để xem mức mới nhất.
-      </p>
+      <PushStatus ids={follow.ids} />
       <div className="ask-actions">
         <button className="btn" onClick={onClose} autoFocus>Đóng</button>
         {items.length > 0 && <button className="btn btn-quiet" onClick={() => { if (confirm("Ngừng theo dõi tất cả và xoá danh sách khỏi máy này?")) onClear(); }}>Ngừng theo dõi tất cả</button>}
       </div>
+    </div>
+  );
+}
+
+function PushStatus({ ids }: { ids: string[] }) {
+  const [on, setOn] = useState(pushOn);
+  const [msg, setMsg] = useState("");
+  if (!pushSupported()) return <p className="muted small">Danh sách chỉ lưu trên máy này. Trình duyệt này chưa nhận được thông báo đẩy: mở lại Phố Mai để xem mức mới nhất.</p>;
+  if (on) return <p className="muted small">Thông báo đang bật. Máy chủ chỉ giữ địa chỉ nhận thông báo và danh sách nơi bạn theo dõi; "Ngừng theo dõi tất cả" xoá cả hai.</p>;
+  return (
+    <div className="ask-paid">
+      <p>Thông báo chưa bật. Bật để Mai báo khi nơi bạn theo dõi có tín hiệu mới.</p>
+      {msg && <p role="alert">{msg}</p>}
+      <button className="btn btn-primary" disabled={!ids.length || Notification.permission === "denied"} onClick={async () => {
+        try { if (await enablePush(ids)) setOn(true); else setMsg("Bạn chưa cho phép thông báo trong trình duyệt."); }
+        catch (e) { setMsg((e as Error).message); }
+      }}>Bật thông báo</button>
+      {Notification.permission === "denied" && <p className="muted small">Trình duyệt đang chặn thông báo của trang này. Mở cài đặt trang để cho phép.</p>}
     </div>
   );
 }
@@ -350,6 +396,16 @@ function Method({ ds, onClose }: { ds: Dataset; onClose: () => void }) {
         <li><LevelBadge level="yellow" /> khi chưa xác định được công ty đứng sau, công ty mới đăng ký dưới 12 tháng, thông tin đã cũ hơn 90 ngày, hoặc có quá ít thông tin.</li>
         <li><LevelBadge level="green" /> khi không có điều nào ở trên.</li>
       </ul>
+      {API && (
+        <>
+          <h3>Máy chủ giữ gì</h3>
+          <ul>
+            <li>Khi bạn bật thông báo: địa chỉ nhận thông báo của trình duyệt và danh sách nơi bạn theo dõi. "Ngừng theo dõi tất cả" xoá cả hai. Địa chỉ trình duyệt báo đã hết hạn thì tự xoá.</li>
+            <li>Phiếu đóng góp: link nguồn và mô tả bạn gửi, chỉ người duyệt đọc. Phiếu đã xử lý quá 180 ngày thì xoá phần mô tả.</li>
+            <li>Không tài khoản, không lưu vị trí, không ghi địa chỉ IP.</li>
+          </ul>
+        </>
+      )}
       <h3>Giới hạn</h3>
       <p>Phố Mai chỉ đọc nguồn công khai. Không thấy tín hiệu xấu không có nghĩa là chắc chắn an toàn. Tên một cơ sở chỉ được gắn với công ty khi có bằng chứng, nên nhiều nơi còn sương mù.</p>
       <p className="muted small">{ds.attribution.join(" ")} Mã nguồn: <a href="https://github.com/shinohara-tran/MaiTown" target="_blank" rel="noopener noreferrer">github.com/shinohara-tran/MaiTown</a></p>

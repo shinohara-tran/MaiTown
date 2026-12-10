@@ -458,7 +458,7 @@ Ngôn ngữ: tiếng Việt, câu ngắn, mọi thuật ngữ có chú thích. P
 | Phương thức | Đường dẫn | Mô tả |
 | --- | --- | --- |
 | `GET` | `/api/health` | Kiểm tra sống |
-| `GET` | `/api/vapid-public-key` | Khoá công khai cho Web Push |
+| `GET` | `/api/config` | Khoá công khai Web Push và site key Turnstile (đổi từ `/api/vapid-public-key`, xem quyết định 18) |
 | `PUT` | `/api/subscriptions` | Thân: `{ subscription: <PushSubscription>, place_ids: [...] }`. Tạo hoặc cập nhật. Trả `subscription_id` ngẫu nhiên, web lưu trên máy |
 | `DELETE` | `/api/subscriptions/{subscription_id}` | Xoá hoàn toàn |
 | `POST` | `/api/contributions` | Thân: `{ kind: "add_place" | "report_error", target_id?, source_url, description, turnstile_token }` |

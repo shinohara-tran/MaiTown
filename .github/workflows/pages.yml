@@ -35,6 +35,9 @@ jobs:
         working-directory: web
       - run: npm run build
         working-directory: web
+        env:
+          # Địa chỉ máy chủ Cloudflare Worker (server/README.md). Để trống: web chạy không có máy chủ.
+          VITE_API_URL: ${{ vars.API_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
