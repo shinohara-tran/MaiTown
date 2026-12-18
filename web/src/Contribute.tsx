@@ -18,9 +18,9 @@ const loadTurnstile = () => new Promise<void>((ok, fail) => {
 
 export type Target = { id: string; name: string } | null;
 
-export default function Contribute({ target, onClose }: { target: Target; onClose: () => void }) {
+export default function Contribute({ target, initialName = "", onClose }: { target: Target; initialName?: string; onClose: () => void }) {
   const kind = target ? "report_error" : "add_place";
-  const [name, setName] = useState("");
+  const [name, setName] = useState(initialName);
   const [url, setUrl] = useState("");
   const [text, setText] = useState("");
   const [sure, setSure] = useState(false);

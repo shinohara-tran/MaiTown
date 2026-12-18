@@ -100,7 +100,7 @@ export default {
       }
 
       if (req.method === "POST" && path === "/api/internal/changes") {
-        if (!env.PIPELINE_KEY || req.headers.get("X-Pipeline-Key") !== env.PIPELINE_KEY) return json({ error: "forbidden" }, 403);
+        if (!env.PIPELINE_KEY || !same(req.headers.get("X-Pipeline-Key") ?? "", env.PIPELINE_KEY)) return json({ error: "forbidden" }, 403);
         return json(await notify(env));
       }
       return json({ error: "Không có đường dẫn này" }, 404, ch);
@@ -177,9 +177,12 @@ const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.ch
 function authorized(req: Request, env: Env): boolean {
   const h = req.headers.get("Authorization") ?? "";
   if (!env.ADMIN_PASSWORD || !h.startsWith("Basic ")) return false;
-  const pass = atob(h.slice(6)).split(":").slice(1).join(":");
-  // So sánh thời gian cố định để không lộ mật khẩu qua thời gian phản hồi.
-  const a = new TextEncoder().encode(pass), b = new TextEncoder().encode(env.ADMIN_PASSWORD);
+  return same(atob(h.slice(6)).split(":").slice(1).join(":"), env.ADMIN_PASSWORD);
+}
+
+/** So sánh thời gian cố định để không lộ mật khẩu hay khoá qua thời gian phản hồi. */
+function same(x: string, y: string): boolean {
+  const a = new TextEncoder().encode(x), b = new TextEncoder().encode(y);
   return a.length === b.length && crypto.subtle.timingSafeEqual(a, b);
 }
 

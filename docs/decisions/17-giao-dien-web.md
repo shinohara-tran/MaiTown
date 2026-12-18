@@ -52,3 +52,23 @@
 - Mặt đường phủ quanh các khối để khe giữa khối đọc thành phố; nền trời chuyển màu nhẹ sau phố.
 - Lần đầu mở, camera hạ từ trên cao xuống toàn cảnh (tắt khi giảm chuyển động).
 - Gợi ý thao tác ("Kéo để xoay phố…", từ quyết định 19 là "Kéo để đi dạo phố…") hiện tới khi người dùng tự kéo hoặc phóng to lần đầu.
+
+## Chạy thử như người dùng (18/12/2026)
+
+`web/tests/journey.py` bấm qua mọi nút như một người dùng: chào, tìm, thẻ, tab, theo dõi, bật thông báo, ngừng theo dõi, lọc, danh sách, toàn cảnh, nguồn, bé Mai, Học, link `?place=`, gần tôi, phiếu đóng góp, máy chủ chết, điện thoại 320–390px. Máy chủ và Turnstile được giả lập, các trạng thái dữ liệu thật chưa có (nơi đỏ, nơi nghi thuộc công ty, công ty lỗ) dùng dữ liệu giả. Cách chạy ghi ở đầu file. Lần chạy cuối: 101/101 bước đạt.
+
+Lỗi tìm ra và đã sửa:
+
+- **Tìm kiếm xếp sai:** gõ đúng "Hương Anh Beauty Spa" thì "Phương Anh Beauty & Spa" đứng đầu (chữ "phuong" chứa "huong"), Enter mở nhầm nơi. Giờ xếp: trùng tên, tên bắt đầu bằng chữ gõ, khớp đầu từ, rồi mới tới khớp giữa chữ.
+- **"Ngừng theo dõi tất cả" có thể không xoá hết trên máy chủ:** web gửi cùng lúc lệnh xoá và lệnh cập nhật danh sách rỗng; lệnh cập nhật tới sau thì máy chủ ghi lại địa chỉ nhận thông báo. Giờ chỉ gửi lệnh xoá. Trình duyệt cũng huỷ đăng ký push trước khi gọi máy chủ, nên lệnh xoá có lỗi mạng thì lần gửi sau máy chủ nhận 410 và tự xoá.
+- **Hộp "Đang theo dõi" ghi sai trạng thái thông báo:** nó chỉ đọc trạng thái lúc mở trang, nên sau khi bật từ thẻ nơi vẫn ghi "chưa bật", sau khi ngừng vẫn ghi "đang bật". Giờ đọc lại mỗi lần hiện.
+- **Máy chủ không trả lời thì báo lỗi tiếng Anh ("Failed to fetch") và nhớ lỗi tới khi tải lại trang.** Giờ báo "Chưa kết nối được máy chủ…" và lần sau hỏi lại.
+- **Link `?place=` tới nơi đã bị gỡ** vẫn giữ một nơi đang chọn không tồn tại (ẩn gợi ý thao tác). Giờ bỏ qua.
+- **Điện thoại 320px:** hàng nút xuống dòng, ô tìm kiếm đè lên hàng lọc. Giờ nút 44px, khoảng cách hẹp hơn, vừa một dòng.
+- **Chữ phụ trong thẻ 13px trên điện thoại:** nâng lên 14px.
+
+Thêm cho dễ dùng:
+
+- Bấm chỗ trống trên phố thì đóng thẻ (kéo phố rồi nhả chuột thì không).
+- Escape đóng màn Học, như mọi hộp khác.
+- "Đề nghị thêm nơi này" điền sẵn chữ vừa gõ vào ô Tên nơi. Máy chủ từ chối phiếu đề nghị thêm nơi không có tên.

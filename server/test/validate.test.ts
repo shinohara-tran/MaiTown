@@ -17,5 +17,6 @@ test("đóng góp: link phải http/https, cần xác nhận, mô tả tối đa
   assert.throws(() => checkContribution({ ...good, confirmed: false }), TypeError);
   assert.throws(() => checkContribution({ ...good, description: "x".repeat(501) }), /500/);
   assert.throws(() => checkContribution({ ...good, target_id: null }), TypeError);
-  assert.equal(checkContribution({ ...good, kind: "add_place", target_id: null }).target_id, null);
+  assert.equal(checkContribution({ ...good, kind: "add_place", target_id: null, target_name: "Gym Mới, 12 Láng Hạ" }).target_id, null);
+  assert.throws(() => checkContribution({ ...good, kind: "add_place", target_id: null }), /tên nơi/);
 });

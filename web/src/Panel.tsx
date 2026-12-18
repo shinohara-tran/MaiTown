@@ -41,7 +41,7 @@ export default function Panel({ lot, ds, follow, setFollow, onReport, onClose }:
   const turnOn = async () => {
     setAsking("busy");
     try { setAsking((await enablePush(follow.ids.includes(lot.id) ? follow.ids : [...follow.ids, lot.id])) ? false : "Bạn chưa cho phép thông báo. Mai vẫn theo dõi trên máy này; mở lại Phố Mai để xem mức mới."); }
-    catch (e) { setAsking(`Chưa bật được thông báo: ${(e as Error).message}. Mai vẫn theo dõi trên máy này.`); }
+    catch (e) { setAsking(`Chưa bật được thông báo: ${(e as Error).message.replace(/\.$/, "")}. Mai vẫn theo dõi trên máy này.`); }
   };
   const stop = () => setFollow({ ids: follow.ids.filter((x) => x !== lot.id), paid: follow.paid.filter((x) => x !== lot.id) });
   const tabs: [Tab, string][] = [["alert", "Cảnh báo"], ["papers", "Giấy tờ"], ["todo", "Nên làm gì"]];

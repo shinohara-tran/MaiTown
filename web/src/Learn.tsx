@@ -23,6 +23,11 @@ export default function Learn({ entities, reduced, known, setKnown, onClose }:
   const [picked, setPicked] = useState<number | null>(null);
   const head = useRef<HTMLHeadingElement>(null);
   useEffect(() => { head.current?.focus(); }, [q]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented) onClose(); }; // như mọi hộp khác
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   if (!q) return (
     <section className="learn">

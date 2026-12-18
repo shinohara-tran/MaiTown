@@ -15,7 +15,7 @@ interface Props {
   reduced: boolean;
   overview: number;
   lit: boolean; // đã hiểu đủ 6 khái niệm ở màn Học: đèn lồng Phố niêm yết sáng
-  onSelect: (id: string) => void;
+  onSelect: (id: string | null) => void;
   onHover: (id: string | null) => void;
 }
 
@@ -28,6 +28,7 @@ export default function Scene(props: Props) {
   const c = cityCenter(city);
   const far = new THREE.Vector3().setFromSphericalCoords(city.size * 2.2, POLAR, AZ).add(c);
   const [gen, setGen] = useState(0); // đổi key để dựng khung vẽ mới khi khung cũ mất hẳn
+  const down = useRef<[number, number] | null>(null);
   return (
     <Canvas
       key={gen}
@@ -39,7 +40,13 @@ export default function Scene(props: Props) {
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       // bắt đầu xa, camera hạ xuống toàn cảnh khi mở trang
       camera={{ fov: 30, near: 1, far: 1200, position: far.toArray() }}
-      onPointerMissed={() => props.onHover(null)}
+      onPointerDown={(e) => { down.current = [e.clientX, e.clientY]; }}
+      onPointerMissed={(e) => {
+        props.onHover(null);
+        // Bấm chỗ trống thì đóng thẻ, như bản đồ; kéo phố xong nhả chuột thì không.
+        const d = down.current;
+        if (e.type === "click" && d && Math.hypot(e.clientX - d[0], e.clientY - d[1]) < 6) props.onSelect(null);
+      }}
     >
       <fog attach="fog" args={["#EAF0D6", city.size * 1.6, city.size * 3.4]} />
       <hemisphereLight args={["#FFF4DF", "#7FB35C", 1.05]} />

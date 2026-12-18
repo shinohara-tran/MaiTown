@@ -31,10 +31,12 @@ export function checkContribution(input: unknown) {
   if (b.confirmed !== true) fail("Cần xác nhận thông tin có nguồn");
   const target_id = b.target_id == null || b.target_id === "" ? null : typeof b.target_id === "string" && ID.test(b.target_id) ? b.target_id : fail("target_id không hợp lệ");
   if (kind === "report_error" && !target_id) fail("Báo dữ liệu sai cần chỉ rõ nơi nào");
+  const target_name = b.target_name == null || b.target_name === "" ? null : str(b.target_name, "Tên nơi", 200);
+  if (kind === "add_place" && !target_name) fail("Đề nghị thêm nơi cần tên nơi"); // không có tên thì người duyệt không biết tìm nơi nào
   return {
     kind,
     target_id,
-    target_name: b.target_name == null || b.target_name === "" ? null : str(b.target_name, "Tên nơi", 200),
+    target_name,
     source_url,
     description: str(b.description, "Mô tả", 500),
     turnstile_token: str(b.turnstile_token, "Bước chống spam", 2048),

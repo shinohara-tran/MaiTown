@@ -6,10 +6,13 @@ const SUB_KEY = "pho-mai-sub";
 type Config = { vapid_public_key: string; turnstile_site_key: string };
 let config: Promise<Config> | null = null;
 export const getConfig = () =>
-  (config ??= fetch(`${API}/api/config`).then((r) => (r.ok ? r.json() : Promise.reject(new Error("Máy chủ chưa trả lời")))));
+  (config ??= fetch(`${API}/api/config`)
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error("Máy chủ chưa trả lời"))))
+    .catch((e: Error) => { config = null; throw e.message.startsWith("Máy chủ") ? e : new Error("Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại."); })); // lỗi thì lần sau hỏi lại, không nhớ lỗi mãi
 
 async function call(method: string, path: string, body?: unknown): Promise<Response> {
-  const r = await fetch(`${API}${path}`, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+  const r = await fetch(`${API}${path}`, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined })
+    .catch(() => { throw new Error("Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại."); });
   if (!r.ok && r.status !== 204) throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error ?? `Máy chủ báo lỗi ${r.status}`);
   return r;
 }
@@ -41,9 +44,10 @@ export async function syncPush(placeIds: string[]): Promise<void> {
 /** Xoá đăng ký khỏi máy chủ và huỷ push trên máy. */
 export async function disablePush(): Promise<void> {
   const id = localStorage.getItem(SUB_KEY);
-  if (id) await call("DELETE", `/api/subscriptions/${id}`);
-  localStorage.removeItem(SUB_KEY);
+  localStorage.removeItem(SUB_KEY); // trên máy coi như tắt ngay, giao diện không còn ghi "đang bật"
+  // Huỷ push trên máy trước lệnh xoá: lệnh xoá có lỗi mạng thì máy chủ gửi tới địa chỉ đã huỷ sẽ nhận 410 và tự xoá.
   await (await navigator.serviceWorker?.getRegistration(`${import.meta.env.BASE_URL}`))?.pushManager.getSubscription().then((s) => s?.unsubscribe());
+  if (id) await call("DELETE", `/api/subscriptions/${id}`);
 }
 
 export type Contribution = {

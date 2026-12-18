@@ -45,8 +45,8 @@ export default function App() {
     syncPush(f.ids).catch(() => { /* máy chủ lỗi: danh sách trên máy vẫn đúng, lần sửa sau gửi lại */ });
   };
   const contribRef = useRef<HTMLDialogElement>(null);
-  const [contrib, setContrib] = useState<{ target: Target } | null>(null);
-  const openContrib = (target: Target) => { setContrib({ target }); setTimeout(() => contribRef.current?.showModal(), 0); };
+  const [contrib, setContrib] = useState<{ target: Target; name?: string } | null>(null);
+  const openContrib = (target: Target, name?: string) => { setContrib({ target, name }); setTimeout(() => contribRef.current?.showModal(), 0); };
   const followRef = useRef<HTMLDialogElement>(null);
   const [known, setKnown] = useLocal<string[]>("pho-mai-learn", []);
   const [reduced] = useState(reducedMotion);
@@ -55,13 +55,13 @@ export default function App() {
 
   useEffect(() => { loadDataset().then(setDs, (e: Error) => setError(e.message)); }, []);
   // Bấm thông báo đẩy mở ?place=<id>: chọn nơi đó rồi bỏ tham số khỏi thanh địa chỉ.
+  const city: City | null = useMemo(() => (ds ? buildCity(ds) : null), [ds]);
   useEffect(() => {
     const id = new URLSearchParams(location.search).get("place");
-    if (!ds || !id) return;
-    setSelectedId(id);
+    if (!city || !id) return;
+    if (city.lots.some((l) => l.id === id)) setSelectedId(id); // nơi đã bị gỡ khỏi dữ liệu: mở phố như thường
     history.replaceState(null, "", location.pathname);
-  }, [ds]);
-  const city: City | null = useMemo(() => (ds ? buildCity(ds) : null), [ds]);
+  }, [city]);
   const selected = city?.lots.find((l) => l.id === selectedId) ?? null;
   const dimmed = useMemo(() => {
     if (!city || (!levels.size && !kinds.size)) return null;
@@ -121,7 +121,7 @@ export default function App() {
           <img src="./icon.svg" alt="" width={36} height={36} />
           <span>Phố Mai</span>
         </a>
-        <SearchBox lots={city.lots} inputRef={searchRef} onPick={(id) => { setSelectedId(id); }} onSuggest={API ? () => openContrib(null) : null} />
+        <SearchBox lots={city.lots} inputRef={searchRef} onPick={(id) => { setSelectedId(id); }} onSuggest={API ? (name) => openContrib(null, name) : null} />
         <div className="tools">
           {view === "3d" && (
             <button className="icon-btn btn-overview" onClick={() => { setSelectedId(null); setOverview((x) => x + 1); }} aria-label="Về toàn cảnh" title="Về toàn cảnh">
@@ -166,13 +166,14 @@ export default function App() {
 
       <dialog ref={followRef} className="sheet" aria-labelledby="follow-h">
         <Following lots={city.lots} follow={follow} onOpen={(id) => { followRef.current?.close(); setSelectedId(id); }}
-          onClear={() => { setFollow({ ids: [], paid: [] }); disablePush().catch(() => { /* đã xoá trên máy; máy chủ tự xoá khi push trả 410 */ }); }}
+          // Không gửi danh sách rỗng lên máy chủ: lệnh đó có thể tới sau lệnh xoá và ghi lại địa chỉ nhận thông báo.
+          onClear={() => { setFollowIds([]); setPaidIds([]); disablePush().catch(() => { /* đã xoá trên máy; máy chủ tự xoá khi push trả 410 */ }); }}
           onClose={() => followRef.current?.close()} />
       </dialog>
 
       {API && (
         <dialog ref={contribRef} className="sheet" aria-labelledby="contrib-h" onClose={() => setContrib(null)}>
-          {contrib && <Suspense fallback={<p className="method" role="status">Đang mở form…</p>}><Contribute target={contrib.target} onClose={() => contribRef.current?.close()} /></Suspense>}
+          {contrib && <Suspense fallback={<p className="method" role="status">Đang mở form…</p>}><Contribute target={contrib.target} initialName={contrib.name} onClose={() => contribRef.current?.close()} /></Suspense>}
         </dialog>
       )}
 
@@ -192,15 +193,22 @@ export default function App() {
 }
 
 function SearchBox({ lots, inputRef, onPick, onSuggest }:
-  { lots: Lot[]; inputRef: React.RefObject<HTMLInputElement>; onPick: (id: string) => void; onSuggest: (() => void) | null }) {
+  { lots: Lot[]; inputRef: React.RefObject<HTMLInputElement>; onPick: (id: string) => void; onSuggest: ((name: string) => void) | null }) {
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
   // Vị trí chỉ dùng trên máy để xếp theo khoảng cách, không gửi đi đâu (GIAI-DOAN-1.md mục 4.1).
   const [near, setNear] = useState<{ lat: number; lon: number } | "busy" | "denied" | null>(null);
-  const index = useMemo(() => lots.map((l) => ({ l, key: fold(`${l.name} ${l.place?.address ?? ""} ${l.district} ${l.entity?.legal_name.value ?? ""} ${l.entity?.tax_id ?? ""}`) })), [lots]);
+  const index = useMemo(() => lots.map((l) => ({ l, name: fold(l.name), key: ` ${fold(`${l.name} ${l.place?.address ?? ""} ${l.district} ${l.entity?.legal_name.value ?? ""} ${l.entity?.tax_id ?? ""}`)}` })), [lots]);
   const hits = useMemo(() => {
-    const t = fold(q.trim());
-    if (t.length >= 2) return index.filter((x) => t.split(/\s+/).every((w) => x.key.includes(w))).slice(0, 8).map((x) => x.l);
+    const t = fold(q.trim()).replace(/\s+/g, " ");
+    if (t.length >= 2) {
+      // Khớp đúng tên trước, rồi tên bắt đầu bằng chữ gõ, rồi khớp đầu từ; "huong" không được đứng sau "phuong".
+      const words = t.split(" ");
+      const rank = (x: (typeof index)[number]) =>
+        x.name === t ? 0 : x.name.startsWith(t) ? 1 : words.every((w) => x.key.includes(` ${w}`)) ? 2 : 3;
+      return index.filter((x) => words.every((w) => x.key.includes(w)))
+        .map((x) => ({ x, r: rank(x) })).sort((a, b) => a.r - b.r).slice(0, 8).map(({ x }) => x.l);
+    }
     if (near && typeof near === "object")
       return lots.filter((l) => l.place).sort((a, b) => distanceKm(near, a.place!) - distanceKm(near, b.place!)).slice(0, 8);
     return [];
@@ -245,7 +253,7 @@ function SearchBox({ lots, inputRef, onPick, onSuggest }:
           {hits.length === 0 && q.trim().length >= 2 && (
             <li className="results-empty">
               Chưa có nơi này trên phố. Thử gõ tên ngắn hơn, hoặc tên công ty.
-              {onSuggest && <> <button className="link-btn" onMouseDown={(e) => e.preventDefault()} onClick={() => { setQ(""); onSuggest(); }}>Đề nghị thêm nơi này</button></>}
+              {onSuggest && <> <button className="link-btn" onMouseDown={(e) => e.preventDefault()} onClick={() => { onSuggest(q.trim()); setQ(""); }}>Đề nghị thêm nơi này</button></>}
             </li>
           )}
           {hits.map((l, i) => (
@@ -369,7 +377,9 @@ function Following({ lots, follow, onOpen, onClear, onClose }:
 }
 
 function PushStatus({ ids }: { ids: string[] }) {
-  const [on, setOn] = useState(pushOn);
+  // Đọc lại mỗi lần vẽ: thông báo có thể vừa được bật từ thẻ nơi, hoặc vừa tắt bằng "Ngừng theo dõi tất cả".
+  const [, setOn] = useState(false);
+  const on = pushOn();
   const [msg, setMsg] = useState("");
   if (!pushSupported()) return <p className="muted small">Danh sách chỉ lưu trên máy này. Trình duyệt này chưa nhận được thông báo đẩy: mở lại Phố Mai để xem mức mới nhất.</p>;
   if (on) return <p className="muted small">Thông báo đang bật. Máy chủ chỉ giữ địa chỉ nhận thông báo và danh sách nơi bạn theo dõi; "Ngừng theo dõi tất cả" xoá cả hai.</p>;
