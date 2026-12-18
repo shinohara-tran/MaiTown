@@ -1,12 +1,11 @@
 // Phố 3D. Thông tin chỉ nằm ở ngôi nhà và cây mai trước cửa; đèn lồng, mặt đường chỉ là cảnh.
 import { CameraControls, Html, useGLTF, useTexture } from "@react-three/drei";
 import { Canvas, type ThreeEvent, useFrame, useThree } from "@react-three/fiber";
-import { Suspense, memo, useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { Component, type ReactNode, Suspense, memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import CameraControlsImpl from "camera-controls"; // chỉ lấy hằng ACTION; drei đã dùng đúng bản này
 import { type City, type Lot, type Skin, houseShape, modelOf } from "./city";
 import { latestFinancials } from "./data";
-import { LAYERS } from "./text";
 
 interface Props {
   city: City;
@@ -28,8 +27,11 @@ export default function Scene(props: Props) {
   const narrow = innerWidth <= 760;
   const c = cityCenter(city);
   const far = new THREE.Vector3().setFromSphericalCoords(city.size * 2.2, POLAR, AZ).add(c);
+  const [gen, setGen] = useState(0); // đổi key để dựng khung vẽ mới khi khung cũ mất hẳn
   return (
     <Canvas
+      key={gen}
+      onCreated={({ gl, invalidate }) => watchContext(gl, invalidate, () => setGen((g) => (g < 3 ? g + 1 : g)))}
       shadows
       dpr={[1, narrow ? 1.5 : 2]}
       // Chỉ vẽ khi có thay đổi (camera, chọn nhà); hoạt ảnh tự xin vẽ tiếp. Phố đứng yên không tốn GPU.
@@ -71,16 +73,39 @@ export default function Scene(props: Props) {
           onHover={props.onHover}
         />
       ))}
-      <Trees lots={city.lots} reduced={reduced} />
       <Fog lots={city.lots} />
-      <Lanterns city={city} lit={props.lit} />
-      <Suspense fallback={null}>
+      <Lazy>
+        <Trees lots={city.lots} reduced={reduced} />
+        <Lanterns city={city} lit={props.lit} />
         <Decor city={city} />
-      </Suspense>
+      </Lazy>
       <Burst city={city} selectedId={props.selectedId} reduced={reduced} />
     </Canvas>
   );
 }
+
+/**
+ * Trình duyệt có thể thu hồi khung vẽ WebGL (laptop đổi GPU, GPU khởi động lại, quá nhiều khung vẽ).
+ * Phố chỉ vẽ khi có thay đổi, nên sau khi khôi phục phải tự xin vẽ lại, kể cả bóng đổ; nếu không phố trắng
+ * tới lúc người dùng kéo. Quá 2 giây không khôi phục thì dựng khung vẽ mới (tối đa 3 lần).
+ */
+function watchContext(gl: THREE.WebGLRenderer, invalidate: () => void, remount: () => void) {
+  let timer = 0;
+  gl.domElement.addEventListener("webglcontextlost", () => { timer = window.setTimeout(remount, 2000); });
+  gl.domElement.addEventListener("webglcontextrestored", () => {
+    clearTimeout(timer);
+    gl.shadowMap.needsUpdate = true;
+    invalidate();
+  });
+}
+
+/** Model tải hỏng (mạng chập chờn) thì bỏ phần đó, không làm sập cả phố; đang tải thì chưa vẽ. */
+class Optional extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? null : this.props.children; }
+}
+const Lazy = ({ children }: { children: ReactNode }) => <Optional><Suspense fallback={null}>{children}</Suspense></Optional>;
 
 function cityCenter(city: City) {
   const xs = city.blocks.flatMap((b) => [b.x, b.x + b.w]), zs = city.blocks.flatMap((b) => [b.z, b.z + b.d]);
@@ -271,7 +296,7 @@ const House = memo(function House({ lot, selected, hovered, dim, reduced, onSele
     <group position={[lot.x, 0.28, lot.z]} {...on}>
       <group scale={dim ? 0.82 : 1}>
         <group ref={body}>
-          {full ? <FullHouse shape={full} /> : <Suspense fallback={null}><PlaceModel lot={lot} /></Suspense>}
+          <Lazy>{full ? <FullHouse shape={full} /> : <PlaceModel lot={lot} />}</Lazy>
         </group>
       </group>
       {(selected || hovered) && (
@@ -289,9 +314,6 @@ const House = memo(function House({ lot, selected, hovered, dim, reduced, onSele
   );
 });
 
-const WINDOW_ON = new THREE.MeshStandardMaterial({ color: "#FFE9A8", emissive: "#FFC94A", emissiveIntensity: 0.9 });
-const WINDOW_OFF = new THREE.MeshStandardMaterial({ color: "#4A3F66", roughness: 0.6 });
-const TRIM = new THREE.MeshStandardMaterial({ color: "#FBF7EF", roughness: 0.8 });
 const CRACK = new THREE.MeshBasicMaterial({ color: "#3B2E2A" });
 const UNIT_BOX = new THREE.BoxGeometry(1, 1, 1);
 type Box = [x: number, y: number, z: number, w: number, h: number, d: number, rotZ?: number];
@@ -311,19 +333,28 @@ function Boxes({ boxes, material, cast = false }: { boxes: Box[]; material: THRE
   if (!boxes.length) return null;
   return <instancedMesh key={boxes.length} ref={ref} args={[UNIT_BOX, material, boxes.length]} castShadow={cast} receiveShadow />;
 }
-const AC = new THREE.MeshStandardMaterial({ color: "#B9B4C6", roughness: 0.7 });
 
+// Nhà cao tầng Kenney, từ thấp tới cao; mỗi công ty lấy nhà có dáng gần chiều cao số liệu nhất.
+// Bỏ skyscraper-e: gần như không có ô kính, không thể hiện được cửa sổ sáng/tối.
+const TOWERS = ["building-c", "building-a", "building-g", "building-l", "building-skyscraper-a", "building-m",
+  "building-skyscraper-c", "building-skyscraper-b", "building-skyscraper-d"];
+const TOWER_W = 2.7;
+
+/**
+ * Nhà công ty niêm yết. Chiều cao = tổng tài sản, móng = nợ (nứt khi nợ quá 70%),
+ * kính sáng = kinh doanh ra tiền mặt, đèn mái = có lãi. Dùng cả ở màn Học.
+ */
 export function FullHouse({ shape }: { shape: ReturnType<typeof houseShape> }) {
-  const W = 2.7;
-  let y = shape.foundation;
-  const layers = LAYERS.map((l) => {
-    const h = shape.height * shape.shares[l.key];
-    const at = y; y += h;
-    return h > 0.03 ? { ...l, h, at } : null;
-  }).filter(Boolean) as ((typeof LAYERS)[number] & { h: number; at: number })[];
+  const W = TOWER_W;
   const top = shape.foundation + shape.height;
-  const rows: number[] = [];
-  for (let wy = shape.foundation + 0.7; wy < top - 0.4; wy += 0.95) rows.push(wy);
+  // eslint-disable-next-line react-hooks/rules-of-hooks -- danh sách cố định, gọi đủ mỗi lần
+  const towers = TOWERS.map((n) => useModel("commercial", n));
+  const natural = (m: Model) => (m.size.y * W) / Math.max(m.size.x, m.size.z);
+  const m = towers.reduce((a, b) => (Math.abs(natural(b) - shape.height) < Math.abs(natural(a) - shape.height) ? b : a));
+  const s = W / Math.max(m.size.x, m.size.z), sy = shape.height / m.size.y; // kéo dãn dọc cho khớp đúng số liệu
+  const c = m.box.getCenter(new THREE.Vector3());
+  const material = useWindows(m.parts[0].material, shape.cashIn);
+  useShadowDirty([m, material]);
   const lampOn = shape.profit > 0;
   return (
     <group>
@@ -333,27 +364,14 @@ export function FullHouse({ shape }: { shape: ReturnType<typeof houseShape> }) {
       </mesh>
       {shape.cracked && <Boxes material={CRACK} boxes={[[-0.7, 0.35, 0.5], [-0.25, 0.55, -0.6], [0.25, 0.4, 0.55]].map(([x, yy, r]) =>
         [x, shape.foundation * yy, (W + 0.6) / 2 + 0.01, 0.55, 0.06, 0.02, r] as Box)} />}
-      {layers.map((l) => (
-        <mesh key={l.key} position-y={l.at + l.h / 2} castShadow receiveShadow>
-          <boxGeometry args={[W, l.h, W]} />
-          <meshStandardMaterial color={l.color} roughness={0.85} />
-        </mesh>
-      ))}
-      {/* cửa sổ ở hai mặt camera nhìn thấy (trước và phải); gờ trắng giữa các tầng cho nhà đỡ trơn */}
-      <Boxes material={shape.cashIn ? WINDOW_ON : WINDOW_OFF} boxes={rows.flatMap((wy): Box[] => [[0, wy, W / 2 + 0.02, W * 0.74, 0.32, 0.04], [W / 2 + 0.02, wy, 0, 0.04, 0.32, W * 0.74]])} />
-      <Boxes material={TRIM} boxes={[
-        ...layers.slice(1).map((l): Box => [0, l.at, 0, W + 0.08, 0.07, W + 0.08]),
-        // lan can mái
-        [0, top + 0.3, (W + 0.15) / 2, W + 0.25, 0.24, 0.08], [0, top + 0.3, -(W + 0.15) / 2, W + 0.25, 0.24, 0.08],
-        [(W + 0.15) / 2, top + 0.3, 0, 0.08, 0.24, W + 0.25], [-(W + 0.15) / 2, top + 0.3, 0, 0.08, 0.24, W + 0.25],
-      ]} />
-      <Boxes material={AC} cast boxes={[[-0.75, top + 0.36, -0.6, 0.55, 0.36, 0.45], [0.7, top + 0.36, -0.75, 0.55, 0.36, 0.45]]} />
-      <mesh position-y={top + 0.09} castShadow>
-        <boxGeometry args={[W + 0.25, 0.18, W + 0.25]} />
-        <meshStandardMaterial color="#3B2E5A" roughness={0.7} />
-      </mesh>
-      <mesh position-y={top + 0.5}>
-        <sphereGeometry args={[0.3, 20, 14]} />
+      <group position={[-c.x * s, shape.foundation - m.box.min.y * sy, -c.z * s]} scale={[s, sy, s]}>
+        {m.parts.map((p, i) => (
+          <mesh key={i} geometry={p.geometry} material={p.material === m.parts[0].material ? material : p.material}
+            matrix={p.matrix} matrixAutoUpdate={false} castShadow receiveShadow />
+        ))}
+      </group>
+      <mesh position-y={top + 0.4}>
+        <sphereGeometry args={[0.28, 20, 14]} />
         {lampOn
           ? <meshStandardMaterial color="#FFE27A" emissive="#FFC52E" emissiveIntensity={Math.min(3.2, 0.9 + shape.margin * 14)} toneMapped={false} />
           : <meshStandardMaterial color="#8C86A0" roughness={0.9} />}
@@ -376,62 +394,42 @@ const treeSpot = (l: Lot) => (l.kind === "listed" ? [l.x + 2.05, l.z + 2.05] : [
 const ZERO = new THREE.Quaternion();
 
 /** Cây mai trước cửa, vẽ chung một lượt (instancing): nở = 🟢, nụ = 🟡, trơ cành rụng cánh = 🔴. */
+// Cây mai Kenney (tree_default_fall), lá tô theo mức: nở vàng = 🟢, còn nụ xanh = 🟡, héo rụng cánh = 🔴.
+const MAI = {
+  green: { leaf: "#FFC93C", scale: 1.5 },
+  yellow: { leaf: "#9CC45A", scale: 1.3 },
+  red: { leaf: "#B3713F", scale: 1.35 },
+} as const;
+
 const Trees = memo(function Trees({ lots, reduced }: { lots: Lot[]; reduced: boolean }) {
-  const trunk = useRef<THREE.InstancedMesh>(null);
-  const bloom = useRef<THREE.InstancedMesh>(null);
+  const ground = useRef<THREE.InstancedMesh>(null);
   const fall = useRef<THREE.InstancedMesh>(null);
   const built = useMemo(() => {
-    const trunks: THREE.Matrix4[] = [];
-    const blooms: { m: THREE.Matrix4; c: string }[] = [];
+    const at = { green: [] as THREE.Matrix4[], yellow: [] as THREE.Matrix4[], red: [] as THREE.Matrix4[] };
+    const fallen: THREE.Matrix4[] = [];
     const petals: { x: number; z: number; top: number; phase: number; speed: number; sway: number }[] = [];
-    const m = (p: number[], s: number[], rz = 0, ry = 0) =>
-      new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, rz)), new THREE.Vector3(...s));
     for (const l of lots) {
       const r = rng(l.seed);
       const [tx, tz] = treeSpot(l);
       const base = 0.28; // mặt vỉa hè
-      trunks.push(m([tx, base + 0.55, tz], [0.09, 1.1, 0.09], (r() - 0.5) * 0.15));
-      trunks.push(m([tx - 0.2, base + 1.05, tz], [0.05, 0.62, 0.05], 0.75, r()));
-      trunks.push(m([tx + 0.2, base + 1.0, tz + 0.04], [0.05, 0.58, 0.05], -0.8, r()));
-      const crown = (n: number, colors: string[], size: [number, number]) => {
-        for (let i = 0; i < n; i++) {
-          const a = r() * Math.PI * 2, u = r() * 2 - 1, k = Math.cbrt(r());
-          const s = size[0] + r() * (size[1] - size[0]);
-          blooms.push({
-            m: m([tx + Math.cos(a) * Math.sqrt(1 - u * u) * 0.62 * k, base + 1.5 + u * 0.42 * k, tz + Math.sin(a) * Math.sqrt(1 - u * u) * 0.62 * k], [s, s, s], r() * 3, r() * 3),
-            c: colors[Math.floor(r() * colors.length)],
-          });
-        }
-      };
-      if (l.level === "green") {
-        crown(30, ["#FFD13F", "#FFC52E", "#FFE27A", "#FFD13F"], [0.1, 0.15]);
-        crown(7, ["#7FB069", "#93C17A"], [0.06, 0.09]);
-      } else if (l.level === "yellow") {
-        crown(18, ["#8DBF5A", "#A8CF6E", "#7FB069"], [0.06, 0.09]);
-        crown(5, ["#FFE27A"], [0.07, 0.09]);
-      } else {
-        crown(3, ["#D9A441"], [0.07, 0.09]);
-        for (let i = 0; i < 7; i++) {
-          const a = r() * Math.PI * 2, d = 0.3 + r() * 0.7;
-          blooms.push({ m: m([tx + Math.cos(a) * d, base + 0.02, tz + Math.sin(a) * d], [0.1, 0.02, 0.08], 0, r() * 3), c: "#E8B04A" });
-        }
-        for (let i = 0; i < 6; i++) petals.push({ x: tx + (r() - 0.5) * 1.2, z: tz + (r() - 0.5) * 1.2, top: base + 1.7, phase: r(), speed: 0.12 + r() * 0.1, sway: r() * 6 });
+      at[l.level].push(place(tx, base, tz, MAI[l.level].scale * (l.kind === "listed" ? 1.2 : 1), r() * 6));
+      if (l.level !== "red") continue;
+      for (let i = 0; i < 7; i++) {
+        const a = r() * Math.PI * 2, d = 0.3 + r() * 0.7;
+        tmp.position.set(tx + Math.cos(a) * d, base + 0.02, tz + Math.sin(a) * d); tmp.rotation.set(-Math.PI / 2, 0, r() * 3); tmp.scale.set(1, 1, 1);
+        tmp.updateMatrix(); fallen.push(tmp.matrix.clone());
       }
+      for (let i = 0; i < 6; i++) petals.push({ x: tx + (r() - 0.5) * 1.2, z: tz + (r() - 0.5) * 1.2, top: base + 1.9, phase: r(), speed: 0.12 + r() * 0.1, sway: r() * 6 });
     }
-    return { trunks, blooms, petals };
+    return { at, fallen, petals };
   }, [lots]);
 
   useLayoutEffect(() => {
-    const t = trunk.current, b = bloom.current, f = fall.current;
-    if (!t || !b || !f) return;
-    built.trunks.forEach((m, i) => t.setMatrixAt(i, m));
-    t.instanceMatrix.needsUpdate = true;
-    const c = new THREE.Color();
-    built.blooms.forEach((x, i) => { b.setMatrixAt(i, x.m); b.setColorAt(i, c.set(x.c)); });
-    b.instanceMatrix.needsUpdate = true;
-    if (b.instanceColor) b.instanceColor.needsUpdate = true;
-    placePetals(f, built.petals, reduced ? 0.37 : 0);
+    const g = ground.current, f = fall.current;
+    if (g) { built.fallen.forEach((m, i) => g.setMatrixAt(i, m)); g.instanceMatrix.needsUpdate = true; }
+    if (f) placePetals(f, built.petals, reduced ? 0.37 : 0);
   }, [built, reduced]);
+  useShadowDirty([built]);
 
   useFrame(({ clock, invalidate }) => {
     if (reduced || !fall.current || !built.petals.length) return;
@@ -441,14 +439,15 @@ const Trees = memo(function Trees({ lots, reduced }: { lots: Lot[]; reduced: boo
 
   return (
     <group>
-      <instancedMesh ref={trunk} args={[undefined, undefined, built.trunks.length]} castShadow frustumCulled={false} raycast={() => null}>
-        <cylinderGeometry args={[1, 1.2, 1, 6]} />
-        <meshStandardMaterial color="#7A4A2A" roughness={1} />
-      </instancedMesh>
-      <instancedMesh ref={bloom} args={[undefined, undefined, built.blooms.length]} castShadow frustumCulled={false} raycast={() => null}>
-        <icosahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial roughness={0.7} flatShading />
-      </instancedMesh>
+      {(["green", "yellow", "red"] as const).map((lv) => (
+        <Instanced key={lv} kit="nature" name="tree_default_fall" at={built.at[lv]} recolor={{ leafsFall: MAI[lv].leaf }} />
+      ))}
+      {built.fallen.length > 0 && (
+        <instancedMesh ref={ground} args={[undefined, undefined, built.fallen.length]} frustumCulled={false} raycast={() => null}>
+          <planeGeometry args={[0.16, 0.11]} />
+          <meshStandardMaterial color="#E8B04A" side={THREE.DoubleSide} roughness={0.9} />
+        </instancedMesh>
+      )}
       <instancedMesh ref={fall} args={[undefined, undefined, Math.max(1, built.petals.length)]} frustumCulled={false} raycast={() => null}>
         <planeGeometry args={[0.16, 0.11]} />
         <meshStandardMaterial color="#FFC52E" side={THREE.DoubleSide} roughness={0.8} />
@@ -504,34 +503,42 @@ const Fog = memo(function Fog({ lots }: { lots: Lot[] }) {
 });
 
 /** Đèn lồng quanh Phố niêm yết: chỉ trang trí ngày Tết. */
+// Đèn lồng: dáng tròn bầu, treo ở đầu cần đèn đường Kenney.
+const LANTERN = new THREE.LatheGeometry(
+  [[0.02, -0.24], [0.1, -0.22], [0.19, -0.12], [0.22, 0], [0.19, 0.12], [0.1, 0.22], [0.02, 0.24]].map(([x, y]) => new THREE.Vector2(x, y)), 14);
+
+/** Đèn lồng đỏ dọc Phố niêm yết; sáng rực khi đã hiểu đủ 6 khái niệm ở màn Học. */
 const Lanterns = memo(function Lanterns({ city, lit }: { city: City; lit: boolean }) {
-  const lamp = useRef<THREE.InstancedMesh>(null);
-  const pole = useRef<THREE.InstancedMesh>(null);
-  const spots = useMemo(() => {
-    const out: [number, number][] = [];
+  const { box } = useModel("roads", "light-curved");
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const S = 2.6;
+  const { poles, heads } = useMemo(() => {
+    // cần đèn chìa theo trục z của model; quay để cần chìa ra phía lòng đường
+    const arm = Math.abs(box.max.z) > Math.abs(box.min.z) ? box.max.z : box.min.z;
+    const poles: THREE.Matrix4[] = [], heads: THREE.Vector3[] = [];
     for (const b of city.blocks.filter((x) => x.listed)) {
-      for (let x = b.x + 1; x <= b.x + b.w - 0.5; x += 5.2) { out.push([x, b.z - 0.9], [x, b.z + b.d + 0.9]); }
+      for (let x = b.x + 1; x <= b.x + b.w - 0.5; x += 5.2) {
+        for (const [z, out] of [[b.z - 0.55, -1], [b.z + b.d + 0.55, 1]] as const) {
+          const flip = Math.sign(arm) === out ? 0 : Math.PI;
+          poles.push(place(x, 0.06, z, S, flip));
+          heads.push(new THREE.Vector3(x, box.max.y * S - 0.32, z + out * Math.abs(arm) * S * 0.85));
+        }
+      }
     }
-    return out;
-  }, [city]);
+    return { poles, heads };
+  }, [city, box]);
   useLayoutEffect(() => {
-    spots.forEach(([x, z], i) => {
-      tmp.position.set(x, 2.3, z); tmp.rotation.set(0, 0, 0); tmp.scale.set(0.3, 0.38, 0.3); tmp.updateMatrix(); lamp.current?.setMatrixAt(i, tmp.matrix);
-      tmp.position.set(x, 1.05, z); tmp.scale.set(0.04, 2.1, 0.04); tmp.updateMatrix(); pole.current?.setMatrixAt(i, tmp.matrix);
-    });
-    if (lamp.current) lamp.current.instanceMatrix.needsUpdate = true;
-    if (pole.current) pole.current.instanceMatrix.needsUpdate = true;
-  }, [spots]);
-  if (!spots.length) return null;
+    const m = ref.current; if (!m) return;
+    heads.forEach((h, i) => { tmp.position.copy(h); tmp.rotation.set(0, 0, 0); tmp.scale.set(1, 1, 1); tmp.updateMatrix(); m.setMatrixAt(i, tmp.matrix); });
+    m.instanceMatrix.needsUpdate = true;
+  }, [heads]);
+  useShadowDirty([poles]);
+  if (!poles.length) return null;
   return (
     <group>
-      <instancedMesh ref={lamp} args={[undefined, undefined, spots.length]} frustumCulled={false} raycast={() => null}>
-        <sphereGeometry args={[1, 16, 12]} />
-        <meshStandardMaterial color="#D8342F" emissive={lit ? "#FF6A3D" : "#B0201C"} emissiveIntensity={lit ? 1.8 : 0.35} roughness={0.6} />
-      </instancedMesh>
-      <instancedMesh ref={pole} args={[undefined, undefined, spots.length]} frustumCulled={false} raycast={() => null}>
-        <cylinderGeometry args={[1, 1, 1, 6]} />
-        <meshStandardMaterial color="#5A4636" />
+      <Instanced kit="roads" name="light-curved" at={poles} />
+      <instancedMesh ref={ref} args={[LANTERN, undefined, heads.length]} frustumCulled={false} raycast={() => null}>
+        <meshStandardMaterial color="#D8342F" emissive={lit ? "#FF6A3D" : "#B0201C"} emissiveIntensity={lit ? 1.8 : 0.35} roughness={0.6} side={THREE.DoubleSide} />
       </instancedMesh>
     </group>
   );
@@ -544,7 +551,7 @@ const KIT_URL = (kit: string) => `${MODELS}${kit}.glb`;
 for (const k of ["commercial", "suburban", "roads", "nature"]) useGLTF.preload(KIT_URL(k));
 
 interface Part { geometry: THREE.BufferGeometry; material: THREE.Material; matrix: THREE.Matrix4 }
-interface Model { parts: Part[]; size: THREE.Vector3 }
+interface Model { parts: Part[]; size: THREE.Vector3; box: THREE.Box3 }
 const modelCache = new WeakMap<THREE.Object3D, Map<string, Model>>();
 
 /** Các mảnh lưới của một model trong bộ, kèm ma trận của nút (hình học đã lượng tử hoá, không nướng ma trận vào). */
@@ -554,7 +561,9 @@ function useModel(kit: string, name: string): Model {
   if (!byName) { byName = new Map(); modelCache.set(scene, byName); }
   let m = byName.get(name);
   if (!m) {
-    const node = scene.getObjectByName(name);
+    // Chỉ tìm ở cấp đầu, theo tên gốc trong file: three đổi tên trùng thành "<tên>_1",
+    // và nếu scene trùng tên một model thì getObjectByName trả về cả scene.
+    const node = scene.children.find((c) => (c.userData.name ?? c.name) === name);
     if (!node) throw new Error(`Thiếu model ${name} trong ${kit}.glb`);
     scene.updateMatrixWorld(true);
     const parts: Part[] = [];
@@ -569,7 +578,8 @@ function useModel(kit: string, name: string): Model {
       }
       parts.push({ geometry: mesh.geometry, material: mats[0], matrix: mesh.matrixWorld.clone() });
     });
-    m = { parts, size: new THREE.Box3().setFromObject(node).getSize(new THREE.Vector3()) };
+    const box = new THREE.Box3().setFromObject(node);
+    m = { parts, size: box.getSize(new THREE.Vector3()), box };
     byName.set(name, m);
   }
   return m;
@@ -596,6 +606,23 @@ function useSkin(base: THREE.Material, skin: Skin): THREE.Material {
   return m;
 }
 
+const windowCache = new Map<string, THREE.Material>();
+/** Kính cửa sổ nhà cao tầng: sáng và phát sáng nhẹ khi kinh doanh ra tiền mặt, tối khi hút tiền ra. */
+function useWindows(base: THREE.Material, lit: boolean): THREE.Material {
+  const tex = useTexture({ lit: `${MODELS}windows-lit.png`, dark: `${MODELS}windows-dark.png`, glow: `${MODELS}windows-glow.png` });
+  const key = `${base.uuid}:${lit}`;
+  let m = windowCache.get(key) as THREE.MeshStandardMaterial | undefined;
+  if (!m) {
+    const b = base as THREE.MeshStandardMaterial;
+    const map = (src: THREE.Texture) => { const t = b.map!.clone(); t.source = src.source; t.needsUpdate = true; return t; };
+    m = b.clone();
+    m.map = map(lit ? tex.lit : tex.dark);
+    if (lit) { m.emissiveMap = map(tex.glow); m.emissive.set("#FFFFFF"); m.emissiveIntensity = 0.55; }
+    windowCache.set(key, m);
+  }
+  return m;
+}
+
 const FOOTPRINT = 2.7; // cạnh lớn nhất của nhà trên một lô 3,6
 
 function PlaceModel({ lot }: { lot: Lot }) {
@@ -615,12 +642,24 @@ function PlaceModel({ lot }: { lot: Lot }) {
 }
 
 /** Một model vẽ nhiều lần trong một lượt (cây, hoa, đèn). */
-function Instanced({ kit, name, at, shadow = true }: { kit: string; name: string; at: THREE.Matrix4[]; shadow?: boolean }) {
+/** Một model vẽ nhiều lần trong một lượt (cây, hoa, đèn). recolor: tên vật liệu -> màu mới. */
+function Instanced({ kit, name, at, shadow = true, recolor }: {
+  kit: string; name: string; at: THREE.Matrix4[]; shadow?: boolean; recolor?: Record<string, string>;
+}) {
   const { parts } = useModel(kit, name);
-  return <>{parts.map((p, i) => <InstancedPart key={i} part={p} at={at} shadow={shadow} />)}</>;
+  return <>{parts.map((p, i) => <InstancedPart key={i} part={p} at={at} shadow={shadow} material={tinted(p.material, recolor?.[p.material.name])} />)}</>;
 }
 
-function InstancedPart({ part, at, shadow }: { part: Part; at: THREE.Matrix4[]; shadow: boolean }) {
+const tintCache = new Map<string, THREE.Material>();
+function tinted(base: THREE.Material, color?: string): THREE.Material {
+  if (!color) return base;
+  const key = `${base.uuid}:${color}`;
+  let m = tintCache.get(key);
+  if (!m) { m = base.clone(); (m as THREE.MeshStandardMaterial).color.set(color); tintCache.set(key, m); }
+  return m;
+}
+
+function InstancedPart({ part, at, shadow, material }: { part: Part; at: THREE.Matrix4[]; shadow: boolean; material: THREE.Material }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   useLayoutEffect(() => {
     const m = ref.current; if (!m) return;
@@ -630,7 +669,7 @@ function InstancedPart({ part, at, shadow }: { part: Part; at: THREE.Matrix4[]; 
     m.computeBoundingSphere();
   }, [at, part]);
   if (!at.length) return null;
-  return <instancedMesh ref={ref} args={[part.geometry, part.material, at.length]} castShadow={shadow} receiveShadow raycast={() => null} />;
+  return <instancedMesh key={at.length} ref={ref} args={[part.geometry, material, at.length]} castShadow={shadow} receiveShadow raycast={() => null} />;
 }
 
 const place = (x: number, y: number, z: number, s: number, ry = 0) =>

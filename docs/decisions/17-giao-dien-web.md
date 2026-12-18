@@ -7,7 +7,7 @@
 - **Một màn chính là con phố.** Ô tìm, bộ lọc, nút đổi sang danh sách nổi trên phố. Bấm một nhà thì thẻ mở bên phải; trên điện thoại thẻ mở từ dưới lên. Camera bay tới và dời khung nhìn để nhà không bị thẻ che.
 - **Bản đồ cách điệu.** Mỗi quận một khu, nhà xếp theo tên. Riêng "Phố niêm yết" ở đầu, có đèn lồng. Quận lấy từ OSM, thiếu thì lấy quận có tâm gần nhất (`web/src/data.ts`).
 - **Ngôi nhà** theo mục 10.1:
-  - Nhà đầy đủ (có báo cáo tài chính): chiều cao theo log tổng tài sản; các tầng màu là cơ cấu tài sản; móng dày theo nợ / tài sản, nứt khi trên 70%; đèn mái sáng khi lãi; dải cửa sổ sáng khi dòng tiền kinh doanh dương.
+  - Nhà đầy đủ (có báo cáo tài chính): chiều cao theo log tổng tài sản; móng dày theo nợ / tài sản, nứt khi trên 70%; đèn mái sáng khi lãi; cửa sổ sáng khi dòng tiền kinh doanh dương. Từ quyết định 19, thân nhà là nhà cao tầng Kenney, không còn các tầng màu cơ cấu tài sản.
   - Nhà sương mù: một kiểu cho mỗi loại cơ sở (gym mái bằng có quả tạ, trung tâm mái chóp tím, spa mái vòm hồng).
   - Sương mù: số cụm mây quanh nhà tỉ lệ với phần độ phủ còn thiếu.
 - **Cây mai trước cửa:** nở vàng = 🟢, nụ xanh = 🟡, trơ cành và cánh rơi = 🔴. Cây, sương, đèn lồng vẽ bằng instancing, mỗi loại một lần vẽ.

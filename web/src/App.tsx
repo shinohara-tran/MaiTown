@@ -304,7 +304,7 @@ function Legend() {
         <div><dt>Đèn mái</dt><dd>Sáng khi có lãi</dd></div>
         <div><dt>Cửa sổ</dt><dd>Sáng khi kinh doanh ra tiền mặt</dd></div>
       </dl>
-      <p className="muted">Nhà nhiều tầng màu chỉ có ở công ty niêm yết, vì có báo cáo tài chính.</p>
+      <p className="muted">Nhà cao tầng có móng chỉ có ở công ty niêm yết, vì có báo cáo tài chính.</p>
     </details>
   );
 }

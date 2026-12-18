@@ -1,7 +1,7 @@
 // Một hoặc hai ngôi nhà đứng riêng, xoay chậm: dùng cho màn Học.
 import { OrbitControls } from "@react-three/drei";
 import { Canvas, useThree } from "@react-three/fiber";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import type { houseShape } from "./city";
 import { FullHouse } from "./Scene";
 
@@ -15,11 +15,14 @@ export default function HouseView({ shapes, reduced }: { shapes: Shape[]; reduce
       <Frame top={top} />
       <hemisphereLight args={["#FFF5DD", "#CDBDF6", 1.1]} />
       <directionalLight position={[8, 16, 6]} intensity={1.6} color="#FFF1D0" castShadow shadow-mapSize={[1024, 1024]} />
-      {shapes.map((s, i) => (
-        <group key={i} position={[(i - (shapes.length - 1) / 2) * gap, 0, 0]}>
-          <FullHouse shape={s} />
-        </group>
-      ))}
+      {/* nhà dùng model tải riêng: chưa tải xong thì nền vẫn hiện */}
+      <Suspense fallback={null}>
+        {shapes.map((s, i) => (
+          <group key={i} position={[(i - (shapes.length - 1) / 2) * gap, 0, 0]}>
+            <FullHouse shape={s} />
+          </group>
+        ))}
+      </Suspense>
       <mesh rotation-x={-Math.PI / 2} receiveShadow>
         <circleGeometry args={[shapes.length * 3.6, 48]} />
         <meshStandardMaterial color="#F6EEDC" roughness={1} />

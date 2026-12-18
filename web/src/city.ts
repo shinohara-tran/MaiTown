@@ -111,7 +111,7 @@ export function buildCity(ds: Dataset): City {
   return { lots, blocks, size: Math.max(maxX, depth) };
 }
 
-/** Hình khối nhà đầy đủ từ báo cáo tài chính (GIAI-DOAN-1.md mục 10.1). */
+/** Số đo nhà đầy đủ từ báo cáo tài chính (GIAI-DOAN-1.md mục 10.1). */
 export function houseShape(e: Entity) {
   const f = latestFinancials(e)!;
   const v = (k: keyof typeof f) => (f[k] as { value: number }).value;
