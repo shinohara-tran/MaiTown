@@ -28,6 +28,13 @@ def test_scan_without_text():
     assert check_value(doc, 1, 1) == NO_TEXT
 
 
+def test_scan_page_inside_text_pdf():
+    # PDF có chữ ở thư công bố nhưng trang bảng là ảnh: chỉ có dòng chữ ký số, không có số nào
+    doc = _doc(["Công bố thông tin 1.000.000", "Văn bản này được xác thực"])
+    assert check_value(doc, 2, 1234567890) == NO_TEXT
+    assert check_value(doc, 2, 1000000) == OTHER_PAGE
+
+
 def test_load_checked(tmp_path):
     p = tmp_path / "c.csv"
     p.write_text("tax_id,period,metric,value_vnd,result,checked_at,note\n0100000000,2025,cash,5,Khớp,2026-12-10,x\n", encoding="utf-8")

@@ -22,6 +22,9 @@ Mỗi chỉ tiêu trong `pipeline/manual/financials.csv` lấy đúng **một d�
 | `operating_cash_flow` | Báo cáo lưu chuyển tiền tệ | 20 | Lưu chuyển tiền thuần từ hoạt động kinh doanh |
 
 - Số âm (lỗ, dòng tiền âm) ghi dấu trừ: `-1234567`. Báo cáo in trong ngoặc `(1.234.567)` cũng là số âm.
+- `value_vnd` luôn là **đồng**. Báo cáo in theo triệu đồng (VIC, VHM, VRE, VPL năm 2025) hay nghìn đồng (HAG) thì nhân về đồng khi nhập; link vẫn trỏ trang gốc. Xem "Đơn vị tính" ở đầu mỗi bảng trước khi chép.
+- Năm tài chính không theo năm dương lịch vẫn ghi `period` = `2025`, ngày kết thúc ghi trong `source_name`: CTD kết thúc 30/6/2025, HSG 30/9/2025, CMG 31/3/2026.
+- Báo cáo tổng hợp hoặc báo cáo riêng (không phải hợp nhất) ghi `consolidated` = `false`, `source_name` ghi đúng loại báo cáo. Năm 2025: ACV, RAL (tổng hợp), VSN, DHG, IMP (riêng; bìa ghi mẫu B 01-DN, không phải B 01-DN/HN).
 - `source_url` trỏ đúng trang có dòng đó (`#page=`). Trang của PDF là trang trong trình xem, không phải số in ở chân trang.
 - Công ty không theo mẫu trên (ngân hàng, bảo hiểm, chứng khoán) đã bị loại ở quyết định 08.
 

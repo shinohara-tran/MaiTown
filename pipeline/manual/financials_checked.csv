@@ -143,3 +143,15 @@ tax_id,period,metric,value_vnd,result,checked_at,note
 4300205943,2025,receivables,1075643037162,Khớp,2026-12-10,Đọc ảnh trang 7 của file gốc
 4300205943,2025,inventories,1365867430934,Khớp,2026-12-10,Đọc ảnh trang 7 của file gốc
 4300205943,2025,fixed_assets,3141000317420,Khớp,2026-12-10,Đọc ảnh trang 7 của file gốc
+0301444753,2025,current_assets,206852318779699,Khớp,2026-12-18,"Đọc ảnh trang 13; lớp chữ OCR của file cắt mất chữ số, phần còn lại khớp"
+0301444753,2025,cash,4395471320099,Khớp,2026-12-18,"Đọc ảnh trang 13; lớp chữ OCR của file cắt mất chữ số, phần còn lại khớp"
+0301444753,2025,receivables,46997598213564,Khớp,2026-12-18,"Đọc ảnh trang 13; lớp chữ OCR của file cắt mất chữ số, phần còn lại khớp"
+0301444753,2025,inventories,153324020054942,Khớp,2026-12-18,"Đọc ảnh trang 13; lớp chữ OCR của file cắt mất chữ số, phần còn lại khớp"
+0301444753,2025,fixed_assets,1900525281486,Khớp,2026-12-18,"Đọc ảnh trang 14; lớp chữ OCR của file cắt mất chữ số, phần còn lại khớp"
+0301444753,2025,current_liabilities,95996837653507,Khớp,2026-12-18,"Đọc ảnh trang 15; lớp chữ OCR của file cắt mất chữ số, phần còn lại khớp"
+0102276173,2025,current_assets,37007847543130,Khớp,2026-12-18,"Đọc ảnh trang 9; lớp chữ OCR của file cắt mất chữ số, phần còn lại khớp"
+0102276173,2025,cash,6737940350756,Khớp,2026-12-18,"Đọc ảnh trang 9; lớp chữ OCR của file cắt mất chữ số, phần còn lại khớp"
+0102276173,2025,inventories,2174483173454,Khớp,2026-12-18,"Đọc ảnh trang 9; lớp chữ OCR của file cắt mất chữ số, phần còn lại khớp"
+0102276173,2025,fixed_assets,45788892392470,Khớp,2026-12-18,"Đọc ảnh trang 9; lớp chữ OCR của file cắt mất chữ số, phần còn lại khớp"
+0102276173,2025,total_liabilities,51396020728278,Khớp,2026-12-18,"Đọc ảnh trang 10; lớp chữ OCR của file cắt mất chữ số, phần còn lại khớp"
+0102276173,2025,net_income,3007141457275,Khớp,2026-12-18,"Đọc ảnh trang 11; lớp chữ OCR của file cắt mất chữ số, phần còn lại khớp"

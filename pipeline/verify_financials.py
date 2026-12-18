@@ -50,6 +50,8 @@ def check_value(doc: pymupdf.Document, page: int, value: int) -> str:
             return UNITS
     if any(value in s for s in sets):
         return OTHER_PAGE
+    if 0 <= i < len(sets) and not sets[i]:
+        return NO_TEXT  # trang dẫn tới không có số nào trong lớp chữ: trang ảnh
     return MISSING
 
 
@@ -57,14 +59,21 @@ def pdf_for(entity, folder: Path) -> Path | None:
     if entity.stock_ticker:
         p = folder / f"{entity.stock_ticker} 2025.pdf"
         return p if p.exists() else None
-    # Chưa có dòng stock_ticker: tìm mã CK trong link nguồn.
-    url = unquote(urlparse(entity.financials[0].total_assets.source_url).path).upper()
+    # Chưa có dòng stock_ticker: tra link nguồn trong danh sách nguồn BCTC, rồi tìm mã CK trong link.
+    src = entity.financials[0].total_assets.source_url.split("#")[0]
+    import csv
+    with SOURCES.open(encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            if row["url"] == src and (folder / f"{row['ma_ck']} 2025.pdf").exists():
+                return folder / f"{row['ma_ck']} 2025.pdf"
+    url = unquote(urlparse(src).path).upper()
     for p in sorted(folder.glob("* 2025.pdf")):
         if re.search(rf"\b{re.escape(p.stem.split()[0])}\b", url):
             return p
     return None
 
 
+SOURCES = Path(__file__).parents[1] / "docs" / "nguon-bctc-2025.csv"
 CHECKED = Path("pipeline/manual/financials_checked.csv")
 CHECKED_COLUMNS = ["tax_id", "period", "metric", "value_vnd", "result", "checked_at", "note"]
 
