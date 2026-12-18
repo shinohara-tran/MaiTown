@@ -141,3 +141,17 @@ export function distanceKm(a: { lat: number; lon: number }, b: { lat: number; lo
   const y = (b.lat - a.lat) * rad;
   return Math.hypot(x, y) * 6371;
 }
+
+const MODELS = {
+  gym: { kit: "commercial", skin: "gym", nodes: ["building-a", "building-b", "building-c", "building-e", "building-h"] },
+  beauty_spa: { kit: "suburban", skin: "spa", nodes: ["building-type-a", "building-type-c", "building-type-f", "building-type-n", "building-type-s"] },
+  language_center: { kit: "suburban", skin: "lang", nodes: ["building-type-d", "building-type-k", "building-type-o", "building-type-r", "building-type-t"] },
+  other_prepaid: { kit: "commercial", skin: null, nodes: ["building-d", "building-f", "building-g"] },
+} as const;
+export type Skin = "gym" | "spa" | "lang" | null;
+
+/** Model Kenney cho nhà một nơi (không phải công ty niêm yết): mái theo loại nơi, kiểu nhà theo seed. */
+export function modelOf(l: { kind: Category; seed: number }): { kit: "commercial" | "suburban"; node: string; skin: Skin } {
+  const m = MODELS[l.kind];
+  return { kit: m.kit, node: m.nodes[Math.floor(l.seed * m.nodes.length) % m.nodes.length], skin: m.skin };
+}

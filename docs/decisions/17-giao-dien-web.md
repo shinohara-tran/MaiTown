@@ -51,4 +51,4 @@
 - Màn Học dùng lại một canvas cho mọi câu thay vì tạo canvas mới mỗi câu.
 - Mặt đường phủ quanh các khối để khe giữa khối đọc thành phố; nền trời chuyển màu nhẹ sau phố.
 - Lần đầu mở, camera hạ từ trên cao xuống toàn cảnh (tắt khi giảm chuyển động).
-- Gợi ý thao tác ("Kéo để xoay phố…") hiện tới khi người dùng tự kéo hoặc phóng to lần đầu.
+- Gợi ý thao tác ("Kéo để xoay phố…", từ quyết định 19 là "Kéo để đi dạo phố…") hiện tới khi người dùng tự kéo hoặc phóng to lần đầu.

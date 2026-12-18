@@ -99,7 +99,7 @@ export default function App() {
     <div className="app">
       <h1 className="sr-only">Phố Mai: soi doanh nghiệp trước khi trả trước</h1>
       {view === "3d" ? (
-        <div className="stage" role="application" aria-label="Phố 3D. Kéo để xoay, cuộn để phóng to. Dùng ô tìm kiếm hoặc chế độ danh sách nếu dùng bàn phím."
+        <div className="stage" role="application" aria-label="Phố 3D. Kéo để đi dạo phố, cuộn để phóng to. Dùng ô tìm kiếm hoặc chế độ danh sách nếu dùng bàn phím."
           onPointerDown={() => steered || setSteered(true)} onWheel={() => steered || setSteered(true)}>
           <Suspense fallback={null}>
             <Scene city={city} selectedId={selectedId} hoveredId={hoveredId} dimmed={dimmed} reduced={reduced} overview={overview}
@@ -108,7 +108,7 @@ export default function App() {
           </Suspense>
           {welcomed && !steered && !selectedId && (
             <p className="steer-hint" aria-hidden="true">
-              {matchMedia("(pointer: coarse)").matches ? "Kéo để xoay phố, chụm hai ngón để phóng to, chạm vào nhà để xem." : "Kéo để xoay phố, cuộn để phóng to, bấm vào nhà để xem."}
+              {matchMedia("(pointer: coarse)").matches ? "Kéo một ngón để đi dạo phố, chụm hai ngón để phóng to, chạm vào nhà để xem." : "Kéo để đi dạo phố, cuộn để phóng to, bấm vào nhà để xem."}
             </p>
           )}
         </div>
@@ -394,6 +394,7 @@ function Method({ ds, onClose }: { ds: Dataset; onClose: () => void }) {
       <h3>Lấy từ đâu</h3>
       <ul>
         <li>Cơ sở kinh doanh: OpenStreetMap (phòng gym, trung tâm ngoại ngữ, spa ở Hà Nội).</li>
+        <li>Mô hình nhà, cây, đèn đường: bộ City Kit và Nature Kit của Kenney (kenney.nl), giấy phép CC0.</li>
         <li>Nợ bảo hiểm xã hội: danh sách BHXH Hà Nội công bố hằng tháng.</li>
         <li>Mã số thuế ngừng hoạt động, không hoạt động tại địa chỉ: danh sách Thuế Hà Nội công khai.</li>
         <li>Báo cáo tài chính: báo cáo đã kiểm toán năm 2025 của công ty niêm yết, mỗi số có link tới đúng trang.</li>

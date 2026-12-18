@@ -1,0 +1,3 @@
+Model và texture trong thư mục này lấy từ Kenney (kenney.nl): City Kit Commercial 2.1,
+City Kit Suburban 2.0, City Kit Roads 2.1, Nature Kit. Giấy phép CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/). skin-*.png là colormap của bộ tương ứng, đổi màu mái.

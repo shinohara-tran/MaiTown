@@ -1,6 +1,6 @@
 // Tự kiểm tra cách xếp phố bằng dữ liệu BỊA: chạy `npm test`.
 import assert from "node:assert/strict";
-import { buildCity, distanceKm, houseShape } from "../src/city";
+import { buildCity, distanceKm, houseShape, modelOf } from "../src/city";
 import { CONCEPTS, type Concept, makeQuestion } from "../src/quiz";
 import type { Dataset, Entity, Place } from "../src/data";
 
@@ -55,3 +55,14 @@ assert.ok(d > 1.9 && d < 2.3, `distanceKm = ${d}`);
 assert.equal(distanceKm({ lat: 21, lon: 105 }, { lat: 21, lon: 105 }), 0);
 
 console.log("city.check: OK");
+
+// Model nhà: mọi loại nơi đều có model, cùng seed ra cùng model, loại nào có mái màu của loại đó.
+for (const kind of ["gym", "language_center", "beauty_spa", "other_prepaid"] as const) {
+  const a = modelOf({ kind, seed: 0.42 }), b = modelOf({ kind, seed: 0.42 });
+  assert.deepEqual(a, b, `model ổn định theo seed: ${kind}`);
+  assert.ok(a.node && a.kit, `có model cho ${kind}`);
+}
+assert.equal(modelOf({ kind: "beauty_spa", seed: 0.1 }).skin, "spa");
+assert.equal(modelOf({ kind: "gym", seed: 0.99 }).skin, "gym");
+assert.equal(modelOf({ kind: "other_prepaid", seed: 0.5 }).skin, null);
+assert.ok(new Set(Array.from({ length: 50 }, (_, i) => modelOf({ kind: "gym", seed: i / 50 }).node)).size > 1, "một loại có nhiều kiểu nhà");
