@@ -167,8 +167,8 @@ function Camera({ city, selectedId, overview, reduced }: Props) {
     const W = innerWidth, H = innerHeight, cam = c.camera as THREE.PerspectiveCamera;
     const viewH = 2 * d * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)), viewW = viewH * (W / H);
     if (!narrow) c.setFocalOffset(((Math.min(430, W - 32) + 16) / 2 / W) * viewW, 0, 0, !reduced);
-    // camera-controls đảo trục y (dương = khung nhìn đi xuống); đưa nhà vào giữa thanh trên (~200px) và mép thẻ (60% dưới)
-    else c.setFocalOffset(0, ((H / 2 - (200 + H * 0.4) / 2) / H) * viewH, 0, !reduced);
+    // camera-controls đảo trục y (dương = khung nhìn đi xuống); đưa nhà vào giữa ô tìm kiếm (~70px) và mép thẻ thu gọn (~220px dưới)
+    else c.setFocalOffset(0, ((H / 2 - (70 + H - 220) / 2) / H) * viewH, 0, !reduced);
   }, [selectedId, city, reduced]);
   return (
     <CameraControls

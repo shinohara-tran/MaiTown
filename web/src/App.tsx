@@ -96,7 +96,7 @@ export default function App() {
   );
 
   return (
-    <div className="app">
+    <div className={`app${selected && view === "3d" ? " has-card" : ""}`}>
       <h1 className="sr-only">Phố Mai: soi doanh nghiệp trước khi trả trước</h1>
       {view === "3d" ? (
         <div className="stage" role="application" aria-label="Phố 3D. Kéo để đi dạo phố, cuộn để phóng to. Dùng ô tìm kiếm hoặc chế độ danh sách nếu dùng bàn phím."

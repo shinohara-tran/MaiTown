@@ -72,3 +72,16 @@ Thêm cho dễ dùng:
 - Bấm chỗ trống trên phố thì đóng thẻ (kéo phố rồi nhả chuột thì không).
 - Escape đóng màn Học, như mọi hộp khác.
 - "Đề nghị thêm nơi này" điền sẵn chữ vừa gõ vào ô Tên nơi. Máy chủ từ chối phiếu đề nghị thêm nơi không có tên.
+
+## Thẻ thu gọn trên điện thoại (30/12/2026)
+
+Thử trên iPhone: thẻ chiếm 60% màn, thêm ba hàng nút phía trên, gần như không còn thấy phố. Từ 760px trở xuống:
+
+- Thẻ mở ở dạng thu gọn: loại hình và địa chỉ, tên, mức cảnh báo, hàng nút. Cao khoảng 1/3 màn 390×690.
+- Vuốt lên, chạm đầu thẻ hoặc bấm "Xem chi tiết" thì bung lên 78% màn, có đủ ba tab. Vuốt xuống thì thu gọn, vuốt xuống lần nữa thì đóng.
+- "Báo dữ liệu sai" chỉ còn biểu tượng lá cờ, vẫn giữ tên cho trình đọc màn hình.
+- Khi thẻ mở trên phố, phía trên chỉ còn ô tìm kiếm. Đóng thẻ thì hàng nút và bộ lọc hiện lại.
+- Camera đặt nhà vào giữa ô tìm kiếm và mép thẻ thu gọn.
+- Phần chi tiết đang khuất có `inert`, bàn phím và trình đọc màn hình không đi vào. Thẻ giữ nguyên chiều cao và chỉ trượt bằng `transform`.
+
+`web/tests/journey.py` thêm các bước trên và không còn phụ thuộc vị trí nhà hay thứ tự công ty trong dữ liệu. Lần chạy cuối: 110/110 bước đạt.

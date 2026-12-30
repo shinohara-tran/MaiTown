@@ -1,5 +1,5 @@
-import { Bell, BellRing, Flag, X } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { Bell, BellRing, ChevronDown, ChevronUp, Flag, X } from "lucide-react";
+import { type PointerEvent, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { type Lot, houseShape } from "./city";
 import { type Dataset, type Entity, type Metric, latestFinancials } from "./data";
 import { ADVICE, CATEGORY, LAYERS, LEVEL, METRIC_TEXT, QUESTIONS, TAX_STATUS, day, money, pct } from "./text";
@@ -10,15 +10,52 @@ import { API, enablePush, pushOn, pushSupported } from "./api";
 type Tab = "alert" | "papers" | "todo";
 const REPO = "https://github.com/shinohara-tran/MaiTown/issues/new";
 
+const PHONE = matchMedia("(max-width: 760px)"); // cùng ngưỡng với styles.css
+const usePhone = () => useSyncExternalStore((f) => { PHONE.addEventListener("change", f); return () => PHONE.removeEventListener("change", f); }, () => PHONE.matches);
+
 export type Follow = { ids: string[]; paid: string[] };
 
 export default function Panel({ lot, ds, follow, setFollow, onReport, onClose }:
   { lot: Lot; ds: Dataset; follow: Follow; setFollow: (f: Follow) => void; onReport: () => void; onClose: () => void }) {
   const [tab, setTab] = useState<Tab>("alert");
   const [asking, setAsking] = useState<false | "paid" | "push" | string>(false);
+  // Điện thoại: thẻ mở ở dạng thu gọn (tên, mức, nút) để còn thấy phố; vuốt lên hoặc bấm "Xem chi tiết" mới bung.
+  const phone = usePhone();
+  const [open, setOpen] = useState(false);
+  const folded = phone && !open;
+  const sheet = useRef<HTMLElement>(null);
+  const more = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ y: number; base: number } | null>(null);
+  useLayoutEffect(() => {
+    // Phần thu gọn cao đúng bằng những gì nằm trên khối chi tiết, kể cả khi hộp hỏi hiện ra hay chữ xuống dòng.
+    const measure = () => sheet.current!.style.setProperty("--peek", `${more.current!.offsetTop}px`);
+    const ro = new ResizeObserver(measure);
+    measure(); ro.observe(more.current!);
+    return () => ro.disconnect();
+  }, []);
+  const dragStart = (e: PointerEvent<HTMLElement>) => {
+    if (!phone || (e.target as HTMLElement).closest("button, a")) return;
+    drag.current = { y: e.clientY, base: open ? 0 : sheet.current!.offsetHeight - more.current!.offsetTop };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const dragMove = (e: PointerEvent) => {
+    const d = drag.current; if (!d) return;
+    sheet.current!.style.transition = "none";
+    sheet.current!.style.transform = `translateY(${Math.max(0, d.base + e.clientY - d.y)}px)`;
+  };
+  const dragEnd = (e: PointerEvent, cancelled = false) => {
+    const d = drag.current; if (!d) return;
+    drag.current = null;
+    sheet.current!.style.transition = sheet.current!.style.transform = "";
+    const dy = e.clientY - d.y;
+    if (cancelled) return;
+    if (Math.abs(dy) < 8) setOpen(!open); // chạm nhẹ vào đầu thẻ
+    else if (dy < -40) setOpen(true);
+    else if (dy > 40) { if (open) setOpen(false); else onClose(); }
+  };
   const id = useId();
   const head = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { setTab("alert"); setAsking(false); head.current?.focus(); }, [lot.id]);
+  useEffect(() => { setTab("alert"); setAsking(false); head.current?.focus({ preventScroll: true }); }, [lot.id]);
   useEffect(() => {
     // Escape đóng thẻ, trừ khi đang ở ô nhập hoặc hộp thoại (chúng tự xử lý Escape).
     const onKey = (e: KeyboardEvent) => {
@@ -47,17 +84,17 @@ export default function Panel({ lot, ds, follow, setFollow, onReport, onClose }:
   const tabs: [Tab, string][] = [["alert", "Cảnh báo"], ["papers", "Giấy tờ"], ["todo", "Nên làm gì"]];
   const bad = encodeURIComponent(`Báo sai: ${lot.name}`);
   const report = API ? (
-    <button className="btn btn-quiet" onClick={onReport}><Flag size={18} />Báo dữ liệu sai</button>
+    <button className="btn btn-quiet" onClick={onReport}><Flag size={18} /><span>Báo dữ liệu sai</span></button>
   ) : (
-    <a className="btn btn-quiet" href={`${REPO}?title=${bad}`} target="_blank" rel="noopener noreferrer"><Flag size={18} />Báo dữ liệu sai</a>
+    <a className="btn btn-quiet" href={`${REPO}?title=${bad}`} target="_blank" rel="noopener noreferrer"><Flag size={18} /><span>Báo dữ liệu sai</span></a>
   );
 
   return (
-    <aside className={`panel panel-${level}`} aria-labelledby={`${id}-h`}>
-      <header className="panel-head">
-        <div className="panel-kind">{CATEGORY[lot.kind]}{p?.district ? `, ${p.district}` : ""}</div>
+    <aside ref={sheet} className={`panel panel-${level}${folded ? " panel-folded" : ""}`} aria-labelledby={`${id}-h`}>
+      <header className="panel-head" onPointerDown={dragStart} onPointerMove={dragMove} onPointerUp={dragEnd} onPointerCancel={(e) => dragEnd(e, true)}>
+        <div className="panel-kind">{CATEGORY[lot.kind]}{p?.district ? `, ${p.district}` : ""}{phone && p?.address ? `, ${p.address}` : ""}</div>
         <h2 id={`${id}-h`} ref={head} tabIndex={-1}>{lot.name}</h2>
-        {p?.address && <p className="panel-addr">{p.address}</p>}
+        {!phone && p?.address && <p className="panel-addr">{p.address}</p>}
         <button className="icon-btn panel-close" onClick={onClose} aria-label="Đóng thẻ"><X size={20} /></button>
         <div className={`verdict verdict-${level}`}>
           <MaiIcon level={level} size={34} />
@@ -68,6 +105,8 @@ export default function Panel({ lot, ds, follow, setFollow, onReport, onClose }:
         </div>
       </header>
 
+      {/* inert (React 18 chưa có kiểu): phần đang nằm dưới mép màn hình không nhận focus hay trình đọc màn hình */}
+      <div ref={more} id={`${id}-more`} className="panel-more" {...(folded ? { inert: "" } : {})}>
       <div className="tabs" role="tablist" aria-label="Nội dung thẻ" onKeyDown={(e) => {
         // Mẫu ARIA tabs: mũi tên trái/phải, Home/End chuyển tab và focus.
         const i = tabs.findIndex(([k]) => k === tab);
@@ -106,6 +145,7 @@ export default function Panel({ lot, ds, follow, setFollow, onReport, onClose }:
           </div>
         )}
       </div>
+      </div>
 
       {asking === "push" || asking === "busy" ? (
         <div className="ask-paid" role="group" aria-labelledby={`${id}-push`}>
@@ -128,10 +168,15 @@ export default function Panel({ lot, ds, follow, setFollow, onReport, onClose }:
       )}
 
       <footer className="panel-foot">
+        {phone && (
+          <button className="btn btn-primary" aria-expanded={open} aria-controls={`${id}-more`} onClick={() => setOpen(!open)}>
+            {open ? <ChevronDown size={18} /> : <ChevronUp size={18} />}{open ? "Thu gọn" : "Xem chi tiết"}
+          </button>
+        )}
         <button className={`btn${following ? " btn-on" : ""}`} aria-pressed={following} aria-expanded={following ? undefined : asking === "paid"}
           onClick={() => (following ? stop() : setAsking(asking === "paid" ? false : "paid"))}>
           {following ? <BellRing size={18} /> : <Bell size={18} />}
-          {following ? "Đang theo dõi" : "Theo dõi nơi này"}
+          {following ? "Đang theo dõi" : phone ? "Theo dõi" : "Theo dõi nơi này"}
         </button>
         {report}
       </footer>

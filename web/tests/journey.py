@@ -16,6 +16,7 @@ DATA = Path(__file__).resolve().parents[1] / "public" / "data"  # npm run dev ch
 V = json.loads((DATA / "latest.json").read_text(encoding="utf-8"))["version"]
 PLACES = json.loads((DATA / V / "places-hanoi.json").read_text(encoding="utf-8"))
 ENTS = json.loads((DATA / V / "entities.json").read_text(encoding="utf-8"))
+LOSS = next(i for i, e in enumerate(ENTS) if i and e.get("stock_ticker"))  # công ty giả lỗ: tìm bằng mã nên phải có mã
 results = []
 
 def check(name, ok, detail=""):
@@ -36,7 +37,7 @@ def fixture():
     P[0]["alert"] = {"level": "red", "data_coverage": 0.8, "reasons": [{"code": "bhxh_debt", "level": "red", "text_vi": "Có tên trong danh sách nợ BHXH tháng 11/2026.", "on": "2026-11-30", "source_url": "https://example.test/bhxh", "source_name": "BHXH Hà Nội"}]}
     P[1]["match"] = {"method": "candidate", "entity_id": E[0]["id"], "confidence": 0.6}
     P[2]["alert"] = {"level": "green", "data_coverage": 0.9, "reasons": []}; P[2].pop("address", None)
-    f = E[1]["financials"][-1]
+    f = E[LOSS]["financials"][-1]
     f["net_income"]["value"] = -5e9; f["operating_cash_flow"]["value"] = -1e9
     f["total_liabilities"]["value"] = f["total_assets"]["value"] * 0.8
     return P, E
@@ -247,7 +248,7 @@ with sync_playwright() as pw:
         page.click(".btn-overview"); page.wait_for_timeout(1500)
         box = page.locator("canvas").bounding_box()
         hit = False
-        for fx, fy in [(0.5, 0.5), (0.45, 0.55), (0.55, 0.45), (0.6, 0.6), (0.4, 0.4), (0.62, 0.38)]:
+        for fx, fy in [(x / 20, y / 20) for y in (10, 9, 11, 8, 12) for x in range(6, 15)]:
             page.mouse.click(box["x"] + box["width"] * fx, box["y"] + box["height"] * fy)
             page.wait_for_timeout(400)
             if page.locator(".panel").count(): hit = True; break
@@ -337,7 +338,7 @@ with sync_playwright() as pw:
         search_pick(page, name_of(P[2]))
         check("Nơi xanh thiếu địa chỉ: thẻ vẫn mở, ghi quận", page.locator(".panel-addr").count() == 0 and page.locator(".panel-kind").inner_text() != "")
         page.click(".panel-close")
-        search_pick(page, E[1]["stock_ticker"] or E[1]["legal_name"]["value"])
+        search_pick(page, ENTS[LOSS]["stock_ticker"])
         t = page.locator(".panel").inner_text()
         check("Công ty lỗ, nợ cao: đọc nhà đúng", "Đèn mái tắt" in t and "Cửa sổ tối" in t and "dày và nứt" in t, t[:300])
         page.click(".tab >> text=Giấy tờ")
@@ -467,7 +468,24 @@ with sync_playwright() as pw:
         search_pick(page, name_of(p0))
         box = page.locator(".panel").bounding_box()
         check("ĐT: thẻ là tấm trượt dưới, không tràn ngang", box["x"] >= 0 and box["x"] + box["width"] <= 391)
-        page.click("text=Theo dõi nơi này"); page.click("text=Rồi, đã trả")
+        page.wait_for_timeout(600)
+        top = lambda: page.locator(".panel").bounding_box()["y"]
+        check("ĐT: thẻ mở ra ở dạng thu gọn, chừa ít nhất 65% màn cho phố", top() >= 844 * 0.65, str(top()))
+        check("ĐT: thẻ thu gọn khoá phần chi tiết khỏi bàn phím", page.locator(".panel-more[inert]").count() == 1)
+        check("ĐT: mở thẻ thì ẩn hàng nút và bộ lọc, còn ô tìm", not page.locator(".filters").is_visible() and not page.locator(".tools").is_visible() and page.locator("#q").is_visible())
+        def swipe(dy):
+            h = page.locator(".panel h2").bounding_box(); x, y = h["x"] + 20, h["y"] + 10
+            page.mouse.move(x, y); page.mouse.down(); page.mouse.move(x, y + dy / 2); page.mouse.move(x, y + dy); page.mouse.up(); page.wait_for_timeout(500)
+        page.click("text=Xem chi tiết"); page.wait_for_timeout(500)
+        check("ĐT: Xem chi tiết bung thẻ, bấm được tab", top() < 844 * 0.3 and page.locator(".panel-more[inert]").count() == 0)
+        page.click(".tab >> text=Giấy tờ")
+        check("ĐT: tab Giấy tờ hiện địa chỉ", page.locator(".panel .facts").first.is_visible())
+        swipe(200); check("ĐT: vuốt xuống thu gọn thẻ", top() >= 844 * 0.65, str(top()))
+        swipe(-200); check("ĐT: vuốt lên bung thẻ", top() < 844 * 0.3, str(top()))
+        swipe(3); check("ĐT: chạm đầu thẻ thu gọn thẻ", top() >= 844 * 0.65, str(top()))
+        swipe(120); check("ĐT: vuốt xuống khi đã thu gọn thì đóng thẻ", page.locator(".panel").count() == 0)
+        search_pick(page, name_of(p0)); page.wait_for_timeout(500)
+        page.click(".panel-foot >> text=Theo dõi"); page.click("text=Rồi, đã trả")
         foot = page.locator(".panel-foot").bounding_box()
         check("ĐT: chân thẻ vẫn trong màn hình", foot["y"] + foot["height"] <= 844 + 1, str(foot))
         page.click(".panel-close")
